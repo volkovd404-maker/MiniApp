@@ -16,490 +16,505 @@
     --accent-text: var(--tg-theme-button-text-color, #ffffff);
     --yes: #22c55e;
     --no: #ef4444;
-    --border: rgba(255,255,255,0.08);
     --gold: #fbbf24;
+    --border: rgba(255,255,255,0.08);
 }
-
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
 html, body {
-    margin: 0;
-    padding: 0;
+    margin: 0; padding: 0;
     background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
-    min-height: 100dvh;
-    width: 100%;
-    overflow-x: hidden;
+    min-height: 100vh; min-height: 100dvh;
+    width: 100%; overflow-x: hidden;
 }
+.ico { width: 16px; height: 16px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+.ico-sm { width: 14px; height: 14px; }
+.ico-lg { width: 22px; height: 22px; }
+.ico-xl { width: 40px; height: 40px; }
 
-.app {
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 16px 16px 90px 16px;
-    position: relative;
-}
+.app { max-width: 480px; margin: 0 auto; padding: 16px 16px 90px; }
 
-/* ===== ШАПКА ===== */
+/* HEADER */
 .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 18px;
-    gap: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 18px; gap: 12px;
 }
 .logo {
-    font-size: 19px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    white-space: nowrap;
+    font-size: 19px; font-weight: 800;
+    display: flex; align-items: center; gap: 8px;
 }
-.logo span { font-size: 22px; }
+.logo .ico { color: var(--accent); width: 26px; height: 26px; }
 
-/* ===== ИКОНКА ПОЛЬЗОВАТЕЛЯ С БАЛАНСОМ ===== */
 .user-chip {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 5px 5px 5px 12px;
-    border-radius: 30px;
-    cursor: pointer;
-    transition: border-color 0.2s;
-    flex-shrink: 0;
+    display: flex; align-items: center; gap: 10px;
+    background: var(--card); border: 1px solid var(--border);
+    padding: 5px 5px 5px 12px; border-radius: 30px;
+    cursor: pointer; transition: border-color 0.2s; flex-shrink: 0;
 }
 .user-chip:active { border-color: var(--accent); }
-
 .user-balance {
-    font-weight: 800;
-    font-size: 14px;
-    color: var(--gold);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    white-space: nowrap;
+    font-weight: 800; font-size: 14px; color: var(--gold);
+    display: flex; align-items: center; gap: 5px;
 }
-.user-balance .coin { font-size: 13px; }
-
 .user-avatar {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
+    width: 34px; height: 34px; border-radius: 50%;
     background: linear-gradient(135deg, var(--accent), #764ba2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-    font-weight: 800;
-    color: #fff;
-    overflow: hidden;
-    flex-shrink: 0;
-    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 800; color: #fff;
+    overflow: hidden; flex-shrink: 0;
 }
-.user-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
+.user-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-/* ===== КАРТОЧКА РЫНКА ===== */
+/* MARKET CARD */
 .market-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 16px;
-    margin-bottom: 12px;
-    cursor: pointer;
-    transition: transform 0.15s, border-color 0.2s;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 16px; margin-bottom: 12px;
+    cursor: pointer; transition: transform 0.15s, border-color 0.2s;
     animation: fadeIn 0.35s ease;
 }
 .market-card:active { transform: scale(0.98); }
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.market-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 10px;
-    gap: 10px;
-}
-.market-question {
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.35;
-    flex: 1;
-}
-.market-emoji { font-size: 26px; flex-shrink: 0; }
-
+.market-card.closed { opacity: 0.85; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.market-q { font-size: 15px; font-weight: 700; line-height: 1.35; margin-bottom: 10px; }
 .market-meta {
-    font-size: 12px;
-    color: var(--hint);
-    margin-bottom: 12px;
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+    font-size: 12px; color: var(--hint); margin-bottom: 12px;
+    display: flex; gap: 12px; flex-wrap: wrap;
 }
-
+.market-meta span { display: flex; align-items: center; gap: 4px; }
 .prob-bar {
-    display: flex;
-    height: 8px;
-    border-radius: 6px;
-    overflow: hidden;
-    background: rgba(239,68,68,0.25);
-    margin-bottom: 6px;
+    display: flex; height: 8px; border-radius: 6px;
+    overflow: hidden; background: rgba(239,68,68,0.25); margin-bottom: 6px;
 }
-.prob-yes {
-    background: var(--yes);
-    transition: width 0.4s ease;
-    border-radius: 6px 0 0 6px;
-}
+.prob-yes { background: var(--yes); transition: width 0.4s ease; }
 .prob-labels {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 12px;
+    display: flex; justify-content: space-between;
+    font-size: 12px; font-weight: 700; margin-bottom: 12px;
 }
 .prob-yes-label { color: var(--yes); }
 .prob-no-label { color: var(--no); }
-
-.market-actions {
-    display: flex;
-    gap: 8px;
-}
+.market-actions { display: flex; gap: 8px; }
 .btn-yes, .btn-no {
-    flex: 1;
-    padding: 11px;
-    border: none;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
+    flex: 1; padding: 11px; border: none; border-radius: 12px;
+    font-size: 14px; font-weight: 700; cursor: pointer; color: #fff;
     transition: opacity 0.15s, transform 0.1s;
-    color: #fff;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-family: inherit;
 }
 .btn-yes { background: var(--yes); }
 .btn-no { background: var(--no); }
 .btn-yes:active, .btn-no:active { transform: scale(0.96); opacity: 0.85; }
-
+.btn-yes:disabled, .btn-no:disabled { opacity: 0.4; cursor: not-allowed; }
+.outcome-badge {
+    margin-top: 10px; text-align: center; padding: 8px;
+    border-radius: 10px; font-weight: 800; font-size: 13px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.outcome-yes { background: rgba(34,197,94,0.15); color: var(--yes); }
+.outcome-no { background: rgba(239,68,68,0.15); color: var(--no); }
 .volume {
-    text-align: center;
-    font-size: 11px;
-    color: var(--hint);
-    margin-top: 8px;
+    text-align: center; font-size: 11px; color: var(--hint); margin-top: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
 }
 
-/* ===== ТАБ-БАР ===== */
+/* TAB BAR */
 .tabbar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    max-width: 480px;
-    margin: 0 auto;
-    background: var(--card-2);
+    position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px;
+    margin: 0 auto; background: var(--card-2);
     border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-around;
+    display: flex; justify-content: space-around;
     padding: 8px 0 calc(8px + env(safe-area-inset-bottom, 0px));
-    backdrop-filter: blur(20px);
-    z-index: 50;
+    backdrop-filter: blur(20px); z-index: 50;
 }
 .tab {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--hint);
-    cursor: pointer;
-    padding: 6px 14px;
-    border-radius: 12px;
-    transition: color 0.2s;
-    flex: 1;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 10px; font-weight: 600; color: var(--hint); cursor: pointer;
+    padding: 6px 10px; border-radius: 12px;
+    transition: color 0.2s; flex: 1;
 }
-.tab .icon { font-size: 20px; }
+.tab .ico { width: 22px; height: 22px; }
 .tab.active { color: var(--accent); }
 
-/* ===== ЭКРАНЫ ===== */
+/* SCREENS */
 .screen { display: none; animation: fadeIn 0.3s ease; }
 .screen.active { display: block; }
+.page-title { font-size: 22px; font-weight: 800; margin: 0 0 16px; }
+.section-title { font-size: 15px; font-weight: 700; margin: 20px 0 12px; color: var(--hint); }
 
-.page-title {
-    font-size: 22px;
-    font-weight: 800;
-    margin: 0 0 16px 0;
+.empty {
+    text-align: center; color: var(--hint);
+    padding: 40px 20px; font-size: 14px; line-height: 1.6;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
 }
+.empty .ico { width: 48px; height: 48px; opacity: 0.4; }
 
-/* ===== ПОРТФЕЛЬ ===== */
+/* PROFILE */
+.balance-hero {
+    background: linear-gradient(135deg, rgba(251,191,36,0.15), rgba(78,140,245,0.15));
+    border: 1px solid var(--border); border-radius: 18px;
+    padding: 22px; text-align: center; margin-bottom: 20px;
+}
+.balance-hero-label { font-size: 13px; color: var(--hint); margin-bottom: 8px; }
+.balance-hero-value {
+    font-size: 34px; font-weight: 900; color: var(--gold);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.balance-hero-value .ico { width: 30px; height: 30px; }
+
 .position {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
 }
-.pos-info { flex: 1; }
+.pos-info { flex: 1; min-width: 0; }
 .pos-q { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
 .pos-detail { font-size: 12px; color: var(--hint); }
 .pos-side {
-    font-size: 12px;
-    font-weight: 800;
-    padding: 5px 12px;
-    border-radius: 10px;
-    color: #fff;
-    white-space: nowrap;
+    font-size: 11px; font-weight: 800; padding: 6px 10px;
+    border-radius: 10px; color: #fff; white-space: nowrap;
+    display: flex; align-items: center; gap: 4px;
 }
 .side-yes { background: var(--yes); }
 .side-no { background: var(--no); }
-.empty {
-    text-align: center;
-    color: var(--hint);
-    padding: 40px 20px;
-    font-size: 14px;
-    line-height: 1.6;
-}
+.side-open { background: var(--accent); }
+.side-won { background: var(--gold); color: #000; }
+.side-lost { background: #4b5563; }
 
-/* ===== ФОРМА СОЗДАНИЯ ===== */
+/* FORMS */
 .form-group { margin-bottom: 16px; }
-.form-label {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--hint);
-    margin-bottom: 8px;
-}
+.form-label { display: block; font-size: 13px; font-weight: 600; color: var(--hint); margin-bottom: 8px; }
 .form-input, .form-select {
-    width: 100%;
-    padding: 14px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-size: 15px;
-    font-family: inherit;
-    outline: none;
+    width: 100%; padding: 14px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--card);
+    color: var(--text); font-size: 15px; font-family: inherit; outline: none;
     transition: border-color 0.2s;
 }
 .form-input:focus, .form-select:focus { border-color: var(--accent); }
 .form-btn {
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 14px;
-    background: var(--accent);
-    color: var(--accent-text);
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: opacity 0.2s;
+    width: 100%; padding: 15px; border: none; border-radius: 14px;
+    background: var(--accent); color: var(--accent-text);
+    font-size: 16px; font-weight: 700; cursor: pointer;
+    transition: opacity 0.2s; font-family: inherit;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
 }
 .form-btn:active { opacity: 0.8; }
-.form-btn:disabled { opacity: 0.4; }
 
-/* ===== МОДАЛКА ===== */
+/* MODAL */
 .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.6);
-    backdrop-filter: blur(4px);
-    z-index: 100;
-    display: none;
-    align-items: flex-end;
-    justify-content: center;
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px); z-index: 100;
+    display: none; align-items: flex-end; justify-content: center;
 }
 .modal-overlay.open { display: flex; }
 .modal {
-    background: var(--card-2);
-    width: 100%;
-    max-width: 480px;
+    background: var(--card-2); width: 100%; max-width: 480px;
     border-radius: 24px 24px 0 0;
     padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px));
-    max-height: 85vh;
-    overflow-y: auto;
+    max-height: 85vh; overflow-y: auto;
     animation: slideUp 0.3s ease;
 }
-@keyframes slideUp {
-    from { transform: translateY(100%); }
-    to { transform: translateY(0); }
-}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 .modal-handle {
-    width: 40px;
-    height: 4px;
-    background: var(--hint);
-    opacity: 0.4;
-    border-radius: 3px;
-    margin: 0 auto 16px;
+    width: 40px; height: 4px; background: var(--hint);
+    opacity: 0.4; border-radius: 3px; margin: 0 auto 16px;
 }
-.modal-q {
-    font-size: 19px;
-    font-weight: 700;
-    line-height: 1.35;
+.modal-title { font-size: 18px; font-weight: 800; margin-bottom: 16px; }
+.modal-q { font-size: 18px; font-weight: 700; line-height: 1.35; margin-bottom: 8px; }
+.modal-meta { font-size: 13px; color: var(--hint); margin-bottom: 20px; }
+.big-prob { text-align: center; margin: 20px 0; }
+.big-prob-num { font-size: 48px; font-weight: 900; color: var(--yes); line-height: 1; }
+.big-prob-label { font-size: 13px; color: var(--hint); margin-top: 4px; }
+.stake-row { display: flex; gap: 8px; margin-bottom: 14px; }
+.stake-opt {
+    flex: 1; padding: 12px; border-radius: 12px;
+    background: var(--card); border: 2px solid var(--border);
+    text-align: center; font-weight: 700; font-size: 14px;
+    cursor: pointer; transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+}
+.stake-opt.selected { border-color: var(--accent); background: rgba(78,140,245,0.15); color: var(--accent); }
+
+/* ADMIN */
+.admin-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px; margin-bottom: 14px;
+}
+.admin-title {
+    font-size: 14px; font-weight: 800; color: var(--hint);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 6px;
+}
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat-item {
+    background: var(--card-2); border-radius: 12px; padding: 12px;
+}
+.stat-value { font-size: 20px; font-weight: 800; color: var(--accent); }
+.stat-label { font-size: 11px; color: var(--hint); margin-top: 2px; }
+.admin-btn {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; padding: 14px; margin-bottom: 8px;
+    background: var(--card-2); border: 1px solid var(--border);
+    border-radius: 12px; color: var(--text);
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    font-family: inherit; text-align: left;
+    transition: border-color 0.2s;
+}
+.admin-btn:active { border-color: var(--accent); }
+.admin-btn.danger { color: #f87171; }
+.admin-btn .ico { width: 18px; height: 18px; }
+
+.admin-market {
+    background: var(--card-2); border-radius: 12px; padding: 12px;
     margin-bottom: 8px;
 }
-.modal-meta {
-    font-size: 13px;
-    color: var(--hint);
-    margin-bottom: 20px;
+.admin-market-q { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.admin-market-info {
+    font-size: 11px; color: var(--hint); margin-bottom: 10px;
+    display: flex; gap: 8px; flex-wrap: wrap;
 }
-.big-prob {
-    text-align: center;
-    margin: 20px 0;
+.admin-actions-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.admin-mini-btn {
+    flex: 1; min-width: 60px; padding: 8px 10px; border-radius: 8px;
+    border: none; font-size: 12px; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    font-family: inherit;
 }
-.big-prob-num {
-    font-size: 48px;
-    font-weight: 900;
-    color: var(--yes);
-    line-height: 1;
+.admin-mini-btn.yes { background: var(--yes); color: #fff; }
+.admin-mini-btn.no { background: var(--no); color: #fff; }
+.admin-mini-btn.del { background: rgba(239,68,68,0.15); color: #f87171; }
+.admin-mini-btn.view { background: rgba(78,140,245,0.15); color: var(--accent); }
+
+/* REPORT MODAL */
+.report-block {
+    background: var(--card); border-radius: 12px;
+    padding: 12px; margin-bottom: 10px;
 }
-.big-prob-label {
-    font-size: 13px;
-    color: var(--hint);
-    margin-top: 4px;
+.report-q { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.report-status { font-size: 11px; color: var(--hint); margin-bottom: 8px; }
+.report-bet {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 0; border-top: 1px solid var(--border); font-size: 13px;
+}
+.report-bet-name { font-weight: 600; }
+.report-bet-side {
+    font-weight: 700; font-size: 11px;
+    padding: 3px 8px; border-radius: 6px; color: #fff;
 }
 
-.stake-row {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 14px;
+/* ONBOARDING */
+.onboarding {
+    position: fixed; inset: 0;
+    background: linear-gradient(180deg, var(--bg-start), var(--bg-end));
+    z-index: 1000; display: flex; flex-direction: column;
+    padding: 20px;
 }
-.stake-opt {
-    flex: 1;
-    padding: 12px;
-    border-radius: 12px;
-    background: var(--card);
-    border: 2px solid var(--border);
-    text-align: center;
-    font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.15s;
+.onboarding.hidden { display: none; }
+.story-progress { display: flex; gap: 4px; margin-bottom: 20px; }
+.story-seg {
+    flex: 1; height: 3px; background: rgba(255,255,255,0.2);
+    border-radius: 2px; transition: background 0.3s;
 }
-.stake-opt.selected {
-    border-color: var(--accent);
-    background: rgba(78,140,245,0.15);
+.story-seg.filled { background: var(--accent); }
+.story-slide {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 20px; gap: 22px;
+}
+.story-icon {
+    width: 110px; height: 110px; display: flex;
+    align-items: center; justify-content: center;
+    background: rgba(78,140,245,0.15); border-radius: 32px;
     color: var(--accent);
 }
+.story-icon .ico { width: 60px; height: 60px; }
+.story-title { font-size: 26px; font-weight: 800; margin: 0; line-height: 1.2; }
+.story-desc {
+    font-size: 15px; color: var(--hint);
+    line-height: 1.6; max-width: 340px; margin: 0;
+}
+.story-nav {
+    display: flex; gap: 12px;
+    padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px));
+}
+.story-btn {
+    flex: 1; padding: 16px; border-radius: 14px;
+    border: 1px solid var(--border); background: var(--card);
+    color: var(--text); font-size: 16px; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+}
+.story-btn.primary {
+    background: var(--accent); color: var(--accent-text); border-color: var(--accent);
+}
+.story-close {
+    position: absolute; top: 20px; right: 20px;
+    width: 38px; height: 38px; border-radius: 50%;
+    border: none; background: var(--card); color: var(--text);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
 
-/* ===== TOAST ===== */
+/* TOAST */
 .toast {
-    position: fixed;
-    bottom: 90px;
-    left: 50%;
+    position: fixed; bottom: 90px; left: 50%;
     transform: translateX(-50%) translateY(20px);
-    background: var(--accent);
-    color: var(--accent-text);
-    padding: 12px 22px;
-    border-radius: 14px;
-    font-size: 14px;
-    font-weight: 700;
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.3s ease;
-    z-index: 200;
-    white-space: nowrap;
+    background: var(--accent); color: var(--accent-text);
+    padding: 12px 22px; border-radius: 14px;
+    font-size: 14px; font-weight: 700; opacity: 0;
+    pointer-events: none; transition: all 0.3s ease;
+    z-index: 200; max-width: 90vw;
     box-shadow: 0 6px 24px rgba(0,0,0,0.3);
-    max-width: 90vw;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-}
-
-/* ===== БАЛАНС В БОЛЬШОМ ВИДЕ ===== */
-.balance-hero {
-    background: linear-gradient(135deg, rgba(251,191,36,0.15), rgba(78,140,245,0.15));
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 20px;
     text-align: center;
-    margin-bottom: 20px;
 }
-.balance-hero-label {
-    font-size: 13px;
-    color: var(--hint);
-    margin-bottom: 6px;
-}
-.balance-hero-value {
-    font-size: 34px;
-    font-weight: 900;
-    color: var(--gold);
-}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
-<div class="app">
 
-    <!-- ШАПКА -->
+<!-- ONBOARDING -->
+<div class="onboarding hidden" id="onboarding">
+    <div class="story-progress" id="storyProgress"></div>
+    <button class="story-close" id="storyClose">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+    </button>
+    <div class="story-slide" id="storySlide"></div>
+    <div class="story-nav">
+        <button class="story-btn" id="storyPrev">← Назад</button>
+        <button class="story-btn primary" id="storyNext">Далее →</button>
+    </div>
+</div>
+
+<!-- APP -->
+<div class="app">
     <div class="header">
-        <div class="logo"><span>🎲</span> Лудка КН*</div>
+        <div class="logo">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.3" fill="currentColor" stroke="none"/></svg>
+            Лудка КН*
+        </div>
         <div class="user-chip" id="userChip">
-            <div class="user-balance">🪙 <span id="balanceVal">1000</span></div>
-            <div class="user-avatar" id="userAvatar">?</div>
+            <div class="user-balance">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fbbf24"/><circle cx="12" cy="12" r="7" fill="none" stroke="#78350f" stroke-width="1.5"/><path d="M12 8v8M9 12h6" stroke="#78350f" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span id="balanceVal">0</span>
+            </div>
+            <div class="user-avatar" id="userAvatar"></div>
         </div>
     </div>
 
-    <!-- ЭКРАН: СТАВКИ -->
+    <!-- MARKETS -->
     <div class="screen active" id="screen-markets">
         <div id="marketsList"></div>
     </div>
 
-    <!-- ЭКРАН: ПОРТФЕЛЬ -->
+    <!-- PROFILE -->
     <div class="screen" id="screen-portfolio">
-        <h2 class="page-title">💼 Мой профиль</h2>
+        <h2 class="page-title">Профиль</h2>
         <div class="balance-hero">
             <div class="balance-hero-label">Мой баланс</div>
-            <div class="balance-hero-value">🪙 <span id="balanceBig">1000</span></div>
+            <div class="balance-hero-value">
+                <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fbbf24"/><circle cx="12" cy="12" r="7" fill="none" stroke="#78350f" stroke-width="1.5"/><path d="M12 8v8M9 12h6" stroke="#78350f" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span id="balanceBig">0</span>
+            </div>
         </div>
-        <h2 class="page-title" style="font-size:18px;">Мои ставки</h2>
+        <h2 class="section-title">Мои ставки</h2>
         <div id="portfolioList"></div>
     </div>
 
-    <!-- ЭКРАН: СОЗДАТЬ -->
+    <!-- CREATE -->
     <div class="screen" id="screen-create">
-        <h2 class="page-title">➕ Предложить ставку</h2>
+        <h2 class="page-title">Предложить ставку</h2>
         <div class="form-group">
             <label class="form-label">Вопрос</label>
             <input class="form-input" id="newQuestion" placeholder="Например: Пойдём в кино в пятницу?" maxlength="90">
         </div>
-        <div class="form-group">
-            <label class="form-label">Эмодзи (необязательно)</label>
-            <input class="form-input" id="newEmoji" placeholder="🔮" maxlength="2" value="🔮">
-        </div>
-        <button class="form-btn" id="createBtn">Предложить</button>
+        <button class="form-btn" id="createBtn">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+            Предложить
+        </button>
     </div>
 
+    <!-- ADMIN -->
+    <div class="screen" id="screen-admin" style="display:none;">
+        <h2 class="page-title">Админ-панель</h2>
+
+        <div class="admin-card">
+            <div class="admin-title">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+                Статистика
+            </div>
+            <div class="stats-grid" id="adminStats"></div>
+        </div>
+
+        <div class="admin-card">
+            <div class="admin-title">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8" cy="16" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/></svg>
+                Управление рынками
+            </div>
+            <div id="adminMarketsList"></div>
+        </div>
+
+        <div class="admin-card">
+            <div class="admin-title">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>
+                Отчёты
+            </div>
+            <button class="admin-btn" id="adminShowReport">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>
+                Показать отчёт в приложении
+            </button>
+            <button class="admin-btn" id="adminSendReport">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                Отправить отчёт боту
+            </button>
+        </div>
+
+        <div class="admin-card">
+            <div class="admin-title">
+                <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6A7 7 0 0 0 19 12z"/></svg>
+                Управление
+            </div>
+            <button class="admin-btn" id="adminOnboarding">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4z M16 4v13"/></svg>
+                Открыть онбординг
+            </button>
+            <button class="admin-btn" id="adminAddCoins">
+                <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fbbf24"/><circle cx="12" cy="12" r="7" fill="none" stroke="#78350f" stroke-width="1.5"/><path d="M12 8v8M9 12h6" stroke="#78350f" stroke-width="1.8" stroke-linecap="round"/></svg>
+                Добавить себе 500 монет
+            </button>
+            <button class="admin-btn danger" id="adminResetBalance">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>
+                Сбросить баланс до 1000
+            </button>
+            <button class="admin-btn danger" id="adminClearAll">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+                Очистить все данные
+            </button>
+        </div>
+    </div>
 </div>
 
-<!-- ТАБ-БАР -->
+<!-- TABS -->
 <div class="tabbar">
-    <div class="tab active" data-screen="markets"><span class="icon">🎲</span>Ставки</div>
-    <div class="tab" data-screen="portfolio"><span class="icon">💼</span>Профиль</div>
-    <div class="tab" data-screen="create"><span class="icon">➕</span>Предложить</div>
+    <div class="tab active" data-screen="markets">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.3" fill="currentColor" stroke="none"/></svg>
+        Ставки
+    </div>
+    <div class="tab" data-screen="portfolio">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+        Профиль
+    </div>
+    <div class="tab" data-screen="create">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+        Предложить
+    </div>
+    <div class="tab" data-screen="admin" id="adminTab" style="display:none;">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6A7 7 0 0 0 19 12z"/></svg>
+        Админ
+    </div>
 </div>
 
-<!-- МОДАЛКА -->
 <div class="modal-overlay" id="modalOverlay">
     <div class="modal" id="modalContent"></div>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -509,7 +524,14 @@ html, body {
     tg.ready();
     tg.expand();
 
-    // ===== ТЕМА =====
+    // ======================= НАСТРОЙКИ =======================
+    // 👇 ЗАМЕНИТЕ НА ВАШ TELEGRAM ID (узнать: @userinfobot)
+    // Если 0 — админом считается любой пользователь (режим разработки)
+    const ADMIN_TELEGRAM_ID = Daniil_Volkov_21;
+    const STORAGE_KEY = 'ludka_kn_v2';
+    const START_BALANCE = 1000;
+
+    // ======================= ТЕМА =======================
     function applyTheme() {
         const r = document.documentElement.style;
         if (tg.backgroundColor) r.setProperty('--tg-theme-bg-color', tg.backgroundColor);
@@ -522,10 +544,20 @@ html, body {
     applyTheme();
     tg.onEvent('themeChanged', applyTheme);
 
-    // ===== ДАННЫЕ =====
-    const STORAGE_KEY = 'ludka_kn_v1';
-    const START_BALANCE = 1000;
+    // ======================= ПОЛЬЗОВАТЕЛЬ =======================
+    const tgUser = tg.initDataUnsafe && tg.initDataUnsafe.user;
 
+    function getMyId() { return tgUser ? tgUser.id : 'local'; }
+    function getMyName() {
+        if (!tgUser) return 'Гость';
+        return [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || tgUser.username || 'Гость';
+    }
+    function isAdmin() {
+        if (ADMIN_TELEGRAM_ID === 0) return true;
+        return tgUser && tgUser.id === ADMIN_TELEGRAM_ID;
+    }
+
+    // ======================= СОСТОЯНИЕ =======================
     function loadState() {
         try {
             const raw = localStorage.getItem(STORAGE_KEY);
@@ -533,186 +565,184 @@ html, body {
         } catch(e) {}
         return null;
     }
-
+    let state = loadState() || {
+        balance: START_BALANCE,
+        markets: [],       // ← никаких изначальных рынков
+        onboardingShown: false
+    };
     function saveState() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
     }
 
-    const defaultMarkets = [
-        {
-            id: 1,
-            question: 'Пойдём всей семьёй в кино в эту пятницу?',
-            emoji: '🎬',
-            yesVotes: 34, noVotes: 12,
-            volume: 460,
-            author: 'Система'
-        },
-        {
-            id: 2,
-            question: 'Кто-то приготовит ужин дома сегодня?',
-            emoji: '🍳',
-            yesVotes: 22, noVotes: 28,
-            volume: 500,
-            author: 'Система'
-        },
-        {
-            id: 3,
-            question: 'Успеем нарядить ёлку до выходных?',
-            emoji: '🎄',
-            yesVotes: 41, noVotes: 9,
-            volume: 500,
-            author: 'Система'
-        }
-    ];
-
-    let state = loadState() || {
-        balance: START_BALANCE,
-        markets: defaultMarkets,
-        positions: []
-    };
-
-    // ===== ПОЛЬЗОВАТЕЛЬ ИЗ TELEGRAM =====
-    const tgUser = tg.initDataUnsafe?.user;
-
-    function initUser() {
-        const avatar = document.getElementById('userAvatar');
-        const chip = document.getElementById('userChip');
-
-        if (tgUser) {
-            // Аватар — первая буква имени, или photo_url если есть
-            if (tgUser.photo_url) {
-                avatar.innerHTML = `<img src="${tgUser.photo_url}" alt="">`;
-            } else {
-                const initial = (tgUser.first_name || '?').charAt(0).toUpperCase();
-                avatar.textContent = initial;
-            }
-            // Клик по чипу — переход в профиль
-            chip.addEventListener('click', () => switchScreen('portfolio'));
-        } else {
-            // Гость
-            avatar.textContent = 'Г';
-            chip.addEventListener('click', () => switchScreen('portfolio'));
-        }
-    }
-
-    // ===== УТИЛИТЫ =====
+    // ======================= УТИЛИТЫ =======================
     function toast(msg) {
         const el = document.getElementById('toast');
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(el._t);
-        el._t = setTimeout(() => el.classList.remove('show'), 1800);
+        el._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+    function fmt(n) { return n.toLocaleString('ru-RU'); }
+    function escapeHtml(s) {
+        return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
-    function fmtCoin(n) { return n.toLocaleString('ru-RU'); }
-
+    // Сумма ставок рынка по стороне
+    function sideSum(m, side) {
+        return m.bets.filter(b => b.side === side).reduce((s, b) => s + b.amount, 0);
+    }
+    function getVolume(m) { return m.bets.reduce((s, b) => s + b.amount, 0); }
     function calcProb(m) {
-        const total = m.yesVotes + m.noVotes;
-        return total === 0 ? 50 : Math.round((m.yesVotes / total) * 100);
+        const y = sideSum(m, 'yes');
+        const n = sideSum(m, 'no');
+        const t = y + n;
+        return t === 0 ? 50 : Math.round(y / t * 100);
     }
 
+    // Мои ставки (собранные из всех рынков)
+    function getMyBets() {
+        const out = [];
+        state.markets.forEach(m => {
+            m.bets.forEach(b => {
+                if (b.userId === getMyId()) {
+                    out.push({
+                        ...b,
+                        marketQuestion: m.question,
+                        marketStatus: m.status,
+                        outcome: m.outcome,
+                        isWin: m.status === 'closed' && b.side === m.outcome,
+                        isLose: m.status === 'closed' && b.side !== m.outcome
+                    });
+                }
+            });
+        });
+        return out.sort((a, b) => b.timestamp - a.timestamp);
+    }
+
+    // ======================= БАЛАНС =======================
     function updateBalanceUI() {
-        const v = fmtCoin(state.balance);
+        const v = fmt(state.balance);
         document.getElementById('balanceVal').textContent = v;
         const big = document.getElementById('balanceBig');
         if (big) big.textContent = v;
     }
 
-    // ===== СПИСОК СТАВОК =====
+    // ======================= ШАПКА / АВАТАР =======================
+    function initUser() {
+        const avatar = document.getElementById('userAvatar');
+        if (tgUser) {
+            if (tgUser.photo_url) {
+                avatar.innerHTML = `<img src="${tgUser.photo_url}" alt="">`;
+            } else {
+                avatar.textContent = (tgUser.first_name || '?').charAt(0).toUpperCase();
+            }
+        } else {
+            avatar.textContent = 'Г';
+        }
+        document.getElementById('userChip').addEventListener('click', () => switchScreen('portfolio'));
+    }
+
+    // ======================= МАРКЕТЫ =======================
     function renderMarkets() {
         const list = document.getElementById('marketsList');
         list.innerHTML = '';
 
         if (state.markets.length === 0) {
-            list.innerHTML = '<div class="empty">Пока нет ни одной ставки.<br>Предложите первую! ➕</div>';
+            list.innerHTML = `
+                <div class="empty">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8" cy="16" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/></svg>
+                    <div>Пока нет ни одной ставки.<br>Предложите первую на вкладке «Предложить».</div>
+                </div>`;
             return;
         }
 
         state.markets.forEach(m => {
             const prob = calcProb(m);
+            const vol = getVolume(m);
+            const isClosed = m.status === 'closed';
+
             const card = document.createElement('div');
-            card.className = 'market-card';
+            card.className = 'market-card' + (isClosed ? ' closed' : '');
             card.innerHTML = `
-                <div class="market-top">
-                    <div class="market-question">${escapeHtml(m.question)}</div>
-                    <div class="market-emoji">${m.emoji || '🔮'}</div>
-                </div>
+                <div class="market-q">${escapeHtml(m.question)}</div>
                 <div class="market-meta">
-                    <span>👤 ${escapeHtml(m.author || 'Аноним')}</span>
-                    <span>💰 ${fmtCoin(m.volume)} 🪙</span>
+                    <span>
+                        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+                        ${escapeHtml(m.author)}
+                    </span>
+                    <span>
+                        <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v10M9.5 11h5M9.5 13h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        ${fmt(vol)}
+                    </span>
                 </div>
-                <div class="prob-bar">
-                    <div class="prob-yes" style="width:${prob}%"></div>
-                </div>
+                <div class="prob-bar"><div class="prob-yes" style="width:${prob}%"></div></div>
                 <div class="prob-labels">
                     <span class="prob-yes-label">Да ${prob}%</span>
                     <span class="prob-no-label">Нет ${100-prob}%</span>
                 </div>
                 <div class="market-actions">
-                    <button class="btn-yes" data-id="${m.id}" data-side="yes">Да</button>
-                    <button class="btn-no" data-id="${m.id}" data-side="no">Нет</button>
+                    <button class="btn-yes" data-id="${m.id}" data-side="yes" ${isClosed ? 'disabled' : ''}>
+                        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        Да
+                    </button>
+                    <button class="btn-no" data-id="${m.id}" data-side="no" ${isClosed ? 'disabled' : ''}>
+                        <svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+                        Нет
+                    </button>
                 </div>
-                <div class="volume">Объём: ${fmtCoin(m.volume)} 🪙</div>
+                ${isClosed ? `
+                    <div class="outcome-badge ${m.outcome === 'yes' ? 'outcome-yes' : 'outcome-no'}">
+                        ${m.outcome === 'yes'
+                            ? '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg> Завершено: ДА'
+                            : '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg> Завершено: НЕТ'}
+                    </div>` : ''}
+                <div class="volume">Объём: ${fmt(vol)} монет</div>
             `;
 
-            card.addEventListener('click', (e) => {
-                if (e.target.classList.contains('btn-yes') ||
-                    e.target.classList.contains('btn-no')) return;
-                openMarketModal(m.id);
-            });
-
-            card.querySelector('.btn-yes').addEventListener('click', (e) => {
-                e.stopPropagation();
-                openMarketModal(m.id, 'yes');
-            });
-            card.querySelector('.btn-no').addEventListener('click', (e) => {
-                e.stopPropagation();
-                openMarketModal(m.id, 'no');
-            });
-
+            if (!isClosed) {
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('.btn-yes') || e.target.closest('.btn-no')) return;
+                    openMarketModal(m.id);
+                });
+                card.querySelector('.btn-yes').addEventListener('click', (e) => {
+                    e.stopPropagation(); openMarketModal(m.id, 'yes');
+                });
+                card.querySelector('.btn-no').addEventListener('click', (e) => {
+                    e.stopPropagation(); openMarketModal(m.id, 'no');
+                });
+            }
             list.appendChild(card);
         });
     }
 
-    function escapeHtml(str) {
-        return String(str)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
-    }
-
-    // ===== МОДАЛКА =====
-    let currentModal = { marketId: null, side: null, stake: 50 };
+    // ======================= МОДАЛКА СТАВКИ =======================
+    let currentModal = { marketId: null, side: 'yes', stake: 50 };
 
     function openMarketModal(marketId, preselectSide) {
         const m = state.markets.find(x => x.id === marketId);
-        if (!m) return;
+        if (!m || m.status === 'closed') return;
 
         currentModal = { marketId, side: preselectSide || 'yes', stake: 50 };
         const prob = calcProb(m);
+        const vol = getVolume(m);
 
         const modal = document.getElementById('modalContent');
         modal.innerHTML = `
             <div class="modal-handle"></div>
-            <div class="modal-q">${m.emoji || '🔮'} ${escapeHtml(m.question)}</div>
-            <div class="modal-meta">👤 ${escapeHtml(m.author || 'Аноним')} · 💰 ${fmtCoin(m.volume)} 🪙</div>
-
+            <div class="modal-q">${escapeHtml(m.question)}</div>
+            <div class="modal-meta">Автор: ${escapeHtml(m.author)} · Объём: ${fmt(vol)} монет</div>
             <div class="big-prob">
-                <div class="big-prob-num" id="modalProb">${prob}%</div>
+                <div class="big-prob-num">${prob}%</div>
                 <div class="big-prob-label">вероятность «Да»</div>
             </div>
-
             <div class="prob-bar" style="height:10px;margin-bottom:16px;">
                 <div class="prob-yes" style="width:${prob}%"></div>
             </div>
-
             <div class="form-label">Ваш прогноз</div>
             <div class="stake-row" id="sideRow">
-                <div class="stake-opt ${currentModal.side==='yes'?'selected':''}" data-side="yes">✅ Да</div>
-                <div class="stake-opt ${currentModal.side==='no'?'selected':''}" data-side="no">❌ Нет</div>
+                <div class="stake-opt ${currentModal.side==='yes'?'selected':''}" data-side="yes">Да</div>
+                <div class="stake-opt ${currentModal.side==='no'?'selected':''}" data-side="no">Нет</div>
             </div>
-
             <div class="form-label">Сумма ставки</div>
             <div class="stake-row" id="stakeRow">
                 <div class="stake-opt" data-stake="10">10</div>
@@ -720,8 +750,7 @@ html, body {
                 <div class="stake-opt" data-stake="100">100</div>
                 <div class="stake-opt" data-stake="250">250</div>
             </div>
-
-            <button class="form-btn" id="placeBetBtn">Поставить 50 🪙</button>
+            <button class="form-btn" id="placeBetBtn">Поставить 50</button>
         `;
 
         modal.querySelectorAll('#sideRow .stake-opt').forEach(el => {
@@ -731,16 +760,14 @@ html, body {
                 el.classList.add('selected');
             });
         });
-
         modal.querySelectorAll('#stakeRow .stake-opt').forEach(el => {
             el.addEventListener('click', () => {
                 currentModal.stake = parseInt(el.dataset.stake, 10);
                 modal.querySelectorAll('#stakeRow .stake-opt').forEach(o => o.classList.remove('selected'));
                 el.classList.add('selected');
-                document.getElementById('placeBetBtn').textContent = `Поставить ${currentModal.stake} 🪙`;
+                document.getElementById('placeBetBtn').textContent = `Поставить ${currentModal.stake}`;
             });
         });
-
         document.getElementById('placeBetBtn').addEventListener('click', placeBet);
         document.getElementById('modalOverlay').classList.add('open');
     }
@@ -748,38 +775,24 @@ html, body {
     function closeModal() {
         document.getElementById('modalOverlay').classList.remove('open');
     }
-
     document.getElementById('modalOverlay').addEventListener('click', (e) => {
         if (e.target.id === 'modalOverlay') closeModal();
     });
 
-    // ===== СТАВКА =====
+    // ======================= СТАВКА =======================
     function placeBet() {
         const { marketId, side, stake } = currentModal;
         const m = state.markets.find(x => x.id === marketId);
-        if (!m) return;
-
-        if (state.balance < stake) {
-            toast('Недостаточно монет 🪙');
-            return;
-        }
+        if (!m || m.status === 'closed') return;
+        if (state.balance < stake) { toast('Недостаточно монет'); return; }
 
         state.balance -= stake;
-
-        const weight = Math.max(1, Math.round(stake / 10));
-        if (side === 'yes') m.yesVotes += weight;
-        else m.noVotes += weight;
-        m.volume += stake;
-
-        state.positions.push({
-            id: Date.now(),
-            marketId: m.id,
-            question: m.question,
-            emoji: m.emoji,
+        m.bets.push({
+            userId: getMyId(),
+            userName: getMyName(),
             side,
-            stake,
-            prob: calcProb(m),
-            createdAt: Date.now()
+            amount: stake,
+            timestamp: Date.now()
         });
 
         saveState();
@@ -787,109 +800,402 @@ html, body {
         closeModal();
         renderMarkets();
         renderPortfolio();
-        toast(`Ставка ${stake} 🪙 на «${side === 'yes' ? 'Да' : 'Нет'}» принята`);
+        renderAdmin();
+        toast(`Ставка ${stake} на «${side === 'yes' ? 'Да' : 'Нет'}» принята`);
 
-        try {
-            tg.sendData(JSON.stringify({
-                action: 'bet_placed',
-                market_id: m.id,
-                side,
-                stake,
-                question: m.question
-            }));
-        } catch(e) {}
+        try { tg.sendData(JSON.stringify({ action: 'bet_placed', market_id: m.id, side, stake, question: m.question })); } catch(e) {}
     }
 
-    // ===== ПРОФИЛЬ =====
+    // ======================= ПРОФИЛЬ =======================
     function renderPortfolio() {
         const box = document.getElementById('portfolioList');
         box.innerHTML = '';
+        const bets = getMyBets();
 
-        if (state.positions.length === 0) {
-            box.innerHTML = '<div class="empty">Здесь появятся ваши ставки.<br>Выберите ставку и сделайте первый прогноз! 🔮</div>';
+        if (bets.length === 0) {
+            box.innerHTML = '<div class="empty">Здесь появятся ваши ставки.</div>';
             return;
         }
+        bets.forEach(b => {
+            let cls = 'side-open', label = 'В игре';
+            if (b.isWin) { cls = 'side-won'; label = 'Победа'; }
+            else if (b.isLose) { cls = 'side-lost'; label = 'Проигрыш'; }
 
-        const positions = [...state.positions].reverse();
-        positions.forEach(p => {
             const el = document.createElement('div');
             el.className = 'position';
             el.innerHTML = `
                 <div class="pos-info">
-                    <div class="pos-q">${p.emoji || '🔮'} ${escapeHtml(p.question)}</div>
-                    <div class="pos-detail">Ставка: ${p.stake} 🪙 · Шанс был ${p.prob}%</div>
+                    <div class="pos-q">${escapeHtml(b.marketQuestion)}</div>
+                    <div class="pos-detail">${b.side === 'yes' ? 'Да' : 'Нет'} · ${b.amount} монет · ${label}</div>
                 </div>
-                <div class="pos-side ${p.side === 'yes' ? 'side-yes' : 'side-no'}">
-                    ${p.side === 'yes' ? 'ДА' : 'НЕТ'}
-                </div>
+                <div class="pos-side ${cls}">${label}</div>
             `;
             box.appendChild(el);
         });
     }
 
-    // ===== СОЗДАНИЕ СТАВКИ =====
+    // ======================= СОЗДАНИЕ РЫНКА =======================
     document.getElementById('createBtn').addEventListener('click', () => {
         const q = document.getElementById('newQuestion').value.trim();
-        const emoji = document.getElementById('newEmoji').value.trim() || '🔮';
+        if (q.length < 5) { toast('Введите вопрос (от 5 символов)'); return; }
 
-        if (q.length < 5) {
-            toast('Введите вопрос (от 5 символов)');
+        const m = {
+            id: Date.now(),
+            question: q,
+            author: getMyName(),
+            authorId: getMyId(),
+            createdAt: Date.now(),
+            status: 'open',
+            outcome: null,
+            closedAt: null,
+            bets: []
+        };
+        state.markets.unshift(m);
+        saveState();
+        renderMarkets();
+        renderAdmin();
+        document.getElementById('newQuestion').value = '';
+        toast('Ставка предложена!');
+        switchScreen('markets');
+
+        try { tg.sendData(JSON.stringify({ action: 'market_created', question: q, author: m.author })); } catch(e) {}
+    });
+
+    // ======================= АДМИН: ЗАВЕРШЕНИЕ РЫНКА =======================
+    function closeMarket(id, outcome) {
+        const m = state.markets.find(x => x.id === id);
+        if (!m || m.status === 'closed') return;
+
+        const totalWin = sideSum(m, outcome);
+        const totalLose = getVolume(m) - totalWin;
+
+        // Выплата текущему пользователю по его выигрышным ставкам
+        let myPayout = 0;
+        m.bets.forEach(b => {
+            if (b.side === outcome && b.userId === getMyId()) {
+                const share = totalWin > 0 ? (b.amount / totalWin) * totalLose : 0;
+                myPayout += b.amount + share;
+            }
+        });
+        myPayout = Math.round(myPayout);
+        state.balance += myPayout;
+
+        m.status = 'closed';
+        m.outcome = outcome;
+        m.closedAt = Date.now();
+
+        saveState();
+        updateBalanceUI();
+        renderMarkets();
+        renderPortfolio();
+        renderAdmin();
+
+        if (myPayout > 0) {
+            toast(`Рынок закрыт (${outcome === 'yes' ? 'ДА' : 'НЕТ'}). Вам начислено: ${fmt(myPayout)}`);
+        } else {
+            toast(`Рынок закрыт (${outcome === 'yes' ? 'ДА' : 'НЕТ'})`);
+        }
+
+        try { tg.sendData(JSON.stringify({ action: 'market_closed', market_id: m.id, outcome })); } catch(e) {}
+    }
+
+    // ======================= АДМИН: УДАЛЕНИЕ РЫНКА =======================
+    function deleteMarket(id) {
+        const m = state.markets.find(x => x.id === id);
+        if (!m) return;
+
+        // Возврат средств за открытые ставки текущего пользователя
+        if (m.status === 'open') {
+            let refund = 0;
+            m.bets.forEach(b => { if (b.userId === getMyId()) refund += b.amount; });
+            if (refund > 0) {
+                state.balance += refund;
+                toast(`Рынок удалён. Возврат: ${fmt(refund)}`);
+            } else {
+                toast('Рынок удалён');
+            }
+        } else {
+            toast('Рынок удалён');
+        }
+
+        state.markets = state.markets.filter(x => x.id !== id);
+        saveState();
+        updateBalanceUI();
+        renderMarkets();
+        renderPortfolio();
+        renderAdmin();
+    }
+
+    // ======================= АДМИН: ПАНЕЛЬ =======================
+    function renderAdmin() {
+        // Статистика
+        const statsBox = document.getElementById('adminStats');
+        if (statsBox) {
+            const open = state.markets.filter(m => m.status === 'open').length;
+            const closed = state.markets.filter(m => m.status === 'closed').length;
+            const totalVol = state.markets.reduce((s, m) => s + getVolume(m), 0);
+            const totalBets = state.markets.reduce((s, m) => s + m.bets.length, 0);
+            statsBox.innerHTML = `
+                <div class="stat-item"><div class="stat-value">${state.markets.length}</div><div class="stat-label">Всего рынков</div></div>
+                <div class="stat-item"><div class="stat-value">${open}</div><div class="stat-label">Открыто</div></div>
+                <div class="stat-item"><div class="stat-value">${closed}</div><div class="stat-label">Закрыто</div></div>
+                <div class="stat-item"><div class="stat-value">${totalBets}</div><div class="stat-label">Всего ставок</div></div>
+                <div class="stat-item" style="grid-column: span 2;"><div class="stat-value">${fmt(totalVol)}</div><div class="stat-label">Общий объём монет</div></div>
+            `;
+        }
+
+        // Список рынков для управления
+        const list = document.getElementById('adminMarketsList');
+        if (!list) return;
+        list.innerHTML = '';
+
+        if (state.markets.length === 0) {
+            list.innerHTML = '<div style="color:var(--hint);font-size:13px;padding:8px;">Нет рынков</div>';
             return;
         }
 
-        const authorName = tgUser?.first_name || 'Аноним';
+        state.markets.forEach(m => {
+            const vol = getVolume(m);
+            const el = document.createElement('div');
+            el.className = 'admin-market';
 
-        const newMarket = {
-            id: Date.now(),
-            question: q,
-            emoji,
-            yesVotes: 1,
-            noVotes: 1,
-            volume: 0,
-            author: authorName
-        };
+            let statusLine = '';
+            if (m.status === 'closed') {
+                statusLine = `<span style="color:${m.outcome === 'yes' ? 'var(--yes)' : 'var(--no)'};font-weight:800;">ЗАКРЫТ: ${m.outcome === 'yes' ? 'ДА' : 'НЕТ'}</span>`;
+            } else {
+                statusLine = `<span style="color:var(--accent);font-weight:800;">ОТКРЫТ</span>`;
+            }
 
-        state.markets.unshift(newMarket);
-        saveState();
-        renderMarkets();
+            el.innerHTML = `
+                <div class="admin-market-q">${escapeHtml(m.question)}</div>
+                <div class="admin-market-info">
+                    <span>${statusLine}</span>
+                    <span>· ${m.bets.length} ставок</span>
+                    <span>· ${fmt(vol)} монет</span>
+                </div>
+                <div class="admin-actions-row">
+                    <button class="admin-mini-btn view" data-act="view" data-id="${m.id}">Ставки</button>
+                    ${m.status === 'open' ? `
+                        <button class="admin-mini-btn yes" data-act="close-yes" data-id="${m.id}">Итог: ДА</button>
+                        <button class="admin-mini-btn no" data-act="close-no" data-id="${m.id}">Итог: НЕТ</button>
+                    ` : ''}
+                    <button class="admin-mini-btn del" data-act="del" data-id="${m.id}">Удалить</button>
+                </div>
+            `;
+            list.appendChild(el);
+        });
 
-        document.getElementById('newQuestion').value = '';
-        document.getElementById('newEmoji').value = '🔮';
+        list.querySelectorAll('.admin-mini-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = parseInt(btn.dataset.id, 10);
+                const act = btn.dataset.act;
+                if (act === 'view') showMarketBets(id);
+                else if (act === 'del') { if (confirm('Удалить рынок?')) deleteMarket(id); }
+                else if (act === 'close-yes') { if (confirm('Завершить рынок с исходом ДА?')) closeMarket(id, 'yes'); }
+                else if (act === 'close-no') { if (confirm('Завершить рынок с исходом НЕТ?')) closeMarket(id, 'no'); }
+            });
+        });
+    }
 
-        toast('Ставка предложена! 🎉');
-        switchScreen('markets');
+    // ======================= ОТЧЁТЫ =======================
+    function buildReportData() {
+        return state.markets.map(m => ({
+            id: m.id,
+            question: m.question,
+            status: m.status,
+            outcome: m.outcome,
+            author: m.author,
+            volume: getVolume(m),
+            bets: m.bets.map(b => ({
+                user: b.userName,
+                side: b.side,
+                amount: b.amount
+            }))
+        }));
+    }
 
+    function showMarketBets(id) {
+        const m = state.markets.find(x => x.id === id);
+        if (!m) return;
+        const modal = document.getElementById('modalContent');
+        modal.innerHTML = `
+            <div class="modal-handle"></div>
+            <div class="modal-title">Ставки на рынке</div>
+            <div class="modal-q" style="font-size:15px;">${escapeHtml(m.question)}</div>
+            <div class="modal-meta">Объём: ${fmt(getVolume(m))} монет · ${m.bets.length} ставок</div>
+            ${m.bets.length === 0 ? '<div class="empty" style="padding:20px;">Ставок пока нет</div>' :
+                m.bets.slice().sort((a,b) => b.timestamp - a.timestamp).map(b => `
+                    <div class="report-bet">
+                        <span class="report-bet-name">${escapeHtml(b.userName)}</span>
+                        <span>
+                            <span class="report-bet-side" style="background:${b.side === 'yes' ? 'var(--yes)' : 'var(--no)'}; margin-right:6px;">${b.side === 'yes' ? 'ДА' : 'НЕТ'}</span>
+                            <span style="font-weight:700;">${b.amount} монет</span>
+                        </span>
+                    </div>
+                `).join('')}
+        `;
+        document.getElementById('modalOverlay').classList.add('open');
+    }
+
+    function showFullReport() {
+        const report = buildReportData();
+        const modal = document.getElementById('modalContent');
+        let html = `<div class="modal-handle"></div><div class="modal-title">Полный отчёт по ставкам</div>`;
+        if (report.length === 0) {
+            html += '<div class="empty" style="padding:20px;">Пока нет рынков</div>';
+        } else {
+            report.forEach(r => {
+                const statusText = r.status === 'closed'
+                    ? `Закрыт: ${r.outcome === 'yes' ? 'ДА' : 'НЕТ'}`
+                    : 'Открыт';
+                html += `
+                    <div class="report-block">
+                        <div class="report-q">${escapeHtml(r.question)}</div>
+                        <div class="report-status">${statusText} · Автор: ${escapeHtml(r.author)} · Объём: ${fmt(r.volume)}</div>
+                        ${r.bets.length === 0
+                            ? '<div class="report-status">Нет ставок</div>'
+                            : r.bets.map(b => `
+                                <div class="report-bet">
+                                    <span class="report-bet-name">${escapeHtml(b.user)}</span>
+                                    <span>
+                                        <span class="report-bet-side" style="background:${b.side === 'yes' ? 'var(--yes)' : 'var(--no)'}; margin-right:6px;">${b.side === 'yes' ? 'ДА' : 'НЕТ'}</span>
+                                        <span style="font-weight:700;">${b.amount}</span>
+                                    </span>
+                                </div>
+                            `).join('')}
+                    </div>
+                `;
+            });
+        }
+        modal.innerHTML = html;
+        document.getElementById('modalOverlay').classList.add('open');
+    }
+
+    document.getElementById('adminShowReport').addEventListener('click', showFullReport);
+    document.getElementById('adminSendReport').addEventListener('click', () => {
+        const report = buildReportData();
         try {
-            tg.sendData(JSON.stringify({
-                action: 'market_created',
-                question: q,
-                author: authorName
-            }));
-        } catch(e) {}
+            tg.sendData(JSON.stringify({ action: 'get_report', data: report, ts: Date.now() }));
+            toast('Отчёт отправлен боту. Проверьте чат.');
+        } catch(e) {
+            toast('Не удалось отправить. Требуется бот.');
+        }
     });
 
-    // ===== НАВИГАЦИЯ =====
+    // ======================= АДМИН: ОСТАЛЬНЫЕ КНОПКИ =======================
+    document.getElementById('adminOnboarding').addEventListener('click', () => { showOnboarding(); });
+    document.getElementById('adminAddCoins').addEventListener('click', () => {
+        state.balance += 500;
+        saveState(); updateBalanceUI(); renderAdmin();
+        toast('+500 монет');
+    });
+    document.getElementById('adminResetBalance').addEventListener('click', () => {
+        if (!confirm('Сбросить баланс до 1000?')) return;
+        state.balance = START_BALANCE;
+        saveState(); updateBalanceUI(); renderAdmin();
+        toast('Баланс сброшен');
+    });
+    document.getElementById('adminClearAll').addEventListener('click', () => {
+        if (!confirm('Удалить ВСЕ данные (рынки, ставки, баланс)?')) return;
+        state = { balance: START_BALANCE, markets: [], onboardingShown: true };
+        saveState();
+        updateBalanceUI(); renderMarkets(); renderPortfolio(); renderAdmin();
+        toast('Все данные очищены');
+    });
+
+    // ======================= НАВИГАЦИЯ =======================
     function switchScreen(name) {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-
         const screen = document.getElementById('screen-' + name);
         const tab = document.querySelector(`.tab[data-screen="${name}"]`);
         if (screen) screen.classList.add('active');
         if (tab) tab.classList.add('active');
-
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     document.querySelectorAll('.tab').forEach(tab => {
         tab.addEventListener('click', () => switchScreen(tab.dataset.screen));
     });
 
-    // ===== ИНИЦИАЛИЗАЦИЯ =====
+    // ======================= ОНБОРДИНГ (СТОРИС) =======================
+    const ONBOARDING_SLIDES = [
+        {
+            icon: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.3" fill="currentColor" stroke="none"/></svg>',
+            title: 'Добро пожаловать в Лудка КН*',
+            desc: 'Семейное приложение для предсказаний на виртуальные монеты. Никаких реальных денег — только азарт и веселье.'
+        },
+        {
+            icon: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>',
+            title: 'Как делать ставки',
+            desc: 'Выбирайте события из списка. Нажмите «Да» или «Нет», укажите сумму монет. Каждая ставка уменьшает баланс, но даёт шанс на выигрыш.'
+        },
+        {
+            icon: '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fbbf24"/><circle cx="12" cy="12" r="7" fill="none" stroke="#78350f" stroke-width="1.5"/><path d="M12 8v8M9 12h6" stroke="#78350f" stroke-width="1.8" stroke-linecap="round"/></svg>',
+            title: 'Как работает выигрыш',
+            desc: 'Когда событие завершается, победители делят монеты проигравших пропорционально своим ставкам. Чем больше поставили на верный исход — тем больше заберёте.'
+        },
+        {
+            icon: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>',
+            title: 'Предлагайте свои события',
+            desc: 'На вкладке «Предложить» создавайте свои вопросы: «Пойдём в кино?», «Закажем пиццу?». Все смогут сделать ставку.'
+        },
+        {
+            icon: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6A7 7 0 0 0 19 12z"/></svg>',
+            title: 'Управление для админа',
+            desc: 'Админ может удалять рынки, объявлять результаты, запрашивать отчёты и видеть всю статистику по ставкам.'
+        }
+    ];
+    let storyIndex = 0;
+
+    function showOnboarding() {
+        storyIndex = 0;
+        renderStory();
+        document.getElementById('onboarding').classList.remove('hidden');
+    }
+    function renderStory() {
+        const s = ONBOARDING_SLIDES[storyIndex];
+        document.getElementById('storyProgress').innerHTML = ONBOARDING_SLIDES.map((_, i) =>
+            `<div class="story-seg ${i <= storyIndex ? 'filled' : ''}"></div>`
+        ).join('');
+        document.getElementById('storySlide').innerHTML = `
+            <div class="story-icon">${s.icon}</div>
+            <h2 class="story-title">${s.title}</h2>
+            <p class="story-desc">${s.desc}</p>
+        `;
+        document.getElementById('storyPrev').style.visibility = storyIndex === 0 ? 'hidden' : 'visible';
+        document.getElementById('storyNext').textContent =
+            storyIndex === ONBOARDING_SLIDES.length - 1 ? 'Готово ✓' : 'Далее →';
+    }
+    function nextStory() {
+        if (storyIndex < ONBOARDING_SLIDES.length - 1) { storyIndex++; renderStory(); }
+        else closeOnboarding();
+    }
+    function prevStory() { if (storyIndex > 0) { storyIndex--; renderStory(); } }
+    function closeOnboarding() {
+        document.getElementById('onboarding').classList.add('hidden');
+        state.onboardingShown = true;
+        saveState();
+    }
+    document.getElementById('storyNext').addEventListener('click', nextStory);
+    document.getElementById('storyPrev').addEventListener('click', prevStory);
+    document.getElementById('storyClose').addEventListener('click', closeOnboarding);
+
+    // ======================= ИНИЦИАЛИЗАЦИЯ =======================
     initUser();
     updateBalanceUI();
     renderMarkets();
     renderPortfolio();
+
+    if (isAdmin()) {
+        document.getElementById('adminTab').style.display = '';
+        document.getElementById('screen-admin').style.display = '';
+        renderAdmin();
+    }
+
+    // Показать онбординг при первом запуске
+    if (!state.onboardingShown) {
+        setTimeout(showOnboarding, 300);
+    }
 
     tg.MainButton.setText('Закрыть');
     tg.MainButton.show();
