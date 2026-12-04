@@ -165,7 +165,7 @@ html, body {
 .modal {
     background: var(--card-2); width: 100%; max-width: 480px;
     border-radius: 24px 24px 0 0;
-    padding: 20px 20px 24px; max-height: 85vh; overflow-y: auto;
+    padding: 20px 20px 24px; max-height: 90vh; overflow-y: auto;
 }
 .modal-handle {
     width: 40px; height: 4px; background: var(--hint);
@@ -219,47 +219,170 @@ html, body {
 .admin-mini-btn.yes { background: var(--yes); color: #fff; }
 .admin-mini-btn.no { background: var(--no); color: #fff; }
 .admin-mini-btn.del { background: rgba(239,68,68,0.15); color: #f87171; }
-.admin-mini-btn.view { background: rgba(78,140,245,0.15); color: var(--accent); }
 
-/* REPORT */
+/* ============ REPORT ============ */
 .report-summary {
-    display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
 }
 .report-summary-item {
-    flex: 1; min-width: 100px;
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 12px; text-align: center;
+    border-radius: 10px; padding: 10px 4px; text-align: center;
 }
-.report-summary-value { font-size: 22px; font-weight: 800; color: var(--accent); }
-.report-summary-label { font-size: 11px; color: var(--hint); margin-top: 2px; }
-.report-block { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 10px; }
-.report-q { font-size: 14px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
-.report-status { font-size: 11px; color: var(--hint); margin-bottom: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+.report-summary-value { font-size: 17px; font-weight: 800; color: var(--accent); line-height: 1.1; }
+.report-summary-label { font-size: 10px; color: var(--hint); margin-top: 3px; }
+
+.report-search-wrap {
+    position: relative;
+    margin-bottom: 10px;
+}
+.report-search {
+    width: 100%;
+    padding: 12px 14px 12px 38px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+.report-search:focus { border-color: var(--accent); }
+.report-search::placeholder { color: var(--hint); }
+.report-search-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    color: var(--hint);
+    pointer-events: none;
+}
+
+.report-filters {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+.report-chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--hint);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+.report-chip.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+}
+
+.report-found {
+    font-size: 11px;
+    color: var(--hint);
+    margin-bottom: 10px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.report-block {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; margin-bottom: 12px;
+}
+.report-q { font-size: 14px; font-weight: 700; margin-bottom: 6px; line-height: 1.35; }
+.report-status {
+    font-size: 11px; color: var(--hint); margin-bottom: 10px;
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+}
 .report-status-badge {
     padding: 2px 8px; border-radius: 6px; font-weight: 800; font-size: 10px;
+    text-transform: uppercase;
 }
 .report-status-open { background: rgba(78,140,245,0.15); color: var(--accent); }
 .report-status-closed-yes { background: rgba(34,197,94,0.15); color: var(--yes); }
 .report-status-closed-no { background: rgba(239,68,68,0.15); color: var(--no); }
-.report-bet {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 8px 0; border-top: 1px solid var(--border); font-size: 13px;
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 12px;
 }
-.report-bet:first-of-type { border-top: none; }
-.report-bet-left { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.report-table th {
+    text-align: left;
+    padding: 6px 4px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--hint);
+    border-bottom: 1px solid var(--border);
+    letter-spacing: 0.3px;
+}
+.report-table td {
+    padding: 8px 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: middle;
+}
+.report-table tr:last-child td { border-bottom: none; }
 .report-bet-avatar {
-    width: 24px; height: 24px; border-radius: 50%;
+    width: 22px; height: 22px; border-radius: 50%;
     background: linear-gradient(135deg, var(--accent), #764ba2);
     display: flex; align-items: center; justify-content: center;
-    font-size: 10px; font-weight: 800; color: #fff; flex-shrink: 0;
+    font-size: 10px; font-weight: 800; color: #fff;
+    flex-shrink: 0;
 }
-.report-bet-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.report-bet-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-.report-bet-side { font-weight: 800; font-size: 10px; padding: 3px 8px; border-radius: 6px; color: #fff; }
-.report-bet-amount { font-weight: 800; color: var(--gold); font-size: 13px; }
-.report-empty { font-size: 12px; color: var(--hint); padding: 4px 0; font-style: italic; }
+.report-bet-name {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-weight: 600;
+}
+.report-bet-side {
+    display: inline-block;
+    font-weight: 800; font-size: 10px; padding: 3px 8px;
+    border-radius: 6px; color: #fff;
+    letter-spacing: 0.3px;
+}
+.report-amount {
+    font-weight: 800;
+    color: var(--gold);
+}
+.report-time {
+    font-size: 10px;
+    color: var(--hint);
+    white-space: nowrap;
+}
+.report-empty { font-size: 12px; color: var(--hint); padding: 8px 0; font-style: italic; }
 
-/* ONBOARDING */
+.report-totals {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 700;
+}
+.report-total-yes { color: var(--yes); }
+.report-total-no { color: var(--no); }
+
+.report-outcome {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(251,191,36,0.1);
+    color: var(--gold);
+    line-height: 1.4;
+}
+
+/* ============ ONBOARDING ============ */
 .onboarding {
     position: fixed; inset: 0;
     background: linear-gradient(180deg, var(--bg-start), var(--bg-end));
@@ -360,7 +483,7 @@ html, body {
         <h2 class="page-title">Предложить ставку</h2>
         <div class="form-group">
             <label class="form-label">Вопрос</label>
-            <input class="form-input" id="newQuestion" placeholder="Например: Пойдём в кино в пятницу?" maxlength="90">
+            <input class="form-input" id="newQuestion" placeholder="Например: Нажрётся ли Лёха в пятницу?" maxlength="90">
         </div>
         <button class="form-btn" id="createBtn">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
@@ -391,7 +514,7 @@ html, body {
             </div>
             <button class="admin-btn" id="adminShowReport">
                 <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>
-                Открыть отчёт по всем ставкам
+                Открыть детальный отчёт
             </button>
         </div>
         <div class="admin-card">
@@ -452,13 +575,12 @@ html, body {
     // ============================================================
     // НАСТРОЙКИ
     // ============================================================
-    // 👇 Админ определяется по username Telegram (без @)
     const ADMIN_USERNAME = 'daniil_volkov_21';
-    const STORAGE_KEY = 'ludka_kn_v4';
+    const STORAGE_KEY = 'ludka_kn_v5';
     const START_BALANCE = 1000;
 
     // ============================================================
-    // TELEGRAM (безопасная инициализация)
+    // TELEGRAM
     // ============================================================
     let tg;
     try {
@@ -473,8 +595,7 @@ html, body {
             backgroundColor: null, textColor: null, buttonColor: null,
             buttonTextColor: null, secondaryBackgroundColor: null, hintColor: null,
             MainButton: {
-                setText: function(){}, show: function(){}, hide: function(){},
-                onClick: function(){}
+                setText: function(){}, show: function(){}, hide: function(){}, onClick: function(){}
             }
         };
     }
@@ -512,7 +633,6 @@ html, body {
     }
     function isAdmin() {
         if (!tgUser) return false;
-        // Проверка по username (без @)
         if (tgUser.username && tgUser.username.toLowerCase() === ADMIN_USERNAME.toLowerCase()) return true;
         return false;
     }
@@ -566,6 +686,20 @@ html, body {
     function getInitial(name) {
         return (String(name || '?').trim().charAt(0) || '?').toUpperCase();
     }
+    function formatTime(ts) {
+        if (!ts) return '—';
+        try {
+            const d = new Date(ts);
+            const now = new Date();
+            const sameDay = d.toDateString() === now.toDateString();
+            const hh = String(d.getHours()).padStart(2, '0');
+            const mm = String(d.getMinutes()).padStart(2, '0');
+            if (sameDay) return hh + ':' + mm;
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mo = String(d.getMonth() + 1).padStart(2, '0');
+            return dd + '.' + mo + ' ' + hh + ':' + mm;
+        } catch(e) { return '—'; }
+    }
     function sideSum(m, side) {
         if (!Array.isArray(m.bets)) return 0;
         return m.bets.filter(b => b.side === side).reduce((s, b) => s + (Number(b.amount) || 0), 0);
@@ -614,7 +748,7 @@ html, body {
         try {
             const avatar = document.getElementById('userAvatar');
             if (avatar && tgUser) {
-                if (tgUser.photo_url) avatar.innerHTML = `<img src="${tgUser.photo_url}" alt="">`;
+                if (tgUser.photo_url) avatar.innerHTML = '<img src="' + tgUser.photo_url + '" alt="">';
                 else avatar.textContent = (tgUser.first_name || '?').charAt(0).toUpperCase();
             } else if (avatar) {
                 avatar.textContent = 'Г';
@@ -634,11 +768,9 @@ html, body {
             list.innerHTML = '';
 
             if (!state.markets.length) {
-                list.innerHTML = `
-                    <div class="empty">
-                        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8" cy="16" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/></svg>
-                        <div>Пока нет ни одной ставки.<br>Предложите первую на вкладке «Предложить».</div>
-                    </div>`;
+                list.innerHTML = '<div class="empty">' +
+                    '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1" fill="currentColor"/><circle cx="16" cy="8" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="8" cy="16" r="1" fill="currentColor"/><circle cx="16" cy="16" r="1" fill="currentColor"/></svg>' +
+                    '<div>Пока нет ни одной ставки.<br>Предложите первую на вкладке «Предложить».</div></div>';
                 return;
             }
 
@@ -649,33 +781,26 @@ html, body {
 
                 const card = document.createElement('div');
                 card.className = 'market-card' + (isClosed ? ' closed' : '');
-                card.innerHTML = `
-                    <div class="market-q">${escapeHtml(m.question)}</div>
-                    <div class="market-meta">
-                        <span>
-                            <svg class="ico ico-sm" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
-                            ${escapeHtml(m.author)}
-                        </span>
-                        <span>
-                            <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v10M9.5 11h5M9.5 13h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                            ${fmt(vol)}
-                        </span>
-                    </div>
-                    <div class="prob-bar"><div class="prob-yes" style="width:${prob}%"></div></div>
-                    <div class="prob-labels">
-                        <span class="prob-yes-label">Да ${prob}%</span>
-                        <span class="prob-no-label">Нет ${100-prob}%</span>
-                    </div>
-                    <div class="market-actions">
-                        <button class="btn-yes" data-id="${m.id}" data-side="yes" ${isClosed ? 'disabled' : ''}>Да</button>
-                        <button class="btn-no" data-id="${m.id}" data-side="no" ${isClosed ? 'disabled' : ''}>Нет</button>
-                    </div>
-                    ${isClosed ? `
-                        <div class="outcome-badge ${m.outcome === 'yes' ? 'outcome-yes' : 'outcome-no'}">
-                            ${m.outcome === 'yes' ? '✓ Завершено: ДА' : '✗ Завершено: НЕТ'}
-                        </div>` : ''}
-                    <div class="volume">Объём: ${fmt(vol)} монет</div>
-                `;
+                card.innerHTML =
+                    '<div class="market-q">' + escapeHtml(m.question) + '</div>' +
+                    '<div class="market-meta">' +
+                        '<span><svg class="ico ico-sm" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>' + escapeHtml(m.author) + '</span>' +
+                        '<span><svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v10M9.5 11h5M9.5 13h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>' + fmt(vol) + '</span>' +
+                    '</div>' +
+                    '<div class="prob-bar"><div class="prob-yes" style="width:' + prob + '%"></div></div>' +
+                    '<div class="prob-labels">' +
+                        '<span class="prob-yes-label">Да ' + prob + '%</span>' +
+                        '<span class="prob-no-label">Нет ' + (100-prob) + '%</span>' +
+                    '</div>' +
+                    '<div class="market-actions">' +
+                        '<button class="btn-yes" data-id="' + m.id + '" data-side="yes" ' + (isClosed ? 'disabled' : '') + '>Да</button>' +
+                        '<button class="btn-no" data-id="' + m.id + '" data-side="no" ' + (isClosed ? 'disabled' : '') + '>Нет</button>' +
+                    '</div>' +
+                    (isClosed
+                        ? '<div class="outcome-badge ' + (m.outcome === 'yes' ? 'outcome-yes' : 'outcome-no') + '">' +
+                          (m.outcome === 'yes' ? '✓ Завершено: ДА' : '✗ Завершено: НЕТ') + '</div>'
+                        : '') +
+                    '<div class="volume">Объём: ' + fmt(vol) + ' монет</div>';
 
                 if (!isClosed) {
                     const yesBtn = card.querySelector('.btn-yes');
@@ -708,31 +833,30 @@ html, body {
 
             const modal = document.getElementById('modalContent');
             if (!modal) return;
-            modal.innerHTML = `
-                <div class="modal-handle"></div>
-                <div class="modal-q">${escapeHtml(m.question)}</div>
-                <div class="modal-meta">Автор: ${escapeHtml(m.author)} · Объём: ${fmt(vol)} монет</div>
-                <div class="big-prob">
-                    <div class="big-prob-num">${prob}%</div>
-                    <div class="big-prob-label">вероятность «Да»</div>
-                </div>
-                <div class="prob-bar" style="height:10px;margin-bottom:16px;">
-                    <div class="prob-yes" style="width:${prob}%"></div>
-                </div>
-                <div class="form-label">Ваш прогноз</div>
-                <div class="stake-row" id="sideRow">
-                    <div class="stake-opt ${currentModal.side==='yes'?'selected':''}" data-side="yes">Да</div>
-                    <div class="stake-opt ${currentModal.side==='no'?'selected':''}" data-side="no">Нет</div>
-                </div>
-                <div class="form-label">Сумма ставки</div>
-                <div class="stake-row" id="stakeRow">
-                    <div class="stake-opt" data-stake="10">10</div>
-                    <div class="stake-opt selected" data-stake="50">50</div>
-                    <div class="stake-opt" data-stake="100">100</div>
-                    <div class="stake-opt" data-stake="250">250</div>
-                </div>
-                <button class="form-btn" id="placeBetBtn">Поставить 50</button>
-            `;
+            modal.innerHTML =
+                '<div class="modal-handle"></div>' +
+                '<div class="modal-q">' + escapeHtml(m.question) + '</div>' +
+                '<div class="modal-meta">Автор: ' + escapeHtml(m.author) + ' · Объём: ' + fmt(vol) + ' монет</div>' +
+                '<div class="big-prob">' +
+                    '<div class="big-prob-num">' + prob + '%</div>' +
+                    '<div class="big-prob-label">вероятность «Да»</div>' +
+                '</div>' +
+                '<div class="prob-bar" style="height:10px;margin-bottom:16px;">' +
+                    '<div class="prob-yes" style="width:' + prob + '%"></div>' +
+                '</div>' +
+                '<div class="form-label">Ваш прогноз</div>' +
+                '<div class="stake-row" id="sideRow">' +
+                    '<div class="stake-opt ' + (currentModal.side==='yes'?'selected':'') + '" data-side="yes">Да</div>' +
+                    '<div class="stake-opt ' + (currentModal.side==='no'?'selected':'') + '" data-side="no">Нет</div>' +
+                '</div>' +
+                '<div class="form-label">Сумма ставки</div>' +
+                '<div class="stake-row" id="stakeRow">' +
+                    '<div class="stake-opt" data-stake="10">10</div>' +
+                    '<div class="stake-opt selected" data-stake="50">50</div>' +
+                    '<div class="stake-opt" data-stake="100">100</div>' +
+                    '<div class="stake-opt" data-stake="250">250</div>' +
+                '</div>' +
+                '<button class="form-btn" id="placeBetBtn">Поставить 50</button>';
 
             modal.querySelectorAll('#sideRow .stake-opt').forEach(el => {
                 el.addEventListener('click', () => {
@@ -746,7 +870,7 @@ html, body {
                     currentModal.stake = parseInt(el.dataset.stake, 10);
                     modal.querySelectorAll('#stakeRow .stake-opt').forEach(o => o.classList.remove('selected'));
                     el.classList.add('selected');
-                    document.getElementById('placeBetBtn').textContent = `Поставить ${currentModal.stake}`;
+                    document.getElementById('placeBetBtn').textContent = 'Поставить ' + currentModal.stake;
                 });
             });
             document.getElementById('placeBetBtn').addEventListener('click', placeBet);
@@ -764,7 +888,9 @@ html, body {
     // ============================================================
     function placeBet() {
         try {
-            const { marketId, side, stake } = currentModal;
+            const marketId = currentModal.marketId;
+            const side = currentModal.side;
+            const stake = currentModal.stake;
             const m = state.markets.find(x => x.id === marketId);
             if (!m || m.status === 'closed') return;
             if (state.balance < stake) { toast('Недостаточно монет'); return; }
@@ -773,7 +899,8 @@ html, body {
             m.bets.push({
                 userId: getMyId(),
                 userName: getMyName(),
-                side, amount: stake,
+                side: side,
+                amount: stake,
                 timestamp: Date.now()
             });
             saveState();
@@ -782,7 +909,7 @@ html, body {
             renderMarkets();
             renderPortfolio();
             renderAdmin();
-            toast(`Ставка ${stake} на «${side === 'yes' ? 'Да' : 'Нет'}» принята`);
+            toast('Ставка ' + stake + ' на «' + (side === 'yes' ? 'Да' : 'Нет') + '» принята');
         } catch(e) { console.error('placeBet error:', e); }
     }
 
@@ -802,13 +929,12 @@ html, body {
                 else if (b.isLose) { cls = 'side-lost'; label = 'Проигрыш'; }
                 const el = document.createElement('div');
                 el.className = 'position';
-                el.innerHTML = `
-                    <div class="pos-info">
-                        <div class="pos-q">${escapeHtml(b.marketQuestion)}</div>
-                        <div class="pos-detail">${b.side === 'yes' ? 'Да' : 'Нет'} · ${b.amount} монет</div>
-                    </div>
-                    <div class="pos-side ${cls}">${label}</div>
-                `;
+                el.innerHTML =
+                    '<div class="pos-info">' +
+                        '<div class="pos-q">' + escapeHtml(b.marketQuestion) + '</div>' +
+                        '<div class="pos-detail">' + (b.side === 'yes' ? 'Да' : 'Нет') + ' · ' + b.amount + ' монет</div>' +
+                    '</div>' +
+                    '<div class="pos-side ' + cls + '">' + label + '</div>';
                 box.appendChild(el);
             });
         } catch(e) { console.error('renderPortfolio error:', e); }
@@ -871,7 +997,7 @@ html, body {
             renderMarkets();
             renderPortfolio();
             renderAdmin();
-            toast(myPayout > 0 ? `Рынок закрыт. Вам начислено: ${fmt(myPayout)}` : 'Рынок закрыт');
+            toast(myPayout > 0 ? 'Рынок закрыт. Вам начислено: ' + fmt(myPayout) : 'Рынок закрыт');
         } catch(e) { console.error('closeMarket error:', e); }
     }
 
@@ -882,7 +1008,7 @@ html, body {
             if (m.status === 'open') {
                 let refund = 0;
                 m.bets.forEach(b => { if (b.userId === getMyId()) refund += b.amount; });
-                if (refund > 0) { state.balance += refund; toast(`Возврат: ${fmt(refund)}`); }
+                if (refund > 0) { state.balance += refund; toast('Возврат: ' + fmt(refund)); }
             }
             state.markets = state.markets.filter(x => x.id !== id);
             saveState();
@@ -905,13 +1031,12 @@ html, body {
                 const closed = state.markets.filter(m => m.status === 'closed').length;
                 const totalVol = state.markets.reduce((s, m) => s + getVolume(m), 0);
                 const totalBets = state.markets.reduce((s, m) => s + (m.bets ? m.bets.length : 0), 0);
-                statsBox.innerHTML = `
-                    <div class="stat-item"><div class="stat-value">${state.markets.length}</div><div class="stat-label">Всего рынков</div></div>
-                    <div class="stat-item"><div class="stat-value">${open}</div><div class="stat-label">Открыто</div></div>
-                    <div class="stat-item"><div class="stat-value">${closed}</div><div class="stat-label">Закрыто</div></div>
-                    <div class="stat-item"><div class="stat-value">${totalBets}</div><div class="stat-label">Ставок</div></div>
-                    <div class="stat-item" style="grid-column: span 2;"><div class="stat-value">${fmt(totalVol)}</div><div class="stat-label">Общий объём</div></div>
-                `;
+                statsBox.innerHTML =
+                    '<div class="stat-item"><div class="stat-value">' + state.markets.length + '</div><div class="stat-label">Всего рынков</div></div>' +
+                    '<div class="stat-item"><div class="stat-value">' + open + '</div><div class="stat-label">Открыто</div></div>' +
+                    '<div class="stat-item"><div class="stat-value">' + closed + '</div><div class="stat-label">Закрыто</div></div>' +
+                    '<div class="stat-item"><div class="stat-value">' + totalBets + '</div><div class="stat-label">Ставок</div></div>' +
+                    '<div class="stat-item" style="grid-column: span 2;"><div class="stat-value">' + fmt(totalVol) + '</div><div class="stat-label">Общий объём</div></div>';
             }
             const list = document.getElementById('adminMarketsList');
             if (!list) return;
@@ -925,23 +1050,22 @@ html, body {
                 const el = document.createElement('div');
                 el.className = 'admin-market';
                 const statusLine = m.status === 'closed'
-                    ? `<span style="color:${m.outcome === 'yes' ? 'var(--yes)' : 'var(--no)'};font-weight:800;">ЗАКРЫТ: ${m.outcome === 'yes' ? 'ДА' : 'НЕТ'}</span>`
-                    : `<span style="color:var(--accent);font-weight:800;">ОТКРЫТ</span>`;
-                el.innerHTML = `
-                    <div class="admin-market-q">${escapeHtml(m.question)}</div>
-                    <div class="admin-market-info">
-                        <span>${statusLine}</span>
-                        <span>· ${m.bets ? m.bets.length : 0} ставок</span>
-                        <span>· ${fmt(vol)} монет</span>
-                    </div>
-                    <div class="admin-actions-row">
-                        ${m.status === 'open' ? `
-                            <button class="admin-mini-btn yes" data-act="close-yes" data-id="${m.id}">Итог: ДА</button>
-                            <button class="admin-mini-btn no" data-act="close-no" data-id="${m.id}">Итог: НЕТ</button>
-                        ` : ''}
-                        <button class="admin-mini-btn del" data-act="del" data-id="${m.id}">Удалить</button>
-                    </div>
-                `;
+                    ? '<span style="color:' + (m.outcome === 'yes' ? 'var(--yes)' : 'var(--no)') + ';font-weight:800;">ЗАКРЫТ: ' + (m.outcome === 'yes' ? 'ДА' : 'НЕТ') + '</span>'
+                    : '<span style="color:var(--accent);font-weight:800;">ОТКРЫТ</span>';
+                el.innerHTML =
+                    '<div class="admin-market-q">' + escapeHtml(m.question) + '</div>' +
+                    '<div class="admin-market-info">' +
+                        '<span>' + statusLine + '</span>' +
+                        '<span>· ' + (m.bets ? m.bets.length : 0) + ' ставок</span>' +
+                        '<span>· ' + fmt(vol) + ' монет</span>' +
+                    '</div>' +
+                    '<div class="admin-actions-row">' +
+                        (m.status === 'open'
+                            ? '<button class="admin-mini-btn yes" data-act="close-yes" data-id="' + m.id + '">Итог: ДА</button>' +
+                              '<button class="admin-mini-btn no" data-act="close-no" data-id="' + m.id + '">Итог: НЕТ</button>'
+                            : '') +
+                        '<button class="admin-mini-btn del" data-act="del" data-id="' + m.id + '">Удалить</button>' +
+                    '</div>';
                 list.appendChild(el);
             });
             list.querySelectorAll('.admin-mini-btn').forEach(btn => {
@@ -957,97 +1081,203 @@ html, body {
     }
 
     // ============================================================
-    // ОНЛАЙН-ОТЧЁТ
+    // ОТЧЁТ: табличный, детализированный, с поиском
     // ============================================================
+    let reportState = { search: '', filter: 'all' };
+
     function showFullReport() {
         try {
+            reportState = { search: '', filter: 'all' };
             const modal = document.getElementById('modalContent');
             if (!modal) return;
 
+            modal.innerHTML =
+                '<div class="modal-handle"></div>' +
+                '<div class="modal-title">📊 Отчёт по ставкам</div>' +
+                '<div class="report-summary" id="reportSummary"></div>' +
+                '<div class="report-search-wrap">' +
+                    '<svg class="report-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4" stroke-linecap="round"/></svg>' +
+                    '<input class="report-search" id="reportSearch" placeholder="Поиск по игроку или вопросу..." autocomplete="off">' +
+                '</div>' +
+                '<div class="report-filters" id="reportFilters">' +
+                    '<div class="report-chip active" data-filter="all">Все</div>' +
+                    '<div class="report-chip" data-filter="open">Открытые</div>' +
+                    '<div class="report-chip" data-filter="closed">Закрытые</div>' +
+                '</div>' +
+                '<div id="reportContent"></div>';
+
+            renderReportSummary();
+
+            const searchInput = document.getElementById('reportSearch');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    reportState.search = (e.target.value || '').toLowerCase().trim();
+                    renderReportContent();
+                });
+            }
+
+            document.querySelectorAll('#reportFilters .report-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    reportState.filter = chip.dataset.filter;
+                    document.querySelectorAll('#reportFilters .report-chip').forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    renderReportContent();
+                });
+            });
+
+            renderReportContent();
+            document.getElementById('modalOverlay').classList.add('open');
+        } catch(e) {
+            console.error('showFullReport error:', e);
+            toast('Ошибка отчёта');
+        }
+    }
+
+    function renderReportSummary() {
+        try {
+            const box = document.getElementById('reportSummary');
+            if (!box) return;
             const totalMarkets = state.markets.length;
             const totalBets = state.markets.reduce((s, m) => s + (m.bets ? m.bets.length : 0), 0);
             const totalVolume = state.markets.reduce((s, m) => s + getVolume(m), 0);
             const uniqueUsers = new Set();
             state.markets.forEach(m => (m.bets || []).forEach(b => uniqueUsers.add(b.userId)));
 
-            let html = `
-                <div class="modal-handle"></div>
-                <div class="modal-title">📊 Отчёт по ставкам</div>
-                <div class="report-summary">
-                    <div class="report-summary-item">
-                        <div class="report-summary-value">${totalMarkets}</div>
-                        <div class="report-summary-label">Рынков</div>
-                    </div>
-                    <div class="report-summary-item">
-                        <div class="report-summary-value">${totalBets}</div>
-                        <div class="report-summary-label">Ставок</div>
-                    </div>
-                    <div class="report-summary-item">
-                        <div class="report-summary-value">${fmt(totalVolume)}</div>
-                        <div class="report-summary-label">Монет в игре</div>
-                    </div>
-                    <div class="report-summary-item">
-                        <div class="report-summary-value">${uniqueUsers.size}</div>
-                        <div class="report-summary-label">Игроков</div>
-                    </div>
-                </div>
-            `;
+            box.innerHTML =
+                '<div class="report-summary-item"><div class="report-summary-value">' + totalMarkets + '</div><div class="report-summary-label">Рынков</div></div>' +
+                '<div class="report-summary-item"><div class="report-summary-value">' + totalBets + '</div><div class="report-summary-label">Ставок</div></div>' +
+                '<div class="report-summary-item"><div class="report-summary-value">' + fmt(totalVolume) + '</div><div class="report-summary-label">Монет</div></div>' +
+                '<div class="report-summary-item"><div class="report-summary-value">' + uniqueUsers.size + '</div><div class="report-summary-label">Игроков</div></div>';
+        } catch(e) {}
+    }
 
-            if (!state.markets.length) {
-                html += '<div class="empty" style="padding:24px;">Пока нет рынков</div>';
-            } else {
-                // Сортируем: открытые сверху, закрытые снизу
-                const sorted = [...state.markets].sort((a, b) => {
-                    if (a.status !== b.status) return a.status === 'open' ? -1 : 1;
-                    return (b.createdAt || 0) - (a.createdAt || 0);
-                });
+    function renderReportContent() {
+        try {
+            const box = document.getElementById('reportContent');
+            if (!box) return;
 
-                sorted.forEach(m => {
-                    const vol = getVolume(m);
-                    const bets = (m.bets || []).slice().sort((a, b) => b.amount - a.amount);
+            const search = reportState.search;
 
-                    let statusBadge;
-                    if (m.status === 'closed') {
-                        statusBadge = m.outcome === 'yes'
-                            ? '<span class="report-status-badge report-status-closed-yes">ЗАКРЫТ: ДА</span>'
-                            : '<span class="report-status-badge report-status-closed-no">ЗАКРЫТ: НЕТ</span>';
-                    } else {
-                        statusBadge = '<span class="report-status-badge report-status-open">ОТКРЫТ</span>';
-                    }
+            // Фильтр по статусу
+            let markets = state.markets.filter(m => {
+                if (reportState.filter === 'open' && m.status !== 'open') return false;
+                if (reportState.filter === 'closed' && m.status !== 'closed') return false;
+                return true;
+            });
 
-                    html += `
-                        <div class="report-block">
-                            <div class="report-q">${escapeHtml(m.question)}</div>
-                            <div class="report-status">
-                                ${statusBadge}
-                                <span>Автор: ${escapeHtml(m.author)}</span>
-                                <span>· Объём: ${fmt(vol)}</span>
-                                <span>· Ставок: ${bets.length}</span>
-                            </div>
-                            ${!bets.length
-                                ? '<div class="report-empty">Пока никто не поставил</div>'
-                                : bets.map(b => `
-                                    <div class="report-bet">
-                                        <div class="report-bet-left">
-                                            <div class="report-bet-avatar">${escapeHtml(getInitial(b.userName))}</div>
-                                            <span class="report-bet-name">${escapeHtml(b.userName)}</span>
-                                        </div>
-                                        <div class="report-bet-right">
-                                            <span class="report-bet-side" style="background:${b.side === 'yes' ? 'var(--yes)' : 'var(--no)'};">${b.side === 'yes' ? 'ДА' : 'НЕТ'}</span>
-                                            <span class="report-bet-amount">${fmt(b.amount)}</span>
-                                        </div>
-                                    </div>
-                                `).join('')}
-                        </div>
-                    `;
-                });
+            // Поиск и подготовка списка ставок для отображения
+            const prepared = [];
+            markets.forEach(m => {
+                let bets = (m.bets || []).slice();
+                const marketMatch = search && (
+                    (m.question || '').toLowerCase().includes(search) ||
+                    (m.author || '').toLowerCase().includes(search)
+                );
+
+                if (search && !marketMatch) {
+                    bets = bets.filter(b => (b.userName || '').toLowerCase().includes(search));
+                    if (!bets.length) return; // рынок не показываем
+                }
+
+                bets.sort((a, b) => b.amount - a.amount);
+                prepared.push({ market: m, bets: bets });
+            });
+
+            // Сортировка: открытые сверху, потом по дате
+            prepared.sort((a, b) => {
+                if (a.market.status !== b.market.status) return a.market.status === 'open' ? -1 : 1;
+                return (b.market.createdAt || 0) - (a.market.createdAt || 0);
+            });
+
+            // Счётчик
+            let totalShownBets = 0;
+            prepared.forEach(p => { totalShownBets += p.bets.length; });
+
+            if (!prepared.length) {
+                box.innerHTML = '<div class="empty" style="padding:24px;">' +
+                    (search ? 'Ничего не найдено по запросу «' + escapeHtml(search) + '»' : 'Пока нет рынков') + '</div>';
+                return;
             }
 
-            modal.innerHTML = html;
-            document.getElementById('modalOverlay').classList.add('open');
+            let html = '<div class="report-found">Найдено: ' + prepared.length + ' рынков · ' + totalShownBets + ' ставок</div>';
+
+            prepared.forEach(item => {
+                const m = item.market;
+                const bets = item.bets;
+                const vol = getVolume(m);
+                const yesSum = sideSum(m, 'yes');
+                const noSum = sideSum(m, 'no');
+                const yesCount = (m.bets || []).filter(b => b.side === 'yes').length;
+                const noCount = (m.bets || []).filter(b => b.side === 'no').length;
+
+                let statusBadge;
+                if (m.status === 'closed') {
+                    statusBadge = m.outcome === 'yes'
+                        ? '<span class="report-status-badge report-status-closed-yes">ЗАКРЫТ: ДА</span>'
+                        : '<span class="report-status-badge report-status-closed-no">ЗАКРЫТ: НЕТ</span>';
+                } else {
+                    statusBadge = '<span class="report-status-badge report-status-open">ОТКРЫТ</span>';
+                }
+
+                html += '<div class="report-block">' +
+                    '<div class="report-q">' + escapeHtml(m.question) + '</div>' +
+                    '<div class="report-status">' +
+                        statusBadge +
+                        '<span>Автор: ' + escapeHtml(m.author) + '</span>' +
+                        '<span>· Объём: ' + fmt(vol) + '</span>' +
+                    '</div>';
+
+                if (bets.length) {
+                    html += '<table class="report-table"><thead><tr>' +
+                        '<th style="width:22px;">#</th>' +
+                        '<th>Игрок</th>' +
+                        '<th style="width:58px;">Сторона</th>' +
+                        '<th style="width:60px;text-align:right;">Сумма</th>' +
+                        '<th style="width:64px;text-align:right;">Время</th>' +
+                        '</tr></thead><tbody>';
+
+                    bets.forEach((b, idx) => {
+                        html += '<tr>' +
+                            '<td style="color:var(--hint);font-size:11px;">' + (idx + 1) + '</td>' +
+                            '<td><div style="display:flex;align-items:center;gap:6px;">' +
+                                '<div class="report-bet-avatar">' + escapeHtml(getInitial(b.userName)) + '</div>' +
+                                '<span class="report-bet-name">' + escapeHtml(b.userName) + '</span>' +
+                            '</div></td>' +
+                            '<td><span class="report-bet-side" style="background:' + (b.side === 'yes' ? 'var(--yes)' : 'var(--no)') + ';">' + (b.side === 'yes' ? 'ДА' : 'НЕТ') + '</span></td>' +
+                            '<td style="text-align:right;"><span class="report-amount">' + fmt(b.amount) + '</span></td>' +
+                            '<td style="text-align:right;"><span class="report-time">' + formatTime(b.timestamp) + '</span></td>' +
+                        '</tr>';
+                    });
+
+                    html += '</tbody></table>' +
+                        '<div class="report-totals">' +
+                            '<span class="report-total-yes">ДА: ' + fmt(yesSum) + ' (' + yesCount + ')</span>' +
+                            '<span class="report-total-no">НЕТ: ' + fmt(noSum) + ' (' + noCount + ')</span>' +
+                        '</div>';
+
+                    if (m.status === 'closed') {
+                        const winners = (m.bets || []).filter(b => b.side === m.outcome);
+                        const losers = (m.bets || []).filter(b => b.side !== m.outcome);
+                        const winSum = winners.reduce((s, b) => s + b.amount, 0);
+                        const loseSum = losers.reduce((s, b) => s + b.amount, 0);
+                        html += '<div class="report-outcome">' +
+                            (m.outcome === 'yes' ? '✅ Победила сторона ДА' : '❌ Победила сторона НЕТ') +
+                            ' · Победителей: ' + winners.length + ' (' + fmt(winSum) + ' монет)' +
+                            ' · Проигравших: ' + losers.length + ' (' + fmt(loseSum) + ' монет)' +
+                        '</div>';
+                    }
+                } else {
+                    html += '<div class="report-empty">Пока никто не поставил</div>';
+                }
+
+                html += '</div>';
+            });
+
+            box.innerHTML = html;
         } catch(e) {
-            console.error('showFullReport error:', e);
-            toast('Ошибка отчёта');
+            console.error('renderReportContent error:', e);
+            const box = document.getElementById('reportContent');
+            if (box) box.innerHTML = '<div class="empty" style="padding:24px;">Ошибка отображения отчёта</div>';
         }
     }
 
@@ -1067,14 +1297,34 @@ html, body {
     }
 
     // ============================================================
-    // ОНБОРДИНГ
+    // ОНБОРДИНГ (пример только про Лёху)
     // ============================================================
     const SLIDES = [
-        { icon: '🎲', title: 'Добро пожаловать в Лудка КН*', desc: 'Семейное приложение для предсказаний на виртуальные монеты. Никаких реальных денег — только азарт и веселье.' },
-        { icon: '📈', title: 'Как делать ставки', desc: 'Выбирайте события из списка. Нажмите «Да» или «Нет», укажите сумму монет. Каждая ставка уменьшает баланс, но даёт шанс на выигрыш.' },
-        { icon: '🪙', title: 'Как работает выигрыш', desc: 'Когда событие завершается, победители делят монеты проигравших пропорционально своим ставкам. Чем больше поставили на верный исход — тем больше заберёте.' },
-        { icon: '➕', title: 'Предлагайте свои события', desc: 'На вкладке «Предложить» создавайте свои вопросы: «Пойдём в кино?», «Закажем пиццу?». Все смогут сделать ставку.' },
-        { icon: '⚙️', title: 'Управление для админа', desc: 'Админ может удалять рынки, объявлять результаты, смотреть отчёты и видеть статистику по ставкам.' }
+        {
+            icon: '🎲',
+            title: 'Добро пожаловать в Лудка КН*',
+            desc: 'Официальный тотализатор для большой команды потребов. Здесь мы ставим виртуальные монеты на всё, что происходит в нашей жизни — от пятничных посиделок до поступков отдельных личностей.'
+        },
+        {
+            icon: '🔥',
+            title: 'Что можно поставить?',
+            desc: 'Например: «Нажрётся ли Лёха в эту пятницу?». Всё, что угодно — главное, чтоб был спор и азарт.'
+        },
+        {
+            icon: '📈',
+            title: 'Как делать ставки',
+            desc: 'Выбирай событие, жми «Да» или «Нет», ставь сумму. Чем увереннее — тем больше ставь. Угадал — забрал, не угадал — ну, ты сам виноват. Но не переживай: монеты виртуальные, а вот репутация — нет.'
+        },
+        {
+            icon: '🪙',
+            title: 'Как работает выигрыш',
+            desc: 'Когда событие закрывается, победители делят монеты проигравших пропорционально своим ставкам. Поставил больше всех и угадал — забрал куш.'
+        },
+        {
+            icon: '➕',
+            title: 'Предлагай свои события',
+            desc: 'Есть инсайд? Знаешь то, чего не знают другие? Предложи свой рынок на вкладке «Предложить» — и пусть все попробуют угадать, кто из нас настоящий провидец. Погнали! 🚀'
+        }
     ];
     let storyIndex = 0;
 
@@ -1090,13 +1340,12 @@ html, body {
         try {
             const s = SLIDES[storyIndex];
             document.getElementById('storyProgress').innerHTML = SLIDES.map((_, i) =>
-                `<div class="story-seg ${i <= storyIndex ? 'filled' : ''}"></div>`
+                '<div class="story-seg ' + (i <= storyIndex ? 'filled' : '') + '"></div>'
             ).join('');
-            document.getElementById('storySlide').innerHTML = `
-                <div class="story-icon">${s.icon}</div>
-                <h2 class="story-title">${s.title}</h2>
-                <p class="story-desc">${s.desc}</p>
-            `;
+            document.getElementById('storySlide').innerHTML =
+                '<div class="story-icon">' + s.icon + '</div>' +
+                '<h2 class="story-title">' + s.title + '</h2>' +
+                '<p class="story-desc">' + s.desc + '</p>';
             document.getElementById('storyPrev').style.visibility = storyIndex === 0 ? 'hidden' : 'visible';
             document.getElementById('storyNext').textContent = storyIndex === SLIDES.length - 1 ? 'Готово ✓' : 'Далее →';
         } catch(e) {}
