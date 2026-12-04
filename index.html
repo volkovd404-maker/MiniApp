@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Family Market</title>
+<title>Лудка КН*</title>
 <style>
 :root {
     --bg-start: var(--tg-theme-bg-color, #0f1420);
@@ -17,6 +17,7 @@
     --yes: #22c55e;
     --no: #ef4444;
     --border: rgba(255,255,255,0.08);
+    --gold: #fbbf24;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -47,55 +48,63 @@ html, body {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 18px;
+    gap: 12px;
 }
 .logo {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 800;
     display: flex;
     align-items: center;
-    gap: 8px;
-}
-.logo span { font-size: 24px; }
-.balance {
-    background: rgba(78,140,245,0.15);
-    border: 1px solid rgba(78,140,245,0.3);
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-weight: 700;
-    font-size: 14px;
-    color: var(--accent);
-    display: flex;
-    align-items: center;
     gap: 6px;
-}
-
-/* ===== ФИЛЬТРЫ ===== */
-.filters {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 8px;
-    margin-bottom: 14px;
-    scrollbar-width: none;
-}
-.filters::-webkit-scrollbar { display: none; }
-.chip {
-    flex-shrink: 0;
-    padding: 8px 16px;
-    border-radius: 20px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--hint);
-    cursor: pointer;
-    transition: all 0.2s;
     white-space: nowrap;
 }
-.chip.active {
-    background: var(--accent);
-    color: var(--accent-text);
-    border-color: var(--accent);
+.logo span { font-size: 22px; }
+
+/* ===== ИКОНКА ПОЛЬЗОВАТЕЛЯ С БАЛАНСОМ ===== */
+.user-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 5px 5px 5px 12px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    flex-shrink: 0;
+}
+.user-chip:active { border-color: var(--accent); }
+
+.user-balance {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+.user-balance .coin { font-size: 13px; }
+
+.user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+}
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 /* ===== КАРТОЧКА РЫНКА ===== */
@@ -121,13 +130,13 @@ html, body {
     justify-content: space-between;
     align-items: flex-start;
     margin-bottom: 10px;
+    gap: 10px;
 }
 .market-question {
     font-size: 15px;
     font-weight: 600;
     line-height: 1.35;
     flex: 1;
-    padding-right: 10px;
 }
 .market-emoji { font-size: 26px; flex-shrink: 0; }
 
@@ -140,7 +149,6 @@ html, body {
     flex-wrap: wrap;
 }
 
-/* Прогресс-бар вероятности */
 .prob-bar {
     display: flex;
     height: 8px;
@@ -243,6 +251,7 @@ html, body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
 }
 .pos-info { flex: 1; }
 .pos-q { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
@@ -253,6 +262,7 @@ html, body {
     padding: 5px 12px;
     border-radius: 10px;
     color: #fff;
+    white-space: nowrap;
 }
 .side-yes { background: var(--yes); }
 .side-no { background: var(--no); }
@@ -299,8 +309,9 @@ html, body {
     transition: opacity 0.2s;
 }
 .form-btn:active { opacity: 0.8; }
+.form-btn:disabled { opacity: 0.4; }
 
-/* ===== МОДАЛКА РЫНКА ===== */
+/* ===== МОДАЛКА ===== */
 .modal-overlay {
     position: fixed;
     inset: 0;
@@ -361,7 +372,6 @@ html, body {
     margin-top: 4px;
 }
 
-/* Выбор суммы ставки */
 .stake-row {
     display: flex;
     gap: 8px;
@@ -403,10 +413,33 @@ html, body {
     z-index: 200;
     white-space: nowrap;
     box-shadow: 0 6px 24px rgba(0,0,0,0.3);
+    max-width: 90vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 .toast.show {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
+}
+
+/* ===== БАЛАНС В БОЛЬШОМ ВИДЕ ===== */
+.balance-hero {
+    background: linear-gradient(135deg, rgba(251,191,36,0.15), rgba(78,140,245,0.15));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.balance-hero-label {
+    font-size: 13px;
+    color: var(--hint);
+    margin-bottom: 6px;
+}
+.balance-hero-value {
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--gold);
 }
 </style>
 </head>
@@ -415,56 +448,53 @@ html, body {
 
     <!-- ШАПКА -->
     <div class="header">
-        <div class="logo"><span>🔮</span> FamilyMarket</div>
-        <div class="balance">🪙 <span id="balanceVal">1000</span></div>
+        <div class="logo"><span>🎲</span> Лудка КН*</div>
+        <div class="user-chip" id="userChip">
+            <div class="user-balance">🪙 <span id="balanceVal">1000</span></div>
+            <div class="user-avatar" id="userAvatar">?</div>
+        </div>
     </div>
 
-    <!-- ЭКРАН: РЫНКИ -->
+    <!-- ЭКРАН: СТАВКИ -->
     <div class="screen active" id="screen-markets">
-        <div class="filters" id="filters"></div>
         <div id="marketsList"></div>
     </div>
 
     <!-- ЭКРАН: ПОРТФЕЛЬ -->
     <div class="screen" id="screen-portfolio">
-        <h2 class="page-title">💼 Мой портфель</h2>
+        <h2 class="page-title">💼 Мой профиль</h2>
+        <div class="balance-hero">
+            <div class="balance-hero-label">Мой баланс</div>
+            <div class="balance-hero-value">🪙 <span id="balanceBig">1000</span></div>
+        </div>
+        <h2 class="page-title" style="font-size:18px;">Мои ставки</h2>
         <div id="portfolioList"></div>
     </div>
 
     <!-- ЭКРАН: СОЗДАТЬ -->
     <div class="screen" id="screen-create">
-        <h2 class="page-title">➕ Новый рынок</h2>
+        <h2 class="page-title">➕ Предложить ставку</h2>
         <div class="form-group">
-            <label class="form-label">Вопрос предсказания</label>
+            <label class="form-label">Вопрос</label>
             <input class="form-input" id="newQuestion" placeholder="Например: Пойдём в кино в пятницу?" maxlength="90">
         </div>
         <div class="form-group">
-            <label class="form-label">Категория</label>
-            <select class="form-select" id="newCategory">
-                <option value="Семья">👨‍👩‍👧 Семья</option>
-                <option value="Еда">🍕 Еда</option>
-                <option value="Развлечения">🎬 Развлечения</option>
-                <option value="Погода">☀️ Погода</option>
-                <option value="Спорт">⚽ Спорт</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label class="form-label">Эмодзи</label>
+            <label class="form-label">Эмодзи (необязательно)</label>
             <input class="form-input" id="newEmoji" placeholder="🔮" maxlength="2" value="🔮">
         </div>
-        <button class="form-btn" id="createBtn">Создать рынок</button>
+        <button class="form-btn" id="createBtn">Предложить</button>
     </div>
 
 </div>
 
 <!-- ТАБ-БАР -->
 <div class="tabbar">
-    <div class="tab active" data-screen="markets"><span class="icon">📈</span>Рынки</div>
-    <div class="tab" data-screen="portfolio"><span class="icon">💼</span>Портфель</div>
-    <div class="tab" data-screen="create"><span class="icon">➕</span>Создать</div>
+    <div class="tab active" data-screen="markets"><span class="icon">🎲</span>Ставки</div>
+    <div class="tab" data-screen="portfolio"><span class="icon">💼</span>Профиль</div>
+    <div class="tab" data-screen="create"><span class="icon">➕</span>Предложить</div>
 </div>
 
-<!-- МОДАЛКА РЫНКА -->
+<!-- МОДАЛКА -->
 <div class="modal-overlay" id="modalOverlay">
     <div class="modal" id="modalContent"></div>
 </div>
@@ -479,7 +509,7 @@ html, body {
     tg.ready();
     tg.expand();
 
-    // ===== ТЕМА TELEGRAM =====
+    // ===== ТЕМА =====
     function applyTheme() {
         const r = document.documentElement.style;
         if (tg.backgroundColor) r.setProperty('--tg-theme-bg-color', tg.backgroundColor);
@@ -493,7 +523,8 @@ html, body {
     tg.onEvent('themeChanged', applyTheme);
 
     // ===== ДАННЫЕ =====
-    const STORAGE_KEY = 'family_market_v1';
+    const STORAGE_KEY = 'ludka_kn_v1';
+    const START_BALANCE = 1000;
 
     function loadState() {
         try {
@@ -511,51 +542,58 @@ html, body {
         {
             id: 1,
             question: 'Пойдём всей семьёй в кино в эту пятницу?',
-            category: 'Развлечения',
             emoji: '🎬',
             yesVotes: 34, noVotes: 12,
-            volume: 460
+            volume: 460,
+            author: 'Система'
         },
         {
             id: 2,
             question: 'Кто-то приготовит ужин дома сегодня?',
-            category: 'Еда',
             emoji: '🍳',
             yesVotes: 22, noVotes: 28,
-            volume: 500
+            volume: 500,
+            author: 'Система'
         },
         {
             id: 3,
             question: 'Успеем нарядить ёлку до выходных?',
-            category: 'Семья',
             emoji: '🎄',
             yesVotes: 41, noVotes: 9,
-            volume: 500
-        },
-        {
-            id: 4,
-            question: 'В субботу будет хорошая погода?',
-            category: 'Погода',
-            emoji: '☀️',
-            yesVotes: 18, noVotes: 24,
-            volume: 420
-        },
-        {
-            id: 5,
-            question: 'Наша команда выиграет следующий матч?',
-            category: 'Спорт',
-            emoji: '⚽',
-            yesVotes: 33, noVotes: 17,
-            volume: 500
+            volume: 500,
+            author: 'Система'
         }
     ];
 
     let state = loadState() || {
-        balance: 1000,
+        balance: START_BALANCE,
         markets: defaultMarkets,
-        positions: [],
-        activeFilter: 'Все'
+        positions: []
     };
+
+    // ===== ПОЛЬЗОВАТЕЛЬ ИЗ TELEGRAM =====
+    const tgUser = tg.initDataUnsafe?.user;
+
+    function initUser() {
+        const avatar = document.getElementById('userAvatar');
+        const chip = document.getElementById('userChip');
+
+        if (tgUser) {
+            // Аватар — первая буква имени, или photo_url если есть
+            if (tgUser.photo_url) {
+                avatar.innerHTML = `<img src="${tgUser.photo_url}" alt="">`;
+            } else {
+                const initial = (tgUser.first_name || '?').charAt(0).toUpperCase();
+                avatar.textContent = initial;
+            }
+            // Клик по чипу — переход в профиль
+            chip.addEventListener('click', () => switchScreen('portfolio'));
+        } else {
+            // Гость
+            avatar.textContent = 'Г';
+            chip.addEventListener('click', () => switchScreen('portfolio'));
+        }
+    }
 
     // ===== УТИЛИТЫ =====
     function toast(msg) {
@@ -574,55 +612,34 @@ html, body {
     }
 
     function updateBalanceUI() {
-        document.getElementById('balanceVal').textContent = fmtCoin(state.balance);
+        const v = fmtCoin(state.balance);
+        document.getElementById('balanceVal').textContent = v;
+        const big = document.getElementById('balanceBig');
+        if (big) big.textContent = v;
     }
 
-    // ===== ФИЛЬТРЫ =====
-    const CATEGORIES = ['Все', 'Семья', 'Еда', 'Развлечения', 'Погода', 'Спорт'];
-
-    function renderFilters() {
-        const box = document.getElementById('filters');
-        box.innerHTML = '';
-        CATEGORIES.forEach(cat => {
-            const chip = document.createElement('div');
-            chip.className = 'chip' + (state.activeFilter === cat ? ' active' : '');
-            chip.textContent = cat;
-            chip.addEventListener('click', () => {
-                state.activeFilter = cat;
-                saveState();
-                renderFilters();
-                renderMarkets();
-            });
-            box.appendChild(chip);
-        });
-    }
-
-    // ===== СПИСОК РЫНКОВ =====
+    // ===== СПИСОК СТАВОК =====
     function renderMarkets() {
         const list = document.getElementById('marketsList');
         list.innerHTML = '';
 
-        const filtered = state.activeFilter === 'Все'
-            ? state.markets
-            : state.markets.filter(m => m.category === state.activeFilter);
-
-        if (filtered.length === 0) {
-            list.innerHTML = '<div class="empty">В этой категории пока нет рынков.<br>Создайте первый! ➕</div>';
+        if (state.markets.length === 0) {
+            list.innerHTML = '<div class="empty">Пока нет ни одной ставки.<br>Предложите первую! ➕</div>';
             return;
         }
 
-        filtered.forEach(m => {
+        state.markets.forEach(m => {
             const prob = calcProb(m);
             const card = document.createElement('div');
             card.className = 'market-card';
             card.innerHTML = `
                 <div class="market-top">
                     <div class="market-question">${escapeHtml(m.question)}</div>
-                    <div class="market-emoji">${m.emoji}</div>
+                    <div class="market-emoji">${m.emoji || '🔮'}</div>
                 </div>
                 <div class="market-meta">
-                    <span>📂 ${m.category}</span>
-                    <span>💰 ${fmtCoin(m.volume)}</span>
+                    <span>👤 ${escapeHtml(m.author || 'Аноним')}</span>
+                    <span>💰 ${fmtCoin(m.volume)} 🪙</span>
                 </div>
                 <div class="prob-bar">
                     <div class="prob-yes" style="width:${prob}%"></div>
@@ -635,17 +652,15 @@ html, body {
                     <button class="btn-yes" data-id="${m.id}" data-side="yes">Да</button>
                     <button class="btn-no" data-id="${m.id}" data-side="no">Нет</button>
                 </div>
-                <div class="volume">Объём рынка: ${fmtCoin(m.volume)} 🪙</div>
+                <div class="volume">Объём: ${fmtCoin(m.volume)} 🪙</div>
             `;
 
-            // Открытие деталей при клике на карточку (не на кнопки)
             card.addEventListener('click', (e) => {
                 if (e.target.classList.contains('btn-yes') ||
                     e.target.classList.contains('btn-no')) return;
                 openMarketModal(m.id);
             });
 
-            // Быстрая ставка с карточки
             card.querySelector('.btn-yes').addEventListener('click', (e) => {
                 e.stopPropagation();
                 openMarketModal(m.id, 'yes');
@@ -667,7 +682,7 @@ html, body {
             .replace(/"/g, '&quot;');
     }
 
-    // ===== МОДАЛКА РЫНКА =====
+    // ===== МОДАЛКА =====
     let currentModal = { marketId: null, side: null, stake: 50 };
 
     function openMarketModal(marketId, preselectSide) {
@@ -680,8 +695,8 @@ html, body {
         const modal = document.getElementById('modalContent');
         modal.innerHTML = `
             <div class="modal-handle"></div>
-            <div class="modal-q">${m.emoji} ${escapeHtml(m.question)}</div>
-            <div class="modal-meta">📂 ${m.category} · 💰 ${fmtCoin(m.volume)} 🪙</div>
+            <div class="modal-q">${m.emoji || '🔮'} ${escapeHtml(m.question)}</div>
+            <div class="modal-meta">👤 ${escapeHtml(m.author || 'Аноним')} · 💰 ${fmtCoin(m.volume)} 🪙</div>
 
             <div class="big-prob">
                 <div class="big-prob-num" id="modalProb">${prob}%</div>
@@ -709,7 +724,6 @@ html, body {
             <button class="form-btn" id="placeBetBtn">Поставить 50 🪙</button>
         `;
 
-        // Обработчики выбора стороны
         modal.querySelectorAll('#sideRow .stake-opt').forEach(el => {
             el.addEventListener('click', () => {
                 currentModal.side = el.dataset.side;
@@ -718,23 +732,16 @@ html, body {
             });
         });
 
-        // Обработчики выбора суммы
         modal.querySelectorAll('#stakeRow .stake-opt').forEach(el => {
             el.addEventListener('click', () => {
                 currentModal.stake = parseInt(el.dataset.stake, 10);
                 modal.querySelectorAll('#stakeRow .stake-opt').forEach(o => o.classList.remove('selected'));
                 el.classList.add('selected');
-                updateBetBtn();
+                document.getElementById('placeBetBtn').textContent = `Поставить ${currentModal.stake} 🪙`;
             });
         });
 
-        function updateBetBtn() {
-            const btn = document.getElementById('placeBetBtn');
-            btn.textContent = `Поставить ${currentModal.stake} 🪙`;
-        }
-
         document.getElementById('placeBetBtn').addEventListener('click', placeBet);
-
         document.getElementById('modalOverlay').classList.add('open');
     }
 
@@ -759,14 +766,11 @@ html, body {
 
         state.balance -= stake;
 
-        // Имитация ставки: увеличиваем соответствующие голоса
-        // Чем больше ставка, тем сильнее смещается вероятность
-        const weight = Math.round(stake / 10);
+        const weight = Math.max(1, Math.round(stake / 10));
         if (side === 'yes') m.yesVotes += weight;
         else m.noVotes += weight;
         m.volume += stake;
 
-        // Сохраняем позицию
         state.positions.push({
             id: Date.now(),
             marketId: m.id,
@@ -785,7 +789,6 @@ html, body {
         renderPortfolio();
         toast(`Ставка ${stake} 🪙 на «${side === 'yes' ? 'Да' : 'Нет'}» принята`);
 
-        // Отправка данных боту (если нужно)
         try {
             tg.sendData(JSON.stringify({
                 action: 'bet_placed',
@@ -797,25 +800,24 @@ html, body {
         } catch(e) {}
     }
 
-    // ===== ПОРТФЕЛЬ =====
+    // ===== ПРОФИЛЬ =====
     function renderPortfolio() {
         const box = document.getElementById('portfolioList');
         box.innerHTML = '';
 
         if (state.positions.length === 0) {
-            box.innerHTML = '<div class="empty">Здесь появятся ваши ставки.<br>Выберите рынок и сделайте первый прогноз! 🔮</div>';
+            box.innerHTML = '<div class="empty">Здесь появятся ваши ставки.<br>Выберите ставку и сделайте первый прогноз! 🔮</div>';
             return;
         }
 
-        // Сортируем новые сверху
         const positions = [...state.positions].reverse();
         positions.forEach(p => {
             const el = document.createElement('div');
             el.className = 'position';
             el.innerHTML = `
                 <div class="pos-info">
-                    <div class="pos-q">${p.emoji} ${escapeHtml(p.question)}</div>
-                    <div class="pos-detail">Ставка: ${p.stake} 🪙 · Прогноз ${p.prob}%</div>
+                    <div class="pos-q">${p.emoji || '🔮'} ${escapeHtml(p.question)}</div>
+                    <div class="pos-detail">Ставка: ${p.stake} 🪙 · Шанс был ${p.prob}%</div>
                 </div>
                 <div class="pos-side ${p.side === 'yes' ? 'side-yes' : 'side-no'}">
                     ${p.side === 'yes' ? 'ДА' : 'НЕТ'}
@@ -825,10 +827,9 @@ html, body {
         });
     }
 
-    // ===== СОЗДАНИЕ РЫНКА =====
+    // ===== СОЗДАНИЕ СТАВКИ =====
     document.getElementById('createBtn').addEventListener('click', () => {
         const q = document.getElementById('newQuestion').value.trim();
-        const cat = document.getElementById('newCategory').value;
         const emoji = document.getElementById('newEmoji').value.trim() || '🔮';
 
         if (q.length < 5) {
@@ -836,14 +837,16 @@ html, body {
             return;
         }
 
+        const authorName = tgUser?.first_name || 'Аноним';
+
         const newMarket = {
             id: Date.now(),
             question: q,
-            category: cat,
             emoji,
             yesVotes: 1,
             noVotes: 1,
-            volume: 0
+            volume: 0,
+            author: authorName
         };
 
         state.markets.unshift(newMarket);
@@ -853,16 +856,14 @@ html, body {
         document.getElementById('newQuestion').value = '';
         document.getElementById('newEmoji').value = '🔮';
 
-        toast('Рынок создан! 🎉');
-
-        // Переключаемся на вкладку рынков
+        toast('Ставка предложена! 🎉');
         switchScreen('markets');
 
         try {
             tg.sendData(JSON.stringify({
                 action: 'market_created',
                 question: q,
-                category: cat
+                author: authorName
             }));
         } catch(e) {}
     });
@@ -885,12 +886,11 @@ html, body {
     });
 
     // ===== ИНИЦИАЛИЗАЦИЯ =====
+    initUser();
     updateBalanceUI();
-    renderFilters();
     renderMarkets();
     renderPortfolio();
 
-    // Главная кнопка Telegram — закрыть
     tg.MainButton.setText('Закрыть');
     tg.MainButton.show();
     tg.MainButton.onClick(() => tg.close());
