@@ -15,6 +15,8 @@
     --accent: var(--tg-theme-button-color, #4e8cf5);
     --accent-text: var(--tg-theme-button-text-color, #ffffff);
     --yes: #22c55e; --no: #ef4444; --gold: #fbbf24;
+    --silver: #c0c0c0;
+    --bronze: #cd7f32;
     --border: rgba(255,255,255,0.08);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -27,9 +29,47 @@ html, body {
     min-height: 100vh;
     width: 100%; overflow-x: hidden;
 }
+
+/* ============ ФОН: ПАТТЕРН С КОСТЯМИ И КАЗИНО ============ */
+.bg-pattern {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.5'%3E%3C!-- Кость 1 --%3E%3Cg transform='translate(55,55) rotate(-15)'%3E%3Crect x='-20' y='-20' width='40' height='40' rx='8'/%3E%3Ccircle cx='-10' cy='-10' r='2' fill='%23ffffff'/%3E%3Ccircle cx='10' cy='-10' r='2' fill='%23ffffff'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%23ffffff'/%3E%3Ccircle cx='-10' cy='10' r='2' fill='%23ffffff'/%3E%3Ccircle cx='10' cy='10' r='2' fill='%23ffffff'/%3E%3C/g%3E%3C!-- Монета --%3E%3Cg transform='translate(220,80) rotate(20)'%3E%3Ccircle r='20'/%3E%3Cpath d='M0 -10 L0 10 M-6 0 L6 0' stroke-width='2.5'/%3E%3C/g%3E%3C!-- Пика --%3E%3Cg transform='translate(110,210) rotate(-12)'%3E%3Cpath d='M0 -16 Q-12 -4 0 4 Q12 -4 0 -16 M-8 4 Q-12 10 -6 12 M8 4 Q12 10 6 12'/%3E%3C/g%3E%3C!-- 7 --%3E%3Cg transform='translate(250,260) rotate(15)'%3E%3Cpath d='M-8 -14 L8 -14 L-2 14' stroke-width='2.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-size: 320px 320px;
+    opacity: 0.045;
+}
+.bg-glow {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 120% 60% at 50% 0%, rgba(78,140,245,0.18), transparent 65%),
+                radial-gradient(ellipse 80% 50% at 50% 100%, rgba(251,191,36,0.10), transparent 65%);
+}
+.bg-float {
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.04;
+    font-size: 160px;
+    line-height: 1;
+    animation: bgFloatSpin 40s linear infinite;
+    user-select: none;
+}
+.bg-float.f1 { top: 8%; left: -40px; animation-duration: 45s; }
+.bg-float.f2 { top: 45%; right: -50px; animation-duration: 55s; animation-direction: reverse; font-size: 130px; }
+.bg-float.f3 { bottom: 8%; left: 20%; animation-duration: 50s; font-size: 110px; }
+@keyframes bgFloatSpin {
+    from { transform: rotate(0deg) translateY(0); }
+    50% { transform: rotate(180deg) translateY(-20px); }
+    to { transform: rotate(360deg) translateY(0); }
+}
+
 .ico { width: 16px; height: 16px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
 .ico-sm { width: 14px; height: 14px; }
-.app { max-width: 480px; margin: 0 auto; padding: 16px 16px 100px; }
+.app { max-width: 480px; margin: 0 auto; padding: 16px 16px 100px; position: relative; }
 .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; }
 .logo { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
 .logo .ico { color: var(--accent); width: 26px; height: 26px; }
@@ -94,11 +134,11 @@ html, body {
 }
 .tab {
     display: flex; flex-direction: column; align-items: center; gap: 3px;
-    font-size: 10px; font-weight: 600; color: var(--hint); cursor: pointer;
-    padding: 6px 10px; border-radius: 12px; flex: 1;
+    font-size: 9px; font-weight: 600; color: var(--hint); cursor: pointer;
+    padding: 6px 6px; border-radius: 12px; flex: 1;
     -webkit-user-select: none; user-select: none;
 }
-.tab .ico { width: 22px; height: 22px; pointer-events: none; }
+.tab .ico { width: 20px; height: 20px; pointer-events: none; }
 .tab.active { color: var(--accent); }
 .screen { display: none; }
 .screen.active { display: block; }
@@ -133,6 +173,93 @@ html, body {
 .side-open { background: var(--accent); }
 .side-won { background: var(--gold); color: #000; }
 .side-lost { background: #4b5563; }
+
+/* ============ RATING ============ */
+.rating-intro {
+    font-size: 12px;
+    color: var(--hint);
+    text-align: center;
+    margin-bottom: 16px;
+    padding: 0 20px;
+    line-height: 1.4;
+}
+.rating-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 8px;
+    position: relative;
+    transition: transform 0.15s;
+}
+.rating-item.top-1 {
+    background: linear-gradient(135deg, rgba(251,191,36,0.18), rgba(251,191,36,0.05));
+    border-color: rgba(251,191,36,0.5);
+    box-shadow: 0 4px 20px rgba(251,191,36,0.15);
+}
+.rating-item.top-2 {
+    background: linear-gradient(135deg, rgba(192,192,192,0.15), rgba(192,192,192,0.04));
+    border-color: rgba(192,192,192,0.4);
+}
+.rating-item.top-3 {
+    background: linear-gradient(135deg, rgba(205,127,50,0.15), rgba(205,127,50,0.04));
+    border-color: rgba(205,127,50,0.4);
+}
+.rating-rank {
+    min-width: 34px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--hint);
+    flex-shrink: 0;
+}
+.rating-item.top-1 .rating-rank { font-size: 26px; }
+.rating-item.top-2 .rating-rank { font-size: 24px; }
+.rating-item.top-3 .rating-rank { font-size: 24px; }
+.rating-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #764ba2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 800; color: #fff;
+    overflow: hidden; flex-shrink: 0;
+    border: 2px solid transparent;
+}
+.rating-item.top-1 .rating-avatar { border-color: var(--gold); }
+.rating-item.top-2 .rating-avatar { border-color: var(--silver); }
+.rating-item.top-3 .rating-avatar { border-color: var(--bronze); }
+.rating-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.rating-info { flex: 1; min-width: 0; }
+.rating-name {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.rating-stats {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.rating-wins {
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.rating-coins {
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* FORMS */
 .form-group { margin-bottom: 16px; }
 .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--hint); margin-bottom: 8px; }
 .form-input {
@@ -335,9 +462,7 @@ html, body {
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* ========================================== */
-/* ========== LOADER С КОСТЯМИ ============= */
-/* ========================================== */
+/* LOADER */
 .app-loader {
     position: fixed; inset: 0;
     background: linear-gradient(180deg, var(--bg-start), var(--bg-end));
@@ -347,106 +472,59 @@ html, body {
     gap: 40px;
     transition: opacity 0.5s ease;
 }
-.app-loader.hidden {
-    opacity: 0;
-    pointer-events: none;
-}
+.app-loader.hidden { opacity: 0; pointer-events: none; }
 .loader-dice-wrap {
-    display: flex;
-    gap: 18px;
-    height: 100px;
-    align-items: center;
+    display: flex; gap: 18px; height: 100px; align-items: center;
 }
 .loader-die {
-    width: 68px;
-    height: 68px;
+    width: 68px; height: 68px;
     filter: drop-shadow(0 8px 20px rgba(0,0,0,0.35));
     animation: diceBounce 1.4s infinite ease-in-out;
 }
 .loader-die:nth-child(1) { animation-delay: 0s; }
 .loader-die:nth-child(2) { animation-delay: 0.18s; }
 .loader-die:nth-child(3) { animation-delay: 0.36s; }
-
 @keyframes diceBounce {
-    0%, 100% {
-        transform: translateY(0) rotate(0deg) scale(1);
-    }
-    20% {
-        transform: translateY(-35px) rotate(-30deg) scale(1.05);
-    }
-    40% {
-        transform: translateY(0) rotate(-60deg) scale(1);
-    }
-    50% {
-        transform: translateY(-8px) rotate(90deg) scale(1.02);
-    }
-    60% {
-        transform: translateY(0) rotate(180deg) scale(1);
-    }
-    80% {
-        transform: translateY(-25px) rotate(270deg) scale(1.05);
-    }
-    100% {
-        transform: translateY(0) rotate(360deg) scale(1);
-    }
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    20% { transform: translateY(-35px) rotate(-30deg) scale(1.05); }
+    40% { transform: translateY(0) rotate(-60deg) scale(1); }
+    50% { transform: translateY(-8px) rotate(90deg) scale(1.02); }
+    60% { transform: translateY(0) rotate(180deg) scale(1); }
+    80% { transform: translateY(-25px) rotate(270deg) scale(1.05); }
+    100% { transform: translateY(0) rotate(360deg) scale(1); }
 }
-
 .loader-text {
-    color: var(--hint);
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-    text-align: center;
+    color: var(--hint); font-size: 15px; font-weight: 600;
+    letter-spacing: 0.3px; text-align: center;
 }
 .loader-text .dot {
-    display: inline-block;
-    animation: dotPulse 1.2s infinite ease-in-out;
+    display: inline-block; animation: dotPulse 1.2s infinite ease-in-out;
 }
 .loader-text .dot:nth-child(1) { animation-delay: 0s; }
 .loader-text .dot:nth-child(2) { animation-delay: 0.15s; }
 .loader-text .dot:nth-child(3) { animation-delay: 0.3s; }
-
 @keyframes dotPulse {
     0%, 60%, 100% { opacity: 0.3; }
     30% { opacity: 1; }
 }
 
-/* ========================================== */
-/* ============ БАННЕР РЕЗУЛЬТАТА =========== */
-/* ========================================== */
+/* BET RESULT */
 .bet-result {
-    position: fixed;
-    bottom: 90px;
-    left: 50%;
+    position: fixed; bottom: 90px; left: 50%;
     transform: translateX(-50%) translateY(200px);
-    width: calc(100% - 32px);
-    max-width: 440px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 16px 18px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    z-index: 150;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    width: calc(100% - 32px); max-width: 440px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 16px 18px;
+    display: flex; align-items: center; gap: 14px;
+    z-index: 150; box-shadow: 0 12px 40px rgba(0,0,0,0.4);
     transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
-    opacity: 0;
-    cursor: pointer;
-    overflow: hidden;
+    opacity: 0; cursor: pointer; overflow: hidden;
 }
-.bet-result.show {
-    transform: translateX(-50%) translateY(0);
-    opacity: 1;
-}
+.bet-result.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 .bet-result::before {
-    content: '';
-    position: absolute;
-    inset: 0;
+    content: ''; position: absolute; inset: 0;
     background: linear-gradient(135deg, rgba(34,197,94,0.15), rgba(34,197,94,0.03));
-    opacity: 0;
-    transition: opacity 0.3s;
-    pointer-events: none;
+    opacity: 0; transition: opacity 0.3s; pointer-events: none;
 }
 .bet-result.win::before { opacity: 1; }
 .bet-result.lose::before {
@@ -454,68 +532,36 @@ html, body {
     background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(239,68,68,0.03));
 }
 .bet-result-dice {
-    display: flex;
-    gap: 6px;
-    flex-shrink: 0;
-    position: relative;
-    z-index: 1;
+    display: flex; gap: 6px; flex-shrink: 0;
+    position: relative; z-index: 1;
 }
 .bet-result-dice .mini-die {
-    width: 36px;
-    height: 36px;
+    width: 36px; height: 36px;
     filter: drop-shadow(0 3px 8px rgba(0,0,0,0.3));
     animation: miniDiceThrow 0.8s ease-out both;
 }
 .bet-result-dice .mini-die:nth-child(1) { animation-delay: 0.1s; }
 .bet-result-dice .mini-die:nth-child(2) { animation-delay: 0.25s; }
-
 @keyframes miniDiceThrow {
-    0% {
-        transform: rotate(-180deg) translateY(-30px) scale(0.3);
-        opacity: 0;
-    }
-    60% {
-        opacity: 1;
-    }
-    100% {
-        transform: rotate(0) translateY(0) scale(1);
-        opacity: 1;
-    }
+    0% { transform: rotate(-180deg) translateY(-30px) scale(0.3); opacity: 0; }
+    60% { opacity: 1; }
+    100% { transform: rotate(0) translateY(0) scale(1); opacity: 1; }
 }
-
-.bet-result-body {
-    flex: 1;
-    min-width: 0;
-    position: relative;
-    z-index: 1;
-}
+.bet-result-body { flex: 1; min-width: 0; position: relative; z-index: 1; }
 .bet-result-title {
-    font-size: 15px;
-    font-weight: 800;
-    margin-bottom: 3px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    font-size: 15px; font-weight: 800; margin-bottom: 3px;
+    display: flex; align-items: center; gap: 6px;
 }
 .bet-result.win .bet-result-title { color: var(--yes); }
 .bet-result.lose .bet-result-title { color: var(--no); }
 .bet-result-subtitle {
-    font-size: 13px;
-    color: var(--hint);
-    line-height: 1.35;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
+    font-size: 13px; color: var(--hint); line-height: 1.35;
+    overflow: hidden; text-overflow: ellipsis;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
 }
 .bet-result-amount {
-    font-weight: 900;
-    font-size: 18px;
-    flex-shrink: 0;
-    position: relative;
-    z-index: 1;
-    letter-spacing: -0.5px;
+    font-weight: 900; font-size: 18px; flex-shrink: 0;
+    position: relative; z-index: 1; letter-spacing: -0.5px;
 }
 .bet-result.win .bet-result-amount { color: var(--yes); }
 .bet-result.lose .bet-result-amount { color: var(--no); }
@@ -523,7 +569,14 @@ html, body {
 </head>
 <body>
 
-<!-- ========== LOADER ========== -->
+<!-- ФОН -->
+<div class="bg-pattern"></div>
+<div class="bg-glow"></div>
+<div class="bg-float f1">🎲</div>
+<div class="bg-float f2">♠</div>
+<div class="bg-float f3">🪙</div>
+
+<!-- LOADER -->
 <div class="app-loader" id="appLoader">
     <div class="loader-dice-wrap">
         <svg class="loader-die" viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="18" fill="#fff"/><circle cx="50" cy="50" r="9" fill="#1a2030"/></svg>
@@ -533,7 +586,7 @@ html, body {
     <div class="loader-text">Бросаем кости<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span></div>
 </div>
 
-<!-- ========== БАННЕР РЕЗУЛЬТАТА ========== -->
+<!-- BET RESULT -->
 <div class="bet-result" id="betResult" style="display:none;">
     <div class="bet-result-dice" id="betResultDice"></div>
     <div class="bet-result-body">
@@ -575,6 +628,12 @@ html, body {
     </div>
 
     <div class="screen active" id="screen-markets"><div id="marketsList"></div></div>
+
+    <div class="screen" id="screen-rating">
+        <h2 class="page-title">🏆 Рейтинг игроков</h2>
+        <div class="rating-intro">Рейтинг всех, кто сделал хотя бы одну ставку. Сортировка по количеству побед.</div>
+        <div id="ratingList"></div>
+    </div>
 
     <div class="screen" id="screen-portfolio">
         <h2 class="page-title">Профиль</h2>
@@ -627,6 +686,10 @@ html, body {
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.3" fill="currentColor" stroke="none"/></svg>
         Ставки
     </div>
+    <div class="tab" data-screen="rating">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4zM7 6H3v2a3 3 0 0 0 3 3M17 6h4v2a3 3 0 0 1-3 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Рейтинг
+    </div>
     <div class="tab" data-screen="portfolio">
         <svg class="ico" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
         Профиль
@@ -654,9 +717,7 @@ html, body {
 (function() {
 'use strict';
 
-// ============================================================
-// 🔥 FIREBASE CONFIG
-// ============================================================
+// FIREBASE
 const firebaseConfig = {
     apiKey: "AIzaSyAyQfQD8aRxLKhEtIcq4QzKjCLmJgQXlVc",
     authDomain: "miniappvolkov.firebaseapp.com",
@@ -666,11 +727,10 @@ const firebaseConfig = {
     messagingSenderId: "798881767507",
     appId: "1:798881767507:web:4d9061ef9beb42d607a6a6"
 };
-
 const USE_FIREBASE = !!(firebaseConfig.databaseURL && firebaseConfig.databaseURL.length > 0);
 const ADMIN_USERNAME = 'daniil_volkov_21';
 const START_BALANCE = 1000;
-const STORAGE_KEY = 'ludka_kn_v8';
+const STORAGE_KEY = 'ludka_kn_v9';
 
 // TELEGRAM
 let tg;
@@ -702,7 +762,6 @@ function applyTheme() {
 applyTheme();
 try { tg.onEvent('themeChanged', applyTheme); } catch(e) {}
 
-// USER
 let tgUser = null;
 try { tgUser = tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null; } catch(e) {}
 function getMyId() {
@@ -719,6 +778,9 @@ function getMyName() {
     const p = [tgUser.first_name, tgUser.last_name].filter(Boolean);
     return p.length ? p.join(' ') : (tgUser.username || 'Гость');
 }
+function getMyPhoto() {
+    return tgUser && tgUser.photo_url ? tgUser.photo_url : null;
+}
 function isAdmin() {
     return !!(tgUser && tgUser.username && tgUser.username.toLowerCase() === ADMIN_USERNAME.toLowerCase());
 }
@@ -731,21 +793,18 @@ if (USE_FIREBASE) {
             firebase.initializeApp(firebaseConfig);
             db = firebase.database();
         }
-    } catch(e) {
-        console.error('Firebase init failed:', e);
-        db = null;
-    }
+    } catch(e) { console.error('Firebase init failed:', e); db = null; }
 }
 
 // STATE
 let state = {
     balance: START_BALANCE,
     markets: {},
+    allBalances: {},
     onboardingShown: false,
     ready: false
 };
 
-// LOCAL STORAGE
 function loadLocal() {
     try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -763,7 +822,6 @@ function saveLocal() {
     } catch(e) {}
 }
 
-// UTILS
 function toast(msg) {
     try {
         const el = document.getElementById('toast');
@@ -830,9 +888,6 @@ function getMyBets() {
     return out.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 }
 
-// ============================================================
-// SVG КОСТИ
-// ============================================================
 function diceSVG(val, className) {
     const dot = (cx, cy) => '<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="#1a2030"/>';
     let dots = '';
@@ -846,9 +901,7 @@ function diceSVG(val, className) {
         '<rect x="8" y="8" width="84" height="84" rx="18" fill="#fff"/>' + dots + '</svg>';
 }
 
-// ============================================================
 // LOADER
-// ============================================================
 let loaderHidden = false;
 function hideLoader() {
     if (loaderHidden) return;
@@ -858,12 +911,9 @@ function hideLoader() {
     el.classList.add('hidden');
     setTimeout(() => { if (el && el.parentNode) el.style.display = 'none'; }, 600);
 }
-// Fallback на 3 секунды
-setTimeout(hideLoader, 3000);
+setTimeout(hideLoader, 3500);
 
-// ============================================================
-// БАННЕР РЕЗУЛЬТАТА СТАВКИ
-// ============================================================
+// BET RESULT
 let betResultQueue = [];
 let betResultShowing = false;
 let betResultHideTimer = null;
@@ -874,10 +924,7 @@ function queueBetResult(result) {
 }
 
 function showNextBetResult() {
-    if (!betResultQueue.length) {
-        betResultShowing = false;
-        return;
-    }
+    if (!betResultQueue.length) { betResultShowing = false; return; }
     betResultShowing = true;
     const result = betResultQueue.shift();
     const el = document.getElementById('betResult');
@@ -885,10 +932,8 @@ function showNextBetResult() {
     const titleEl = document.getElementById('betResultTitle');
     const subEl = document.getElementById('betResultSubtitle');
     const amountEl = document.getElementById('betResultAmount');
-
     if (!el) return;
 
-    // Сбрасываем классы
     el.classList.remove('show', 'win', 'lose');
 
     if (result.won) {
@@ -906,13 +951,8 @@ function showNextBetResult() {
     }
 
     el.style.display = 'flex';
-
-    // Форсируем reflow перед добавлением класса для анимации
     void el.offsetWidth;
-
     setTimeout(() => el.classList.add('show'), 20);
-
-    // Автоскрытие через 5 секунд
     clearTimeout(betResultHideTimer);
     betResultHideTimer = setTimeout(() => hideBetResult(), 5000);
 }
@@ -928,22 +968,9 @@ function hideBetResult() {
     }, 400);
 }
 
-// Тап по баннеру — скрыть немедленно
-document.addEventListener('DOMContentLoaded', function() {
-    const el = document.getElementById('betResult');
-    if (el) el.addEventListener('click', hideBetResult);
-});
-
-// ============================================================
-// ПРОВЕРКА РЕЗУЛЬТАТОВ СТАВОК
-// ============================================================
 function checkBetResults() {
     let lastCheck = parseInt(localStorage.getItem('ludka_last_check') || '0', 10);
-    const isFirstRun = lastCheck === 0;
-    if (isFirstRun) {
-        // На первом запуске смотрим только последнюю минуту
-        lastCheck = Date.now() - 60 * 1000;
-    }
+    if (lastCheck === 0) lastCheck = Date.now() - 60 * 1000;
 
     const myId = getMyId();
     const results = [];
@@ -953,19 +980,16 @@ function checkBetResults() {
         const closedAt = Number(m.closedAt) || 0;
         if (closedAt <= lastCheck) return;
 
-        // Мои ставки в этом рынке
         const allBets = getBetsArray(m);
         const myBets = allBets.filter(b => String(b.userId) === myId);
         if (!myBets.length) return;
 
-        // Расчёт выплаты
         const winSide = m.outcome;
         const loseSide = winSide === 'yes' ? 'no' : 'yes';
         const totalWin = allBets.filter(b => b.side === winSide).reduce((s, b) => s + (b.amount || 0), 0);
         const totalLose = allBets.filter(b => b.side === loseSide).reduce((s, b) => s + (b.amount || 0), 0);
 
-        let stake = 0;
-        let payout = 0;
+        let stake = 0, payout = 0;
         myBets.forEach(b => {
             stake += b.amount || 0;
             if (b.side === winSide) {
@@ -979,9 +1003,7 @@ function checkBetResults() {
             marketId: m.id,
             question: m.question,
             outcome: winSide,
-            stake: stake,
-            payout: payout,
-            net: net,
+            stake, payout, net,
             won: net > 0
         });
     });
@@ -990,9 +1012,7 @@ function checkBetResults() {
     return results;
 }
 
-// ============================================================
 // UI
-// ============================================================
 function updateBalanceUI() {
     try {
         const v = fmt(state.balance);
@@ -1016,7 +1036,7 @@ function initUser() {
     } catch(e) {}
 }
 
-// RENDER MARKETS
+// MARKETS
 function renderMarkets() {
     try {
         const list = document.getElementById('marketsList');
@@ -1038,15 +1058,9 @@ function renderMarkets() {
             card.className = 'market-card' + (isClosed ? ' closed' : '');
             card.innerHTML =
                 '<div class="market-q">' + escapeHtml(m.question) + '</div>' +
-                '<div class="market-meta">' +
-                    '<span>👤 ' + escapeHtml(m.author) + '</span>' +
-                    '<span>💰 ' + fmt(vol) + '</span>' +
-                '</div>' +
+                '<div class="market-meta"><span>👤 ' + escapeHtml(m.author) + '</span><span>💰 ' + fmt(vol) + '</span></div>' +
                 '<div class="prob-bar"><div class="prob-yes" style="width:' + prob + '%"></div></div>' +
-                '<div class="prob-labels">' +
-                    '<span class="prob-yes-label">Да ' + prob + '%</span>' +
-                    '<span class="prob-no-label">Нет ' + (100 - prob) + '%</span>' +
-                '</div>' +
+                '<div class="prob-labels"><span class="prob-yes-label">Да ' + prob + '%</span><span class="prob-no-label">Нет ' + (100 - prob) + '%</span></div>' +
                 '<div class="market-actions">' +
                     '<button class="btn-yes" data-id="' + m.id + '" data-side="yes" ' + (isClosed ? 'disabled' : '') + '>Да</button>' +
                     '<button class="btn-no" data-id="' + m.id + '" data-side="no" ' + (isClosed ? 'disabled' : '') + '>Нет</button>' +
@@ -1070,6 +1084,87 @@ function renderMarkets() {
     } catch(e) { console.error('renderMarkets:', e); }
 }
 
+// RATING
+function renderRating() {
+    try {
+        const box = document.getElementById('ratingList');
+        if (!box) return;
+
+        // Собираем всех, кто делал ставки
+        const users = new Map();
+        getMarketsArray().forEach(m => {
+            getBetsArray(m).forEach(b => {
+                const uid = String(b.userId);
+                if (!users.has(uid)) {
+                    users.set(uid, {
+                        userId: uid,
+                        userName: b.userName || 'Игрок',
+                        photoUrl: null,
+                        wins: 0
+                    });
+                }
+                const u = users.get(uid);
+                if (m.status === 'closed' && b.side === m.outcome) u.wins += 1;
+            });
+        });
+
+        // Мержим с балансами
+        users.forEach((u, uid) => {
+            const bal = state.allBalances[uid];
+            if (bal) {
+                u.balance = typeof bal.balance === 'number' ? bal.balance : 0;
+                if (bal.userName) u.userName = bal.userName;
+                if (bal.photoUrl) u.photoUrl = bal.photoUrl;
+            } else {
+                u.balance = 0;
+            }
+        });
+
+        // Если я в списке, но баланса нет — добавляем себя
+        if (users.has(getMyId())) {
+            const me = users.get(getMyId());
+            if (!me.balance && !state.allBalances[getMyId()]) {
+                me.balance = state.balance;
+                if (!me.photoUrl) me.photoUrl = getMyPhoto();
+            }
+        }
+
+        const list = Array.from(users.values()).sort((a, b) => {
+            if (b.wins !== a.wins) return b.wins - a.wins;
+            return (b.balance || 0) - (a.balance || 0);
+        });
+
+        if (!list.length) {
+            box.innerHTML = '<div class="empty">Пока никто не сделал ставку. Станьте первым! 🎲</div>';
+            return;
+        }
+
+        const medals = ['🥇', '🥈', '🥉'];
+        let html = '';
+        list.forEach((u, i) => {
+            const rank = i + 1;
+            const isTop = rank <= 3;
+            const rankDisplay = isTop ? medals[i] : rank;
+            const avatarHtml = u.photoUrl
+                ? '<img src="' + escapeHtml(u.photoUrl) + '" alt="">'
+                : escapeHtml(getInitial(u.userName));
+
+            html += '<div class="rating-item' + (isTop ? ' top-' + rank : '') + '">' +
+                '<div class="rating-rank">' + rankDisplay + '</div>' +
+                '<div class="rating-avatar">' + avatarHtml + '</div>' +
+                '<div class="rating-info">' +
+                    '<div class="rating-name">' + escapeHtml(u.userName) + '</div>' +
+                    '<div class="rating-stats">' +
+                        '<span class="rating-wins">🏆 ' + u.wins + '</span>' +
+                        '<span class="rating-coins">🪙 ' + fmt(u.balance || 0) + '</span>' +
+                    '</div>' +
+                '</div>' +
+            '</div>';
+        });
+        box.innerHTML = html;
+    } catch(e) { console.error('renderRating:', e); }
+}
+
 // MODAL
 let currentModal = { marketId: null, side: 'yes', stake: 50 };
 
@@ -1087,10 +1182,7 @@ function openMarketModal(marketId, preselectSide) {
             '<div class="modal-handle"></div>' +
             '<div class="modal-q">' + escapeHtml(m.question) + '</div>' +
             '<div class="modal-meta">Автор: ' + escapeHtml(m.author) + ' · Объём: ' + fmt(vol) + ' монет</div>' +
-            '<div class="big-prob">' +
-                '<div class="big-prob-num">' + prob + '%</div>' +
-                '<div class="big-prob-label">вероятность «Да»</div>' +
-            '</div>' +
+            '<div class="big-prob"><div class="big-prob-num">' + prob + '%</div><div class="big-prob-label">вероятность «Да»</div></div>' +
             '<div class="prob-bar" style="height:10px;margin-bottom:16px;"><div class="prob-yes" style="width:' + prob + '%"></div></div>' +
             '<div class="form-label">Ваш прогноз</div>' +
             '<div class="stake-row" id="sideRow">' +
@@ -1129,7 +1221,6 @@ function closeModal() {
     try { document.getElementById('modalOverlay').classList.remove('open'); } catch(e) {}
 }
 
-// PLACE BET
 async function placeBet() {
     try {
         const { marketId, side, stake } = currentModal;
@@ -1153,7 +1244,6 @@ async function placeBet() {
                 return c - stake;
             });
             if (!result.committed) { toast('Недостаточно монет'); return; }
-
             await db.ref('markets/' + marketId + '/bets').push(betData);
             toast('Ставка ' + stake + ' на «' + (side === 'yes' ? 'Да' : 'Нет') + '» принята');
             closeModal();
@@ -1206,14 +1296,8 @@ async function onCreate() {
 
         const id = String(Date.now());
         const market = {
-            id: id,
-            question: q,
-            author: getMyName(),
-            authorId: getMyId(),
-            createdAt: Date.now(),
-            status: 'open',
-            outcome: null,
-            closedAt: null
+            id: id, question: q, author: getMyName(), authorId: getMyId(),
+            createdAt: Date.now(), status: 'open', outcome: null, closedAt: null
         };
 
         if (db) {
@@ -1224,7 +1308,6 @@ async function onCreate() {
             renderMarkets();
             renderAdmin();
         }
-
         input.value = '';
         toast('Ставка предложена!');
         switchScreen('markets');
@@ -1236,7 +1319,6 @@ async function closeMarket(id, outcome) {
     try {
         const m = state.markets[id];
         if (!m || m.status === 'closed') return;
-
         const bets = getBetsArray(m);
         const winners = bets.filter(b => b.side === outcome);
         const totalWin = winners.reduce((s, b) => s + b.amount, 0);
@@ -1248,11 +1330,7 @@ async function closeMarket(id, outcome) {
                 const payout = Math.round(w.amount + share);
                 await db.ref('balances/' + w.userId + '/balance').transaction(c => (c || 0) + payout);
             }
-            await db.ref('markets/' + id).update({
-                status: 'closed',
-                outcome: outcome,
-                closedAt: Date.now()
-            });
+            await db.ref('markets/' + id).update({ status: 'closed', outcome: outcome, closedAt: Date.now() });
         } else {
             winners.forEach(w => {
                 if (String(w.userId) === getMyId()) {
@@ -1260,14 +1338,8 @@ async function closeMarket(id, outcome) {
                     state.balance += Math.round(w.amount + share);
                 }
             });
-            m.status = 'closed';
-            m.outcome = outcome;
-            m.closedAt = Date.now();
-            saveLocal();
-            updateBalanceUI();
-            renderMarkets();
-            renderPortfolio();
-            renderAdmin();
+            m.status = 'closed'; m.outcome = outcome; m.closedAt = Date.now();
+            saveLocal(); updateBalanceUI(); renderMarkets(); renderPortfolio(); renderAdmin();
         }
         toast('Рынок закрыт');
     } catch(e) { console.error('closeMarket:', e); }
@@ -1278,7 +1350,6 @@ async function deleteMarket(id) {
     try {
         const m = state.markets[id];
         if (!m) return;
-
         if (m.status === 'open') {
             const bets = getBetsArray(m);
             if (db) {
@@ -1289,16 +1360,10 @@ async function deleteMarket(id) {
                 bets.forEach(b => { if (String(b.userId) === getMyId()) state.balance += b.amount; });
             }
         }
-
-        if (db) {
-            await db.ref('markets/' + id).remove();
-        } else {
+        if (db) await db.ref('markets/' + id).remove();
+        else {
             delete state.markets[id];
-            saveLocal();
-            updateBalanceUI();
-            renderMarkets();
-            renderPortfolio();
-            renderAdmin();
+            saveLocal(); updateBalanceUI(); renderMarkets(); renderPortfolio(); renderAdmin();
         }
         toast('Рынок удалён');
     } catch(e) { console.error('deleteMarket:', e); }
@@ -1321,7 +1386,6 @@ function renderAdmin() {
                 '<div class="stat-item"><div class="stat-value">' + totalBets + '</div><div class="stat-label">Ставок</div></div>' +
                 '<div class="stat-item" style="grid-column: span 2;"><div class="stat-value">' + fmt(totalVol) + '</div><div class="stat-label">Общий объём</div></div>';
         }
-
         const list = document.getElementById('adminMarketsList');
         if (!list) return;
         list.innerHTML = '';
@@ -1340,11 +1404,7 @@ function renderAdmin() {
                 : '<span style="color:var(--accent);font-weight:800;">ОТКРЫТ</span>';
             el.innerHTML =
                 '<div class="admin-market-q">' + escapeHtml(m.question) + '</div>' +
-                '<div class="admin-market-info">' +
-                    '<span>' + statusLine + '</span>' +
-                    '<span>· ' + betsCount + ' ставок</span>' +
-                    '<span>· ' + fmt(vol) + ' монет</span>' +
-                '</div>' +
+                '<div class="admin-market-info"><span>' + statusLine + '</span><span>· ' + betsCount + ' ставок</span><span>· ' + fmt(vol) + ' монет</span></div>' +
                 '<div class="admin-actions-row">' +
                     (m.status === 'open'
                         ? '<button class="admin-mini-btn yes" data-act="close-yes" data-id="' + m.id + '">Итог: ДА</button>' +
@@ -1482,10 +1542,7 @@ function renderReportContent() {
 
             html += '<div class="report-block">' +
                 '<div class="report-q">' + escapeHtml(m.question) + '</div>' +
-                '<div class="report-status">' + statusBadge +
-                    '<span>Автор: ' + escapeHtml(m.author) + '</span>' +
-                    '<span>· Объём: ' + fmt(vol) + '</span>' +
-                '</div>';
+                '<div class="report-status">' + statusBadge + '<span>Автор: ' + escapeHtml(m.author) + '</span><span>· Объём: ' + fmt(vol) + '</span></div>';
 
             if (bets.length) {
                 html += '<table class="report-table"><thead><tr>' +
@@ -1497,20 +1554,14 @@ function renderReportContent() {
                 bets.forEach((b, i) => {
                     html += '<tr>' +
                         '<td style="color:var(--hint);font-size:11px;">' + (i + 1) + '</td>' +
-                        '<td><div style="display:flex;align-items:center;gap:6px;">' +
-                            '<div class="report-bet-avatar">' + escapeHtml(getInitial(b.userName)) + '</div>' +
-                            '<span class="report-bet-name">' + escapeHtml(b.userName) + '</span>' +
-                        '</div></td>' +
+                        '<td><div style="display:flex;align-items:center;gap:6px;"><div class="report-bet-avatar">' + escapeHtml(getInitial(b.userName)) + '</div><span class="report-bet-name">' + escapeHtml(b.userName) + '</span></div></td>' +
                         '<td><span class="report-bet-side" style="background:' + (b.side === 'yes' ? 'var(--yes)' : 'var(--no)') + ';">' + (b.side === 'yes' ? 'ДА' : 'НЕТ') + '</span></td>' +
                         '<td style="text-align:right;"><span class="report-amount">' + fmt(b.amount) + '</span></td>' +
                         '<td style="text-align:right;"><span class="report-time">' + formatTime(b.timestamp) + '</span></td>' +
                     '</tr>';
                 });
                 html += '</tbody></table>' +
-                    '<div class="report-totals">' +
-                        '<span class="report-total-yes">ДА: ' + fmt(yesSum) + ' (' + yesCount + ')</span>' +
-                        '<span class="report-total-no">НЕТ: ' + fmt(noSum) + ' (' + noCount + ')</span>' +
-                    '</div>';
+                    '<div class="report-totals"><span class="report-total-yes">ДА: ' + fmt(yesSum) + ' (' + yesCount + ')</span><span class="report-total-no">НЕТ: ' + fmt(noSum) + ' (' + noCount + ')</span></div>';
 
                 if (m.status === 'closed') {
                     const winners = allBets.filter(b => b.side === m.outcome);
@@ -1528,7 +1579,6 @@ function renderReportContent() {
             }
             html += '</div>';
         });
-
         box.innerHTML = html;
     } catch(e) { console.error('renderReportContent:', e); }
 }
@@ -1543,6 +1593,7 @@ function switchScreen(name) {
         if (screen) screen.classList.add('active');
         if (tab) tab.classList.add('active');
         window.scrollTo(0, 0);
+        if (name === 'rating') renderRating();
     } catch(e) {}
 }
 
@@ -1552,6 +1603,7 @@ const SLIDES = [
     { icon: '🔥', title: 'Что можно поставить?', desc: 'Например: «Нажрётся ли Лёха в эту пятницу?». Всё, что угодно — главное, чтоб был спор и азарт.' },
     { icon: '📈', title: 'Как делать ставки', desc: 'Выбирай событие, жми «Да» или «Нет», ставь сумму. Чем увереннее — тем больше ставь. Угадал — забрал, не угадал — ну, ты сам виноват. Но не переживай: монеты виртуальные, а вот репутация — нет.' },
     { icon: '🪙', title: 'Как работает выигрыш', desc: 'Когда событие закрывается, победители делят монеты проигравших пропорционально своим ставкам. Поставил больше всех и угадал — забрал куш.' },
+    { icon: '🏆', title: 'Рейтинг игроков', desc: 'Соревнуйтесь не только за монеты, но и за место в топе. Рейтинг сортируется по количеству побед. Первые три места получают золото, серебро и бронзу.' },
     { icon: '➕', title: 'Предлагай свои события', desc: 'Есть инсайд? Знаешь то, чего не знают другие? Предложи свой рынок на вкладке «Предложить» — и пусть все попробуют угадать, кто из нас настоящий провидец. Погнали! 🚀' }
 ];
 let storyIndex = 0;
@@ -1590,23 +1642,15 @@ function closeOnboarding() {
 // ADMIN ACTIONS
 async function addCoins() {
     try {
-        if (db) {
-            await db.ref('balances/' + getMyId() + '/balance').transaction(c => (c || 0) + 500);
-        } else {
-            state.balance += 500;
-            saveLocal(); updateBalanceUI();
-        }
+        if (db) await db.ref('balances/' + getMyId() + '/balance').transaction(c => (c || 0) + 500);
+        else { state.balance += 500; saveLocal(); updateBalanceUI(); }
         toast('+500 монет');
     } catch(e) { toast('Ошибка'); }
 }
 async function resetBalance() {
     try {
-        if (db) {
-            await db.ref('balances/' + getMyId() + '/balance').set(START_BALANCE);
-        } else {
-            state.balance = START_BALANCE;
-            saveLocal(); updateBalanceUI();
-        }
+        if (db) await db.ref('balances/' + getMyId() + '/balance').set(START_BALANCE);
+        else { state.balance = START_BALANCE; saveLocal(); updateBalanceUI(); }
         toast('Баланс сброшен');
     } catch(e) { toast('Ошибка'); }
 }
@@ -1620,31 +1664,39 @@ async function clearAll() {
             Object.keys(balances).forEach(uid => { updates[uid + '/balance'] = START_BALANCE; });
             if (Object.keys(updates).length) await db.ref('balances').update(updates);
         } else {
-            state.markets = {};
-            state.balance = START_BALANCE;
-            saveLocal();
-            updateBalanceUI();
-            renderMarkets();
-            renderPortfolio();
-            renderAdmin();
+            state.markets = {}; state.balance = START_BALANCE; saveLocal();
+            updateBalanceUI(); renderMarkets(); renderPortfolio(); renderAdmin();
         }
         toast('Все данные очищены');
     } catch(e) { toast('Ошибка'); }
 }
 
-// INIT FIREBASE MODE
+// INIT
 function initFirebaseMode() {
     if (!db) { initLocalMode(); return; }
-
     const uid = getMyId();
+
+    // Свой баланс + сохранение профиля
     db.ref('balances/' + uid).on('value', snap => {
         const val = snap.val();
         if (val && typeof val.balance === 'number') {
             state.balance = val.balance;
+            // Обновляем profile если нет photoUrl или userName
+            const myPhoto = getMyPhoto();
+            const needUpdate = (!val.photoUrl && myPhoto) || !val.userName;
+            if (needUpdate) {
+                const updates = {
+                    userName: getMyName(),
+                    updatedAt: Date.now()
+                };
+                if (myPhoto && !val.photoUrl) updates.photoUrl = myPhoto;
+                db.ref('balances/' + uid).update(updates);
+            }
         } else {
             db.ref('balances/' + uid).set({
                 balance: START_BALANCE,
                 userName: getMyName(),
+                photoUrl: getMyPhoto(),
                 updatedAt: Date.now()
             });
             state.balance = START_BALANCE;
@@ -1652,7 +1704,15 @@ function initFirebaseMode() {
         updateBalanceUI();
     });
 
-    let firstMarketsSnapshot = true;
+    // Все балансы (для рейтинга)
+    db.ref('balances').on('value', snap => {
+        state.allBalances = snap.val() || {};
+        if (document.getElementById('screen-rating').classList.contains('active')) {
+            renderRating();
+        }
+    });
+
+    let firstSnapshot = true;
     db.ref('markets').on('value', snap => {
         state.markets = snap.val() || {};
         state.ready = true;
@@ -1663,17 +1723,9 @@ function initFirebaseMode() {
             renderReportSummary();
             renderReportContent();
         }
-
-        if (firstMarketsSnapshot) {
-            firstMarketsSnapshot = false;
-            hideLoader();
-        }
-
-        // Проверка результатов ставок
+        if (firstSnapshot) { firstSnapshot = false; hideLoader(); }
         const results = checkBetResults();
-        if (results.length) {
-            results.forEach(r => queueBetResult(r));
-        }
+        results.forEach(r => queueBetResult(r));
     });
 }
 
@@ -1687,20 +1739,24 @@ function initLocalMode() {
     state.ready = true;
     const banner = document.getElementById('localBanner');
     if (banner) banner.style.display = 'block';
+    // В локальном режиме allBalances = { [myId]: { balance, userName, photoUrl } }
+    state.allBalances = {};
+    state.allBalances[getMyId()] = {
+        balance: state.balance,
+        userName: getMyName(),
+        photoUrl: getMyPhoto()
+    };
     updateBalanceUI();
     renderMarkets();
     renderPortfolio();
     renderAdmin();
     hideLoader();
-
-    // Проверка результатов (local)
     setTimeout(() => {
-        const results = checkBetResults();
-        results.forEach(r => queueBetResult(r));
+        checkBetResults().forEach(r => queueBetResult(r));
     }, 300);
 }
 
-// ATTACH HANDLERS
+// HANDLERS
 function attachHandlers() {
     document.querySelectorAll('.tab').forEach(tab => {
         tab.addEventListener('click', e => { e.preventDefault(); switchScreen(tab.dataset.screen); });
@@ -1730,7 +1786,6 @@ function attachHandlers() {
     const sc = document.getElementById('storyClose');
     if (sc) sc.addEventListener('click', closeOnboarding);
 
-    // Тап по баннеру результата
     const br = document.getElementById('betResult');
     if (br) br.addEventListener('click', hideBetResult);
 }
@@ -1745,16 +1800,11 @@ try {
         if (adminTab) adminTab.style.display = '';
     }
 
-    if (USE_FIREBASE && db) {
-        initFirebaseMode();
-    } else {
-        initLocalMode();
-    }
+    if (USE_FIREBASE && db) initFirebaseMode();
+    else initLocalMode();
 
     const onboardedLocal = state.onboardingShown || localStorage.getItem('ludka_onboarded') === '1';
-    if (!onboardedLocal) {
-        setTimeout(showOnboarding, 800);
-    }
+    if (!onboardedLocal) setTimeout(showOnboarding, 800);
 } catch(err) {
     console.error('BOOT ERROR:', err);
     hideLoader();
