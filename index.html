@@ -20,7 +20,6 @@
     --border: rgba(0,0,0,0.08);
     --card-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
-/* Поддержка тёмной темы для границ и теней */
 @media (prefers-color-scheme: dark) {
     :root { 
         --border: rgba(255,255,255,0.08); 
@@ -38,7 +37,7 @@ html, body {
     width: 100%; overflow-x: hidden;
 }
 
-/* ============ ФОН (ОЧЕНЬ ТИХИЙ) ============ */
+/* ============ ФОН ============ */
 .bg-pattern {
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
     mix-blend-mode: difference; opacity: 0.03; color: #ffffff;
@@ -67,7 +66,6 @@ html, body {
 .ico { width: 16px; height: 16px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
 .ico-sm { width: 14px; height: 14px; }
 
-/* Увеличили отступ снизу, чтобы контент не залезал под меню */
 .app { max-width: 480px; margin: 0 auto; padding: 16px 16px 110px; position: relative; z-index: 2; }
 .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; }
 .logo { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
@@ -93,6 +91,8 @@ html, body {
     text-align: center; line-height: 1.4;
     border: 1px solid rgba(251,191,36,0.3);
 }
+
+/* ============ MARKET CARDS ============ */
 .market-card {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 18px; padding: 16px; margin-bottom: 12px;
@@ -100,7 +100,8 @@ html, body {
     transition: transform 0.15s ease;
 }
 .market-card:active { transform: scale(0.98); }
-.market-card.closed { opacity: 0.85; }
+.market-card.closed { opacity: 0.7; }
+.market-card.closed:active { opacity: 0.5; }
 .market-q { font-size: 15px; font-weight: 700; line-height: 1.35; margin-bottom: 10px; }
 .market-meta { font-size: 12px; color: var(--hint); margin-bottom: 12px; display: flex; gap: 12px; flex-wrap: wrap; }
 .market-meta span { display: flex; align-items: center; gap: 4px; }
@@ -126,26 +127,36 @@ html, body {
 }
 .outcome-yes { background: rgba(34,197,94,0.15); color: var(--yes); }
 .outcome-no { background: rgba(239,68,68,0.15); color: var(--no); }
-.volume { text-align: center; font-size: 11px; color: var(--hint); margin-top: 8px; }
 
-/* ============ ОБНОВЛЕННОЕ НИЖНЕЕ МЕНЮ ============ */
+/* ============ TOGGLE CLOSED ============ */
+.closed-toggle-wrap { margin-top: 20px; margin-bottom: 12px; }
+.closed-toggle {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; color: var(--hint); font-size: 14px; font-weight: 700;
+    font-family: inherit; cursor: pointer; box-shadow: var(--card-shadow);
+    transition: background 0.2s;
+}
+.closed-toggle:active { background: var(--card-2); }
+.closed-toggle .ico { transition: transform 0.3s; width: 18px; height: 18px; }
+.closed-toggle.expanded .ico { transform: rotate(180deg); }
+
+/* ============ НИЖНЕЕ МЕНЮ ============ */
 .tabbar {
     position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px;
     margin: 0 auto; background: var(--card-2);
     border-top: 1px solid var(--border);
     display: flex; justify-content: space-around; 
-    padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)); /* Подняли и добавили отступ для iPhone */
-    z-index: 100;
-    box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+    padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 100; box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
 }
 .tab {
     display: flex; flex-direction: column; align-items: center; gap: 4px;
     font-size: 11px; font-weight: 600; color: var(--hint); cursor: pointer;
     padding: 4px 8px; border-radius: 12px; flex: 1;
-    -webkit-user-select: none; user-select: none;
-    transition: color 0.2s;
+    -webkit-user-select: none; user-select: none; transition: color 0.2s;
 }
-.tab .ico { width: 24px; height: 24px; pointer-events: none; } /* Иконки больше */
+.tab .ico { width: 24px; height: 24px; pointer-events: none; }
 .tab.active { color: var(--accent); }
 
 .screen { display: none; }
@@ -153,23 +164,19 @@ html, body {
 .page-title { font-size: 22px; font-weight: 800; margin: 0 0 16px; }
 .section-title { font-size: 15px; font-weight: 700; margin: 20px 0 12px; color: var(--hint); }
 .empty {
-    text-align: center; color: var(--hint);
-    padding: 40px 20px; font-size: 14px; line-height: 1.6;
+    text-align: center; color: var(--hint); padding: 40px 20px; font-size: 14px; line-height: 1.6;
     display: flex; flex-direction: column; align-items: center; gap: 12px;
 }
-.empty .ico { width: 48px; height: 48px; opacity: 0.4; }
 .balance-hero {
     background: linear-gradient(135deg, rgba(251,191,36,0.15), rgba(78,140,245,0.15));
     border: 1px solid var(--border); border-radius: 18px;
-    padding: 22px; text-align: center; margin-bottom: 20px;
-    box-shadow: var(--card-shadow);
+    padding: 22px; text-align: center; margin-bottom: 20px; box-shadow: var(--card-shadow);
 }
 .balance-hero-label { font-size: 13px; color: var(--hint); margin-bottom: 8px; }
 .balance-hero-value {
     font-size: 34px; font-weight: 900; color: var(--gold);
     display: flex; align-items: center; justify-content: center; gap: 8px;
 }
-.balance-hero-value .ico { width: 30px; height: 30px; }
 .position {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 14px; padding: 14px; margin-bottom: 10px;
@@ -184,14 +191,12 @@ html, body {
 .side-won { background: var(--gold); color: #000; }
 .side-lost { background: #4b5563; }
 
-/* ============ RATING ============ */
+/* RATING */
 .rating-intro { font-size: 12px; color: var(--hint); text-align: center; margin-bottom: 16px; padding: 0 20px; line-height: 1.4; }
 .rating-item {
-    display: flex; align-items: center; gap: 12px;
-    padding: 12px 14px;
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; margin-bottom: 8px;
-    position: relative; box-shadow: var(--card-shadow);
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 8px;
+    box-shadow: var(--card-shadow);
 }
 .rating-item.top-1 { background: linear-gradient(135deg, rgba(251,191,36,0.18), rgba(251,191,36,0.05)); border-color: rgba(251,191,36,0.5); box-shadow: 0 4px 20px rgba(251,191,36,0.15); }
 .rating-item.top-2 { background: linear-gradient(135deg, rgba(192,192,192,0.15), rgba(192,192,192,0.04)); border-color: rgba(192,192,192,0.4); }
@@ -231,6 +236,29 @@ html, body {
 .stake-row { display: flex; gap: 8px; margin-bottom: 14px; }
 .stake-opt { flex: 1; padding: 12px; border-radius: 12px; background: var(--card); border: 2px solid var(--border); text-align: center; font-weight: 700; font-size: 14px; cursor: pointer; }
 .stake-opt.selected { border-color: var(--accent); background: rgba(78,140,245,0.15); color: var(--accent); }
+
+/* WINNERS LIST MODAL */
+.winner-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px; background: var(--card); border-radius: 12px; margin-bottom: 8px;
+    border: 1px solid var(--border);
+}
+.winner-left { display: flex; align-items: center; gap: 10px; }
+.winner-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #764ba2); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: #fff; }
+.winner-name { font-size: 14px; font-weight: 700; }
+.winner-stake { font-size: 11px; color: var(--hint); }
+.winner-payout { font-size: 15px; font-weight: 900; color: var(--yes); }
+.outcome-hero {
+    text-align: center; padding: 20px; border-radius: 18px; margin-bottom: 20px;
+    background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.2);
+}
+.outcome-hero.lose { background: rgba(239,68,68,0.1); border-color: rgba(239,68,68,0.2); }
+.outcome-hero-title { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+.outcome-hero.yes .outcome-hero-title { color: var(--yes); }
+.outcome-hero.no .outcome-hero-title { color: var(--no); }
+.outcome-hero-sub { font-size: 13px; color: var(--hint); }
+
+/* ADMIN */
 .admin-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: var(--card-shadow); }
 .admin-title { font-size: 14px; font-weight: 800; color: var(--hint); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
 .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -283,6 +311,7 @@ html, body {
 .report-total-no { color: var(--no); }
 .report-outcome { margin-top: 8px; padding: 8px 10px; border-radius: 10px; font-size: 11px; font-weight: 700; background: rgba(251,191,36,0.1); color: var(--gold); line-height: 1.4; }
 
+/* ONBOARDING & LOADER & TOAST */
 .onboarding { position: fixed; inset: 0; background: linear-gradient(180deg, var(--bg-start), var(--bg-end)); z-index: 500; display: none; flex-direction: column; padding: 20px; }
 .onboarding.visible { display: flex; }
 .story-progress { display: flex; gap: 4px; margin-bottom: 20px; }
@@ -299,7 +328,6 @@ html, body {
 .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--accent); color: var(--accent-text); padding: 12px 22px; border-radius: 14px; font-size: 14px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.3s ease; z-index: 300; max-width: 90vw; box-shadow: 0 6px 24px rgba(0,0,0,0.3); text-align: center; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* LOADER */
 .app-loader { position: fixed; inset: 0; background: linear-gradient(180deg, var(--bg-start), var(--bg-end)); z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; transition: opacity 0.5s ease; }
 .app-loader.hidden { opacity: 0; pointer-events: none; }
 .loader-dice-wrap { display: flex; gap: 18px; height: 100px; align-items: center; }
@@ -315,7 +343,6 @@ html, body {
 .loader-text .dot:nth-child(3) { animation-delay: 0.3s; }
 @keyframes dotPulse { 0%, 60%, 100% { opacity: 0.3; } 30% { opacity: 1; } }
 
-/* BET RESULT */
 .bet-result { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(200px); width: calc(100% - 32px); max-width: 440px; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px 18px; display: flex; align-items: center; gap: 14px; z-index: 150; box-shadow: 0 12px 40px rgba(0,0,0,0.2); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s; opacity: 0; cursor: pointer; overflow: hidden; }
 .bet-result.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 .bet-result::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(34,197,94,0.15), rgba(34,197,94,0.03)); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
@@ -438,7 +465,18 @@ html, body {
         ⚠️ Локальный режим. Данные не синхронизируются между пользователями.
     </div>
 
-    <div class="screen active" id="screen-markets"><div id="marketsList"></div></div>
+    <div class="screen active" id="screen-markets">
+        <div id="marketsList"></div>
+        
+        <div class="closed-toggle-wrap" id="closedToggleWrap" style="display:none;">
+            <button class="closed-toggle" id="closedToggleBtn">
+                <span id="closedToggleText">Показать завершенные события</span>
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+        </div>
+        
+        <div id="closedMarketsList" style="display:none;"></div>
+    </div>
 
     <div class="screen" id="screen-rating">
         <h2 class="page-title">🏆 Рейтинг игроков</h2>
@@ -652,11 +690,27 @@ function formatTime(ts) {
         return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + hh + ':' + mm;
     } catch(e) { return '—'; }
 }
+
+function getMarketParticipants(market) {
+    if (!market || !market.bets) return 0;
+    const uniqueUsers = new Set(Object.values(market.bets).map(b => b.userId));
+    return uniqueUsers.size;
+}
+
 function getMarketsArray() {
     const arr = Object.values(state.markets || {});
-    arr.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    arr.sort((a, b) => {
+        const partA = getMarketParticipants(a);
+        const partB = getMarketParticipants(b);
+        if (partA !== partB) return partB - partA;
+        const volA = getVolume(a);
+        const volB = getVolume(b);
+        if (volA !== volB) return volB - volA;
+        return (b.createdAt || 0) - (a.createdAt || 0);
+    });
     return arr;
 }
+
 function getBetsArray(market) {
     if (!market || !market.bets) return [];
     const arr = Object.values(market.bets);
@@ -817,48 +871,161 @@ function initUser() {
     } catch(e) {}
 }
 
+// ============================================================
+// МАРКЕТЫ И ЗАВЕРШЕННЫЕ СОБЫТИЯ
+// ============================================================
+let isClosedListOpen = false;
+
 function renderMarkets() {
     try {
-        const list = document.getElementById('marketsList');
-        if (!list) return;
-        list.innerHTML = '';
-        const markets = getMarketsArray();
-        if (!markets.length) {
-            list.innerHTML = '<div class="empty">Пока нет ни одной ставки.<br>Предложите первую на вкладке «Предложить».</div>';
-            return;
-        }
-        markets.forEach(m => {
-            const prob = calcProb(m);
-            const vol = getVolume(m);
-            const isClosed = m.status === 'closed';
-            const card = document.createElement('div');
-            card.className = 'market-card' + (isClosed ? ' closed' : '');
-            card.innerHTML =
-                '<div class="market-q">' + escapeHtml(m.question) + '</div>' +
-                '<div class="market-meta"><span>👤 ' + escapeHtml(m.author) + '</span><span>💰 ' + fmt(vol) + '</span></div>' +
-                '<div class="prob-bar"><div class="prob-yes" style="width:' + prob + '%"></div></div>' +
-                '<div class="prob-labels"><span class="prob-yes-label">Да ' + prob + '%</span><span class="prob-no-label">Нет ' + (100 - prob) + '%</span></div>' +
-                '<div class="market-actions">' +
-                    '<button class="btn-yes" data-id="' + m.id + '" data-side="yes" ' + (isClosed ? 'disabled' : '') + '>Да</button>' +
-                    '<button class="btn-no" data-id="' + m.id + '" data-side="no" ' + (isClosed ? 'disabled' : '') + '>Нет</button>' +
-                '</div>' +
-                (isClosed ? '<div class="outcome-badge ' + (m.outcome === 'yes' ? 'outcome-yes' : 'outcome-no') + '">' +
-                    (m.outcome === 'yes' ? '✓ Завершено: ДА' : '✗ Завершено: НЕТ') + '</div>' : '') +
-                '<div class="volume">Объём: ' + fmt(vol) + ' монет</div>';
-            if (!isClosed) {
-                const yesBtn = card.querySelector('.btn-yes');
-                const noBtn = card.querySelector('.btn-no');
-                if (yesBtn) yesBtn.addEventListener('click', e => { e.stopPropagation(); openMarketModal(m.id, 'yes'); });
-                if (noBtn) noBtn.addEventListener('click', e => { e.stopPropagation(); openMarketModal(m.id, 'no'); });
+        const openList = document.getElementById('marketsList');
+        const closedList = document.getElementById('closedMarketsList');
+        const toggleWrap = document.getElementById('closedToggleWrap');
+        if (!openList || !closedList || !toggleWrap) return;
+
+        // Получаем все рынки и сортируем
+        const allMarkets = getMarketsArray();
+        
+        // Разделяем на активные и завершенные
+        const openMarkets = allMarkets.filter(m => m.status === 'open');
+        const closedMarkets = allMarkets.filter(m => m.status === 'closed');
+        
+        // Сортируем завершенные по времени закрытия (сначала новые)
+        closedMarkets.sort((a, b) => (b.closedAt || 0) - (a.closedAt || 0));
+
+        // Рендер активных
+        openList.innerHTML = '';
+        if (!openMarkets.length) {
+            openList.innerHTML = '<div class="empty">Пока нет ни одной активной ставки.<br>Предложите первую на вкладке «Предложить».</div>';
+        } else {
+            openMarkets.forEach(m => {
+                const prob = calcProb(m);
+                const vol = getVolume(m);
+                const participants = getMarketParticipants(m);
+                
+                const card = document.createElement('div');
+                card.className = 'market-card';
+                card.innerHTML =
+                    '<div class="market-q">' + escapeHtml(m.question) + '</div>' +
+                    '<div class="market-meta">' +
+                        '<span>👤 ' + escapeHtml(m.author) + '</span>' +
+                        '<span>💰 ' + fmt(vol) + ' монет</span>' +
+                        '<span>👥 ' + participants + ' чел.</span>' +
+                    '</div>' +
+                    '<div class="prob-bar"><div class="prob-yes" style="width:' + prob + '%"></div></div>' +
+                    '<div class="prob-labels"><span class="prob-yes-label">Да ' + prob + '%</span><span class="prob-no-label">Нет ' + (100 - prob) + '%</span></div>' +
+                    '<div class="market-actions">' +
+                        '<button class="btn-yes" data-id="' + m.id + '" data-side="yes">Да</button>' +
+                        '<button class="btn-no" data-id="' + m.id + '" data-side="no">Нет</button>' +
+                    '</div>';
+                    
+                card.querySelector('.btn-yes').addEventListener('click', e => { e.stopPropagation(); openMarketModal(m.id, 'yes'); });
+                card.querySelector('.btn-no').addEventListener('click', e => { e.stopPropagation(); openMarketModal(m.id, 'no'); });
                 card.addEventListener('click', e => {
                     if (e.target.closest('.btn-yes') || e.target.closest('.btn-no')) return;
                     openMarketModal(m.id);
                 });
+                openList.appendChild(card);
+            });
+        }
+
+        // Управление списком завершенных
+        if (!closedMarkets.length) {
+            toggleWrap.style.display = 'none';
+        } else {
+            toggleWrap.style.display = 'block';
+            const btn = document.getElementById('closedToggleBtn');
+            const txt = document.getElementById('closedToggleText');
+            if (isClosedListOpen) {
+                btn.classList.add('expanded');
+                txt.textContent = 'Скрыть завершенные события';
+                closedList.style.display = 'block';
+            } else {
+                btn.classList.remove('expanded');
+                txt.textContent = 'Показать завершенные события (' + closedMarkets.length + ')';
+                closedList.style.display = 'none';
             }
-            list.appendChild(card);
+        }
+
+        // Рендер завершенных
+        closedList.innerHTML = '';
+        closedMarkets.forEach(m => {
+            const isYesWin = m.outcome === 'yes';
+            const card = document.createElement('div');
+            card.className = 'market-card closed';
+            card.innerHTML =
+                '<div class="market-q">' + escapeHtml(m.question) + '</div>' +
+                '<div class="outcome-badge ' + (isYesWin ? 'outcome-yes' : 'outcome-no') + '">' +
+                    (isYesWin ? '✓ Завершено: ДА' : '✗ Завершено: НЕТ') +
+                '</div>';
+            
+            card.addEventListener('click', () => showClosedMarketDetails(m.id));
+            closedList.appendChild(card);
         });
+
     } catch(e) { console.error('renderMarkets:', e); }
 }
+
+// Модалка с победителями
+function showClosedMarketDetails(marketId) {
+    const m = state.markets[marketId];
+    if (!m || m.status !== 'closed') return;
+
+    const bets = getBetsArray(m);
+    const winSide = m.outcome;
+    const loseSide = winSide === 'yes' ? 'no' : 'yes';
+    
+    const winners = bets.filter(b => b.side === winSide);
+    const losers = bets.filter(b => b.side === loseSide);
+    
+    const totalWin = winners.reduce((s, b) => s + b.amount, 0);
+    const totalLose = losers.reduce((s, b) => s + b.amount, 0);
+
+    // Считаем выплаты
+    const winnersWithPayout = winners.map(w => {
+        const share = totalWin > 0 ? (w.amount / totalWin) * totalLose : 0;
+        const payout = Math.round(w.amount + share);
+        return { ...w, payout };
+    }).sort((a, b) => b.payout - a.payout); // Сортируем по размеру выигрыша
+
+    let winnersHtml = '';
+    if (!winnersWithPayout.length) {
+        winnersHtml = '<div class="report-empty">Победителей нет (никто не угадал)</div>';
+    } else {
+        winnersHtml = winnersWithPayout.map(w => `
+            <div class="winner-item">
+                <div class="winner-left">
+                    <div class="winner-avatar">${escapeHtml(getInitial(w.userName))}</div>
+                    <div>
+                        <div class="winner-name">${escapeHtml(w.userName)}</div>
+                        <div class="winner-stake">Ставка: ${w.amount} монет</div>
+                    </div>
+                </div>
+                <div class="winner-payout">+${fmt(w.payout)} 🪙</div>
+            </div>
+        `).join('');
+    }
+
+    const modal = document.getElementById('modalContent');
+    const isYesWin = winSide === 'yes';
+    modal.innerHTML = `
+        <div class="modal-handle"></div>
+        <div class="modal-q" style="margin-bottom:16px;">${escapeHtml(m.question)}</div>
+        
+        <div class="outcome-hero ${isYesWin ? 'yes' : 'no'}">
+            <div class="outcome-hero-title">${isYesWin ? 'Победило ДА' : 'Победило НЕТ'}</div>
+            <div class="outcome-hero-sub">Банк: ${fmt(totalLose)} монет разыграно</div>
+        </div>
+
+        <h3 class="section-title" style="margin-top:0; margin-bottom:10px;">🏆 Победители</h3>
+        ${winnersHtml}
+        
+        <button class="form-btn" style="margin-top:20px;" onclick="document.getElementById('modalOverlay').classList.remove('open')">Закрыть</button>
+    `;
+    
+    document.getElementById('modalOverlay').classList.add('open');
+}
+// ============================================================
 
 function renderRating() {
     try {
@@ -1464,6 +1631,16 @@ function attachHandlers() {
     if (resetBtn) resetBtn.addEventListener('click', () => { if (confirm('Сбросить ваш баланс до 1000?')) resetBalance(); });
     const clearBtn = document.getElementById('adminClearAll');
     if (clearBtn) clearBtn.addEventListener('click', () => { if (confirm('Удалить ВСЕ данные (рынки + балансы всех)?')) clearAll(); });
+    
+    // Обработчик кнопки "Показать завершенные"
+    const closedToggleBtn = document.getElementById('closedToggleBtn');
+    if (closedToggleBtn) {
+        closedToggleBtn.addEventListener('click', () => {
+            isClosedListOpen = !isClosedListOpen;
+            renderMarkets();
+        });
+    }
+
     const sn = document.getElementById('storyNext');
     if (sn) sn.addEventListener('click', () => {
         if (storyIndex < SLIDES.length - 1) { storyIndex++; renderStory(); }
