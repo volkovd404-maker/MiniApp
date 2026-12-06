@@ -36,31 +36,42 @@ html, body {
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.5'%3E%3C!-- Кость 1 --%3E%3Cg transform='translate(55,55) rotate(-15)'%3E%3Crect x='-20' y='-20' width='40' height='40' rx='8'/%3E%3Ccircle cx='-10' cy='-10' r='2' fill='%23ffffff'/%3E%3Ccircle cx='10' cy='-10' r='2' fill='%23ffffff'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%23ffffff'/%3E%3Ccircle cx='-10' cy='10' r='2' fill='%23ffffff'/%3E%3Ccircle cx='10' cy='10' r='2' fill='%23ffffff'/%3E%3C/g%3E%3C!-- Монета --%3E%3Cg transform='translate(220,80) rotate(20)'%3E%3Ccircle r='20'/%3E%3Cpath d='M0 -10 L0 10 M-6 0 L6 0' stroke-width='2.5'/%3E%3C/g%3E%3C!-- Пика --%3E%3Cg transform='translate(110,210) rotate(-12)'%3E%3Cpath d='M0 -16 Q-12 -4 0 4 Q12 -4 0 -16 M-8 4 Q-12 10 -6 12 M8 4 Q12 10 6 12'/%3E%3C/g%3E%3C!-- 7 --%3E%3Cg transform='translate(250,260) rotate(15)'%3E%3Cpath d='M-8 -14 L8 -14 L-2 14' stroke-width='2.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    background-size: 320px 320px;
-    opacity: 0.045;
+    mix-blend-mode: difference;
+    opacity: 0.12;
+    color: #ffffff;
+}
+.bg-pattern svg {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 .bg-glow {
     position: fixed;
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background: radial-gradient(ellipse 120% 60% at 50% 0%, rgba(78,140,245,0.18), transparent 65%),
-                radial-gradient(ellipse 80% 50% at 50% 100%, rgba(251,191,36,0.10), transparent 65%);
+    background:
+        radial-gradient(ellipse 120% 70% at 50% 0%, rgba(78,140,245,0.30), transparent 65%),
+        radial-gradient(ellipse 80% 50% at 50% 100%, rgba(251,191,36,0.18), transparent 65%);
 }
 .bg-float {
     position: fixed;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.04;
-    font-size: 160px;
-    line-height: 1;
+    mix-blend-mode: difference;
+    opacity: 0.10;
+    color: #ffffff;
     animation: bgFloatSpin 40s linear infinite;
     user-select: none;
 }
-.bg-float.f1 { top: 8%; left: -40px; animation-duration: 45s; }
-.bg-float.f2 { top: 45%; right: -50px; animation-duration: 55s; animation-direction: reverse; font-size: 130px; }
-.bg-float.f3 { bottom: 8%; left: 20%; animation-duration: 50s; font-size: 110px; }
+.bg-float svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.bg-float.f1 { top: 8%; left: -40px; animation-duration: 45s; width: 160px; height: 160px; }
+.bg-float.f2 { top: 45%; right: -50px; animation-duration: 55s; animation-direction: reverse; width: 130px; height: 130px; }
+.bg-float.f3 { bottom: 8%; left: 20%; animation-duration: 50s; width: 110px; height: 110px; }
 @keyframes bgFloatSpin {
     from { transform: rotate(0deg) translateY(0); }
     50% { transform: rotate(180deg) translateY(-20px); }
@@ -176,22 +187,15 @@ html, body {
 
 /* ============ RATING ============ */
 .rating-intro {
-    font-size: 12px;
-    color: var(--hint);
-    text-align: center;
-    margin-bottom: 16px;
-    padding: 0 20px;
-    line-height: 1.4;
+    font-size: 12px; color: var(--hint);
+    text-align: center; margin-bottom: 16px;
+    padding: 0 20px; line-height: 1.4;
 }
 .rating-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    display: flex; align-items: center; gap: 12px;
     padding: 12px 14px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    margin-bottom: 8px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; margin-bottom: 8px;
     position: relative;
     transition: transform 0.15s;
 }
@@ -209,12 +213,9 @@ html, body {
     border-color: rgba(205,127,50,0.4);
 }
 .rating-rank {
-    min-width: 34px;
-    text-align: center;
-    font-size: 16px;
-    font-weight: 900;
-    color: var(--hint);
-    flex-shrink: 0;
+    min-width: 34px; text-align: center;
+    font-size: 16px; font-weight: 900;
+    color: var(--hint); flex-shrink: 0;
 }
 .rating-item.top-1 .rating-rank { font-size: 26px; }
 .rating-item.top-2 .rating-rank { font-size: 24px; }
@@ -233,31 +234,12 @@ html, body {
 .rating-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .rating-info { flex: 1; min-width: 0; }
 .rating-name {
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 4px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-size: 14px; font-weight: 700; margin-bottom: 4px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.rating-stats {
-    display: flex;
-    gap: 12px;
-    font-size: 12px;
-    font-weight: 600;
-}
-.rating-wins {
-    color: var(--gold);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-.rating-coins {
-    color: var(--accent);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
+.rating-stats { display: flex; gap: 12px; font-size: 12px; font-weight: 600; }
+.rating-wins { color: var(--gold); display: flex; align-items: center; gap: 4px; }
+.rating-coins { color: var(--accent); display: flex; align-items: center; gap: 4px; }
 
 /* FORMS */
 .form-group { margin-bottom: 16px; }
@@ -473,9 +455,7 @@ html, body {
     transition: opacity 0.5s ease;
 }
 .app-loader.hidden { opacity: 0; pointer-events: none; }
-.loader-dice-wrap {
-    display: flex; gap: 18px; height: 100px; align-items: center;
-}
+.loader-dice-wrap { display: flex; gap: 18px; height: 100px; align-items: center; }
 .loader-die {
     width: 68px; height: 68px;
     filter: drop-shadow(0 8px 20px rgba(0,0,0,0.35));
@@ -531,10 +511,7 @@ html, body {
     opacity: 1;
     background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(239,68,68,0.03));
 }
-.bet-result-dice {
-    display: flex; gap: 6px; flex-shrink: 0;
-    position: relative; z-index: 1;
-}
+.bet-result-dice { display: flex; gap: 6px; flex-shrink: 0; position: relative; z-index: 1; }
 .bet-result-dice .mini-die {
     width: 36px; height: 36px;
     filter: drop-shadow(0 3px 8px rgba(0,0,0,0.3));
@@ -570,11 +547,53 @@ html, body {
 <body>
 
 <!-- ФОН -->
-<div class="bg-pattern"></div>
+<div class="bg-pattern">
+    <svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <defs>
+            <pattern id="dice-pat" x="0" y="0" width="320" height="320" patternUnits="userSpaceOnUse">
+                <g fill="none" stroke="currentColor" stroke-width="1.8">
+                    <g transform="translate(55,55) rotate(-15)">
+                        <rect x="-22" y="-22" width="44" height="44" rx="8"/>
+                        <circle cx="-11" cy="-11" r="2.5" fill="currentColor"/>
+                        <circle cx="11" cy="-11" r="2.5" fill="currentColor"/>
+                        <circle cx="0" cy="0" r="2.5" fill="currentColor"/>
+                        <circle cx="-11" cy="11" r="2.5" fill="currentColor"/>
+                        <circle cx="11" cy="11" r="2.5" fill="currentColor"/>
+                    </g>
+                    <g transform="translate(220,80) rotate(20)">
+                        <circle r="22"/>
+                        <path d="M0 -12 L0 12 M-7 0 L7 0" stroke-width="2.5"/>
+                    </g>
+                    <g transform="translate(110,210) rotate(-12)">
+                        <path d="M0 -18 Q-14 -4 0 5 Q14 -4 0 -18 M-9 5 Q-13 11 -6 14 M9 5 Q13 11 6 14" stroke-width="1.8"/>
+                    </g>
+                    <g transform="translate(250,260) rotate(15)">
+                        <path d="M-9 -16 L9 -16 L-3 16" stroke-width="2.5"/>
+                    </g>
+                </g>
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#dice-pat)"/>
+    </svg>
+</div>
 <div class="bg-glow"></div>
-<div class="bg-float f1">🎲</div>
-<div class="bg-float f2">♠</div>
-<div class="bg-float f3">🪙</div>
+<div class="bg-float f1">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="10" width="80" height="80" rx="16" fill="none" stroke="currentColor" stroke-width="6"/>
+        <circle cx="50" cy="50" r="9" fill="currentColor"/>
+    </svg>
+</div>
+<div class="bg-float f2">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 8 Q18 42 50 62 Q82 42 50 8 M34 62 Q16 78 34 92 L50 78 L66 92 Q84 78 66 62 L50 78 Z" fill="currentColor"/>
+    </svg>
+</div>
+<div class="bg-float f3">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="6"/>
+        <path d="M50 22 L50 78 M32 40 L68 40" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+</div>
 
 <!-- LOADER -->
 <div class="app-loader" id="appLoader">
@@ -717,7 +736,6 @@ html, body {
 (function() {
 'use strict';
 
-// FIREBASE
 const firebaseConfig = {
     apiKey: "AIzaSyAyQfQD8aRxLKhEtIcq4QzKjCLmJgQXlVc",
     authDomain: "miniappvolkov.firebaseapp.com",
@@ -730,9 +748,8 @@ const firebaseConfig = {
 const USE_FIREBASE = !!(firebaseConfig.databaseURL && firebaseConfig.databaseURL.length > 0);
 const ADMIN_USERNAME = 'daniil_volkov_21';
 const START_BALANCE = 1000;
-const STORAGE_KEY = 'ludka_kn_v9';
+const STORAGE_KEY = 'ludka_kn_v10';
 
-// TELEGRAM
 let tg;
 try { tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null; } catch(e) { tg = null; }
 if (!tg) {
@@ -778,14 +795,11 @@ function getMyName() {
     const p = [tgUser.first_name, tgUser.last_name].filter(Boolean);
     return p.length ? p.join(' ') : (tgUser.username || 'Гость');
 }
-function getMyPhoto() {
-    return tgUser && tgUser.photo_url ? tgUser.photo_url : null;
-}
+function getMyPhoto() { return tgUser && tgUser.photo_url ? tgUser.photo_url : null; }
 function isAdmin() {
     return !!(tgUser && tgUser.username && tgUser.username.toLowerCase() === ADMIN_USERNAME.toLowerCase());
 }
 
-// FIREBASE INIT
 let db = null;
 if (USE_FIREBASE) {
     try {
@@ -796,7 +810,6 @@ if (USE_FIREBASE) {
     } catch(e) { console.error('Firebase init failed:', e); db = null; }
 }
 
-// STATE
 let state = {
     balance: START_BALANCE,
     markets: {},
@@ -901,7 +914,6 @@ function diceSVG(val, className) {
         '<rect x="8" y="8" width="84" height="84" rx="18" fill="#fff"/>' + dots + '</svg>';
 }
 
-// LOADER
 let loaderHidden = false;
 function hideLoader() {
     if (loaderHidden) return;
@@ -913,7 +925,6 @@ function hideLoader() {
 }
 setTimeout(hideLoader, 3500);
 
-// BET RESULT
 let betResultQueue = [];
 let betResultShowing = false;
 let betResultHideTimer = null;
@@ -922,7 +933,6 @@ function queueBetResult(result) {
     betResultQueue.push(result);
     if (!betResultShowing) showNextBetResult();
 }
-
 function showNextBetResult() {
     if (!betResultQueue.length) { betResultShowing = false; return; }
     betResultShowing = true;
@@ -933,9 +943,7 @@ function showNextBetResult() {
     const subEl = document.getElementById('betResultSubtitle');
     const amountEl = document.getElementById('betResultAmount');
     if (!el) return;
-
     el.classList.remove('show', 'win', 'lose');
-
     if (result.won) {
         el.classList.add('win');
         diceEl.innerHTML = diceSVG(6, 'mini-die') + diceSVG(6, 'mini-die');
@@ -949,14 +957,12 @@ function showNextBetResult() {
         subEl.textContent = result.question;
         amountEl.textContent = '−' + fmt(Math.abs(result.net));
     }
-
     el.style.display = 'flex';
     void el.offsetWidth;
     setTimeout(() => el.classList.add('show'), 20);
     clearTimeout(betResultHideTimer);
     betResultHideTimer = setTimeout(() => hideBetResult(), 5000);
 }
-
 function hideBetResult() {
     clearTimeout(betResultHideTimer);
     const el = document.getElementById('betResult');
@@ -967,52 +973,35 @@ function hideBetResult() {
         showNextBetResult();
     }, 400);
 }
-
 function checkBetResults() {
     let lastCheck = parseInt(localStorage.getItem('ludka_last_check') || '0', 10);
     if (lastCheck === 0) lastCheck = Date.now() - 60 * 1000;
-
     const myId = getMyId();
     const results = [];
-
     getMarketsArray().forEach(m => {
         if (m.status !== 'closed') return;
         const closedAt = Number(m.closedAt) || 0;
         if (closedAt <= lastCheck) return;
-
         const allBets = getBetsArray(m);
         const myBets = allBets.filter(b => String(b.userId) === myId);
         if (!myBets.length) return;
-
         const winSide = m.outcome;
         const loseSide = winSide === 'yes' ? 'no' : 'yes';
         const totalWin = allBets.filter(b => b.side === winSide).reduce((s, b) => s + (b.amount || 0), 0);
         const totalLose = allBets.filter(b => b.side === loseSide).reduce((s, b) => s + (b.amount || 0), 0);
-
         let stake = 0, payout = 0;
         myBets.forEach(b => {
             stake += b.amount || 0;
-            if (b.side === winSide) {
-                payout += (b.amount || 0) + (totalWin > 0 ? (b.amount / totalWin) * totalLose : 0);
-            }
+            if (b.side === winSide) payout += (b.amount || 0) + (totalWin > 0 ? (b.amount / totalWin) * totalLose : 0);
         });
         payout = Math.round(payout);
         const net = payout - stake;
-
-        results.push({
-            marketId: m.id,
-            question: m.question,
-            outcome: winSide,
-            stake, payout, net,
-            won: net > 0
-        });
+        results.push({ marketId: m.id, question: m.question, outcome: winSide, stake, payout, net, won: net > 0 });
     });
-
     localStorage.setItem('ludka_last_check', String(Date.now()));
     return results;
 }
 
-// UI
 function updateBalanceUI() {
     try {
         const v = fmt(state.balance);
@@ -1036,24 +1025,20 @@ function initUser() {
     } catch(e) {}
 }
 
-// MARKETS
 function renderMarkets() {
     try {
         const list = document.getElementById('marketsList');
         if (!list) return;
         list.innerHTML = '';
-
         const markets = getMarketsArray();
         if (!markets.length) {
             list.innerHTML = '<div class="empty">Пока нет ни одной ставки.<br>Предложите первую на вкладке «Предложить».</div>';
             return;
         }
-
         markets.forEach(m => {
             const prob = calcProb(m);
             const vol = getVolume(m);
             const isClosed = m.status === 'closed';
-
             const card = document.createElement('div');
             card.className = 'market-card' + (isClosed ? ' closed' : '');
             card.innerHTML =
@@ -1068,7 +1053,6 @@ function renderMarkets() {
                 (isClosed ? '<div class="outcome-badge ' + (m.outcome === 'yes' ? 'outcome-yes' : 'outcome-no') + '">' +
                     (m.outcome === 'yes' ? '✓ Завершено: ДА' : '✗ Завершено: НЕТ') + '</div>' : '') +
                 '<div class="volume">Объём: ' + fmt(vol) + ' монет</div>';
-
             if (!isClosed) {
                 const yesBtn = card.querySelector('.btn-yes');
                 const noBtn = card.querySelector('.btn-no');
@@ -1084,40 +1068,29 @@ function renderMarkets() {
     } catch(e) { console.error('renderMarkets:', e); }
 }
 
-// RATING
 function renderRating() {
     try {
         const box = document.getElementById('ratingList');
         if (!box) return;
-
         const users = new Map();
         getMarketsArray().forEach(m => {
             getBetsArray(m).forEach(b => {
                 const uid = String(b.userId);
                 if (!users.has(uid)) {
-                    users.set(uid, {
-                        userId: uid,
-                        userName: b.userName || 'Игрок',
-                        photoUrl: null,
-                        wins: 0
-                    });
+                    users.set(uid, { userId: uid, userName: b.userName || 'Игрок', photoUrl: null, wins: 0 });
                 }
                 const u = users.get(uid);
                 if (m.status === 'closed' && b.side === m.outcome) u.wins += 1;
             });
         });
-
         users.forEach((u, uid) => {
             const bal = state.allBalances[uid];
             if (bal) {
                 u.balance = typeof bal.balance === 'number' ? bal.balance : 0;
                 if (bal.userName) u.userName = bal.userName;
                 if (bal.photoUrl) u.photoUrl = bal.photoUrl;
-            } else {
-                u.balance = 0;
-            }
+            } else u.balance = 0;
         });
-
         if (users.has(getMyId())) {
             const me = users.get(getMyId());
             if (!me.balance && !state.allBalances[getMyId()]) {
@@ -1125,27 +1098,21 @@ function renderRating() {
                 if (!me.photoUrl) me.photoUrl = getMyPhoto();
             }
         }
-
         const list = Array.from(users.values()).sort((a, b) => {
             if (b.wins !== a.wins) return b.wins - a.wins;
             return (b.balance || 0) - (a.balance || 0);
         });
-
         if (!list.length) {
             box.innerHTML = '<div class="empty">Пока никто не сделал ставку. Станьте первым! 🎲</div>';
             return;
         }
-
         const medals = ['🥇', '🥈', '🥉'];
         let html = '';
         list.forEach((u, i) => {
             const rank = i + 1;
             const isTop = rank <= 3;
             const rankDisplay = isTop ? medals[i] : rank;
-            const avatarHtml = u.photoUrl
-                ? '<img src="' + escapeHtml(u.photoUrl) + '" alt="">'
-                : escapeHtml(getInitial(u.userName));
-
+            const avatarHtml = u.photoUrl ? '<img src="' + escapeHtml(u.photoUrl) + '" alt="">' : escapeHtml(getInitial(u.userName));
             html += '<div class="rating-item' + (isTop ? ' top-' + rank : '') + '">' +
                 '<div class="rating-rank">' + rankDisplay + '</div>' +
                 '<div class="rating-avatar">' + avatarHtml + '</div>' +
@@ -1162,18 +1129,15 @@ function renderRating() {
     } catch(e) { console.error('renderRating:', e); }
 }
 
-// MODAL
 let currentModal = { marketId: null, side: 'yes', stake: 50 };
 
 function openMarketModal(marketId, preselectSide) {
     try {
         const m = state.markets[marketId];
         if (!m || m.status === 'closed') return;
-
         currentModal = { marketId, side: preselectSide || 'yes', stake: 50 };
         const prob = calcProb(m);
         const vol = getVolume(m);
-
         const modal = document.getElementById('modalContent');
         modal.innerHTML =
             '<div class="modal-handle"></div>' +
@@ -1194,7 +1158,6 @@ function openMarketModal(marketId, preselectSide) {
                 '<div class="stake-opt" data-stake="250">250</div>' +
             '</div>' +
             '<button class="form-btn" id="placeBetBtn">Поставить 50</button>';
-
         modal.querySelectorAll('#sideRow .stake-opt').forEach(el => {
             el.addEventListener('click', () => {
                 currentModal.side = el.dataset.side;
@@ -1224,15 +1187,10 @@ async function placeBet() {
         const m = state.markets[marketId];
         if (!m || m.status === 'closed') { toast('Рынок закрыт'); return; }
         if (state.balance < stake) { toast('Недостаточно монет'); return; }
-
         const betData = {
-            userId: getMyId(),
-            userName: getMyName(),
-            side: side,
-            amount: stake,
-            timestamp: Date.now()
+            userId: getMyId(), userName: getMyName(), side: side,
+            amount: stake, timestamp: Date.now()
         };
-
         if (db) {
             const uid = getMyId();
             const result = await db.ref('balances/' + uid + '/balance').transaction(c => {
@@ -1248,18 +1206,13 @@ async function placeBet() {
             state.balance -= stake;
             if (!m.bets) m.bets = {};
             m.bets['b_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)] = betData;
-            saveLocal();
-            updateBalanceUI();
-            renderMarkets();
-            renderPortfolio();
-            renderAdmin();
+            saveLocal(); updateBalanceUI(); renderMarkets(); renderPortfolio(); renderAdmin();
             closeModal();
             toast('Ставка ' + stake + ' на «' + (side === 'yes' ? 'Да' : 'Нет') + '» принята');
         }
     } catch(e) { console.error('placeBet:', e); toast('Ошибка ставки'); }
 }
 
-// PORTFOLIO
 function renderPortfolio() {
     try {
         const box = document.getElementById('portfolioList');
@@ -1284,26 +1237,20 @@ function renderPortfolio() {
     } catch(e) { console.error('renderPortfolio:', e); }
 }
 
-// CREATE
 async function onCreate() {
     try {
         const input = document.getElementById('newQuestion');
         const q = input.value.trim();
         if (q.length < 5) { toast('Введите вопрос (от 5 символов)'); return; }
-
         const id = String(Date.now());
         const market = {
             id: id, question: q, author: getMyName(), authorId: getMyId(),
             createdAt: Date.now(), status: 'open', outcome: null, closedAt: null
         };
-
-        if (db) {
-            await db.ref('markets/' + id).set(market);
-        } else {
+        if (db) await db.ref('markets/' + id).set(market);
+        else {
             state.markets[id] = market;
-            saveLocal();
-            renderMarkets();
-            renderAdmin();
+            saveLocal(); renderMarkets(); renderAdmin();
         }
         input.value = '';
         toast('Ставка предложена!');
@@ -1311,7 +1258,6 @@ async function onCreate() {
     } catch(e) { console.error('onCreate:', e); toast('Ошибка создания'); }
 }
 
-// CLOSE MARKET
 async function closeMarket(id, outcome) {
     try {
         const m = state.markets[id];
@@ -1320,7 +1266,6 @@ async function closeMarket(id, outcome) {
         const winners = bets.filter(b => b.side === outcome);
         const totalWin = winners.reduce((s, b) => s + b.amount, 0);
         const totalLose = bets.filter(b => b.side !== outcome).reduce((s, b) => s + b.amount, 0);
-
         if (db) {
             for (const w of winners) {
                 const share = totalWin > 0 ? (w.amount / totalWin) * totalLose : 0;
@@ -1342,7 +1287,6 @@ async function closeMarket(id, outcome) {
     } catch(e) { console.error('closeMarket:', e); }
 }
 
-// DELETE MARKET
 async function deleteMarket(id) {
     try {
         const m = state.markets[id];
@@ -1366,7 +1310,6 @@ async function deleteMarket(id) {
     } catch(e) { console.error('deleteMarket:', e); }
 }
 
-// ADMIN
 function renderAdmin() {
     try {
         const statsBox = document.getElementById('adminStats');
@@ -1423,7 +1366,6 @@ function renderAdmin() {
     } catch(e) { console.error('renderAdmin:', e); }
 }
 
-// REPORT
 let reportState = { search: '', filter: 'all' };
 
 function showFullReport() {
@@ -1444,7 +1386,6 @@ function showFullReport() {
                 '<div class="report-chip" data-filter="closed">Закрытые</div>' +
             '</div>' +
             '<div id="reportContent"></div>';
-
         renderReportSummary();
         const si = document.getElementById('reportSearch');
         if (si) si.addEventListener('input', e => {
@@ -1486,13 +1427,11 @@ function renderReportContent() {
         const box = document.getElementById('reportContent');
         if (!box) return;
         const search = reportState.search;
-
         let markets = getMarketsArray().filter(m => {
             if (reportState.filter === 'open' && m.status !== 'open') return false;
             if (reportState.filter === 'closed' && m.status !== 'closed') return false;
             return true;
         });
-
         const prepared = [];
         markets.forEach(m => {
             let bets = getBetsArray(m);
@@ -1504,22 +1443,17 @@ function renderReportContent() {
             bets.sort((a, b) => b.amount - a.amount);
             prepared.push({ market: m, bets });
         });
-
         prepared.sort((a, b) => {
             if (a.market.status !== b.market.status) return a.market.status === 'open' ? -1 : 1;
             return (b.market.createdAt || 0) - (a.market.createdAt || 0);
         });
-
         let totalShown = 0;
         prepared.forEach(p => totalShown += p.bets.length);
-
         if (!prepared.length) {
             box.innerHTML = '<div class="empty" style="padding:24px;">' + (search ? 'Ничего не найдено по «' + escapeHtml(search) + '»' : 'Пока нет рынков') + '</div>';
             return;
         }
-
         let html = '<div class="report-found">Найдено: ' + prepared.length + ' рынков · ' + totalShown + ' ставок</div>';
-
         prepared.forEach(({ market: m, bets }) => {
             const vol = getVolume(m);
             const yesSum = sideSum(m, 'yes');
@@ -1527,7 +1461,6 @@ function renderReportContent() {
             const allBets = getBetsArray(m);
             const yesCount = allBets.filter(b => b.side === 'yes').length;
             const noCount = allBets.filter(b => b.side === 'no').length;
-
             let statusBadge;
             if (m.status === 'closed') {
                 statusBadge = m.outcome === 'yes'
@@ -1536,275 +1469,8 @@ function renderReportContent() {
             } else {
                 statusBadge = '<span class="report-status-badge report-status-open">ОТКРЫТ</span>';
             }
-
             html += '<div class="report-block">' +
                 '<div class="report-q">' + escapeHtml(m.question) + '</div>' +
                 '<div class="report-status">' + statusBadge + '<span>Автор: ' + escapeHtml(m.author) + '</span><span>· Объём: ' + fmt(vol) + '</span></div>';
-
             if (bets.length) {
-                html += '<table class="report-table"><thead><tr>' +
-                    '<th style="width:22px;">#</th><th>Игрок</th>' +
-                    '<th style="width:58px;">Сторона</th>' +
-                    '<th style="width:60px;text-align:right;">Сумма</th>' +
-                    '<th style="width:64px;text-align:right;">Время</th>' +
-                    '</tr></thead><tbody>';
-                bets.forEach((b, i) => {
-                    html += '<tr>' +
-                        '<td style="color:var(--hint);font-size:11px;">' + (i + 1) + '</td>' +
-                        '<td><div style="display:flex;align-items:center;gap:6px;"><div class="report-bet-avatar">' + escapeHtml(getInitial(b.userName)) + '</div><span class="report-bet-name">' + escapeHtml(b.userName) + '</span></div></td>' +
-                        '<td><span class="report-bet-side" style="background:' + (b.side === 'yes' ? 'var(--yes)' : 'var(--no)') + ';">' + (b.side === 'yes' ? 'ДА' : 'НЕТ') + '</span></td>' +
-                        '<td style="text-align:right;"><span class="report-amount">' + fmt(b.amount) + '</span></td>' +
-                        '<td style="text-align:right;"><span class="report-time">' + formatTime(b.timestamp) + '</span></td>' +
-                    '</tr>';
-                });
-                html += '</tbody></table>' +
-                    '<div class="report-totals"><span class="report-total-yes">ДА: ' + fmt(yesSum) + ' (' + yesCount + ')</span><span class="report-total-no">НЕТ: ' + fmt(noSum) + ' (' + noCount + ')</span></div>';
-
-                if (m.status === 'closed') {
-                    const winners = allBets.filter(b => b.side === m.outcome);
-                    const losers = allBets.filter(b => b.side !== m.outcome);
-                    const winSum = winners.reduce((s, b) => s + b.amount, 0);
-                    const loseSum = losers.reduce((s, b) => s + b.amount, 0);
-                    html += '<div class="report-outcome">' +
-                        (m.outcome === 'yes' ? '✅ Победила сторона ДА' : '❌ Победила сторона НЕТ') +
-                        ' · Победителей: ' + winners.length + ' (' + fmt(winSum) + ' монет)' +
-                        ' · Проигравших: ' + losers.length + ' (' + fmt(loseSum) + ' монет)' +
-                    '</div>';
-                }
-            } else {
-                html += '<div class="report-empty">Пока никто не поставил</div>';
-            }
-            html += '</div>';
-        });
-        box.innerHTML = html;
-    } catch(e) { console.error('renderReportContent:', e); }
-}
-
-// NAVIGATION
-function switchScreen(name) {
-    try {
-        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-        const screen = document.getElementById('screen-' + name);
-        const tab = document.querySelector('.tab[data-screen="' + name + '"]');
-        if (screen) screen.classList.add('active');
-        if (tab) tab.classList.add('active');
-        window.scrollTo(0, 0);
-        if (name === 'rating') renderRating();
-    } catch(e) {}
-}
-
-// ONBOARDING
-const SLIDES = [
-    { icon: '🎲', title: 'Добро пожаловать в Лудка КН*', desc: 'Официальный тотализатор для большой команды потребов. Здесь мы ставим виртуальные монеты на всё, что происходит в нашей жизни — от пятничных посиделок до поступков отдельных личностей.' },
-    { icon: '🔥', title: 'Что можно поставить?', desc: 'Например: «Нажрётся ли Лёха в эту пятницу?». Всё, что угодно — главное, чтоб был спор и азарт.' },
-    { icon: '📈', title: 'Как делать ставки', desc: 'Выбирай событие, жми «Да» или «Нет», ставь сумму. Чем увереннее — тем больше ставь. Угадал — забрал, не угадал — ну, ты сам виноват. Но не переживай: монеты виртуальные, а вот репутация — нет.' },
-    { icon: '🪙', title: 'Как работает выигрыш', desc: 'Когда событие закрывается, победители делят монеты проигравших пропорционально своим ставкам. Поставил больше всех и угадал — забрал куш.' },
-    { icon: '🏆', title: 'Рейтинг игроков', desc: 'Соревнуйтесь не только за монеты, но и за место в топе. Рейтинг сортируется по количеству побед. Первые три места получают золото, серебро и бронзу.' },
-    { icon: '➕', title: 'Предлагай свои события', desc: 'Есть инсайд? Знаешь то, чего не знают другие? Предложи свой рынок на вкладке «Предложить» — и пусть все попробуют угадать, кто из нас настоящий провидец. Погнали! 🚀' }
-];
-let storyIndex = 0;
-
-function showOnboarding() {
-    try {
-        storyIndex = 0;
-        renderStory();
-        const el = document.getElementById('onboarding');
-        if (el) { el.style.display = 'flex'; el.classList.add('visible'); }
-    } catch(e) {}
-}
-function renderStory() {
-    try {
-        const s = SLIDES[storyIndex];
-        document.getElementById('storyProgress').innerHTML = SLIDES.map((_, i) =>
-            '<div class="story-seg ' + (i <= storyIndex ? 'filled' : '') + '"></div>').join('');
-        document.getElementById('storySlide').innerHTML =
-            '<div class="story-icon">' + s.icon + '</div>' +
-            '<h2 class="story-title">' + s.title + '</h2>' +
-            '<p class="story-desc">' + s.desc + '</p>';
-        document.getElementById('storyPrev').style.visibility = storyIndex === 0 ? 'hidden' : 'visible';
-        document.getElementById('storyNext').textContent = storyIndex === SLIDES.length - 1 ? 'Готово ✓' : 'Далее →';
-    } catch(e) {}
-}
-function closeOnboarding() {
-    try {
-        const el = document.getElementById('onboarding');
-        if (el) { el.style.display = 'none'; el.classList.remove('visible'); }
-        state.onboardingShown = true;
-        localStorage.setItem('ludka_onboarded', '1');
-        if (!db) saveLocal();
-    } catch(e) {}
-}
-
-// ADMIN ACTIONS
-async function addCoins() {
-    try {
-        if (db) await db.ref('balances/' + getMyId() + '/balance').transaction(c => (c || 0) + 500);
-        else { state.balance += 500; saveLocal(); updateBalanceUI(); }
-        toast('+500 монет');
-    } catch(e) { toast('Ошибка'); }
-}
-async function resetBalance() {
-    try {
-        if (db) await db.ref('balances/' + getMyId() + '/balance').set(START_BALANCE);
-        else { state.balance = START_BALANCE; saveLocal(); updateBalanceUI(); }
-        toast('Баланс сброшен');
-    } catch(e) { toast('Ошибка'); }
-}
-async function clearAll() {
-    try {
-        if (db) {
-            await db.ref('markets').remove();
-            const snap = await db.ref('balances').once('value');
-            const balances = snap.val() || {};
-            const updates = {};
-            Object.keys(balances).forEach(uid => { updates[uid + '/balance'] = START_BALANCE; });
-            if (Object.keys(updates).length) await db.ref('balances').update(updates);
-        } else {
-            state.markets = {}; state.balance = START_BALANCE; saveLocal();
-            updateBalanceUI(); renderMarkets(); renderPortfolio(); renderAdmin();
-        }
-        toast('Все данные очищены');
-    } catch(e) { toast('Ошибка'); }
-}
-
-// INIT
-function initFirebaseMode() {
-    if (!db) { initLocalMode(); return; }
-    const uid = getMyId();
-
-    db.ref('balances/' + uid).on('value', snap => {
-        const val = snap.val();
-        if (val && typeof val.balance === 'number') {
-            state.balance = val.balance;
-            const myPhoto = getMyPhoto();
-            const needUpdate = (!val.photoUrl && myPhoto) || !val.userName;
-            if (needUpdate) {
-                const updates = {
-                    userName: getMyName(),
-                    updatedAt: Date.now()
-                };
-                if (myPhoto && !val.photoUrl) updates.photoUrl = myPhoto;
-                db.ref('balances/' + uid).update(updates);
-            }
-        } else {
-            db.ref('balances/' + uid).set({
-                balance: START_BALANCE,
-                userName: getMyName(),
-                photoUrl: getMyPhoto(),
-                updatedAt: Date.now()
-            });
-            state.balance = START_BALANCE;
-        }
-        updateBalanceUI();
-    });
-
-    db.ref('balances').on('value', snap => {
-        state.allBalances = snap.val() || {};
-        if (document.getElementById('screen-rating').classList.contains('active')) {
-            renderRating();
-        }
-    });
-
-    let firstSnapshot = true;
-    db.ref('markets').on('value', snap => {
-        state.markets = snap.val() || {};
-        state.ready = true;
-        renderMarkets();
-        renderPortfolio();
-        renderAdmin();
-        if (document.getElementById('reportContent')) {
-            renderReportSummary();
-            renderReportContent();
-        }
-        if (firstSnapshot) { firstSnapshot = false; hideLoader(); }
-        const results = checkBetResults();
-        results.forEach(r => queueBetResult(r));
-    });
-}
-
-function initLocalMode() {
-    const saved = loadLocal();
-    if (saved) {
-        state.balance = typeof saved.balance === 'number' ? saved.balance : START_BALANCE;
-        state.markets = saved.markets && typeof saved.markets === 'object' ? saved.markets : {};
-        state.onboardingShown = !!saved.onboardingShown;
-    }
-    state.ready = true;
-    const banner = document.getElementById('localBanner');
-    if (banner) banner.style.display = 'block';
-    state.allBalances = {};
-    state.allBalances[getMyId()] = {
-        balance: state.balance,
-        userName: getMyName(),
-        photoUrl: getMyPhoto()
-    };
-    updateBalanceUI();
-    renderMarkets();
-    renderPortfolio();
-    renderAdmin();
-    hideLoader();
-    setTimeout(() => {
-        checkBetResults().forEach(r => queueBetResult(r));
-    }, 300);
-}
-
-// HANDLERS
-function attachHandlers() {
-    document.querySelectorAll('.tab').forEach(tab => {
-        tab.addEventListener('click', e => { e.preventDefault(); switchScreen(tab.dataset.screen); });
-    });
-    const createBtn = document.getElementById('createBtn');
-    if (createBtn) createBtn.addEventListener('click', onCreate);
-    const overlay = document.getElementById('modalOverlay');
-    if (overlay) overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
-    const showRep = document.getElementById('adminShowReport');
-    if (showRep) showRep.addEventListener('click', showFullReport);
-    const adminOnb = document.getElementById('adminOnboarding');
-    if (adminOnb) adminOnb.addEventListener('click', showOnboarding);
-    const addBtn = document.getElementById('adminAddCoins');
-    if (addBtn) addBtn.addEventListener('click', addCoins);
-    const resetBtn = document.getElementById('adminResetBalance');
-    if (resetBtn) resetBtn.addEventListener('click', () => { if (confirm('Сбросить ваш баланс до 1000?')) resetBalance(); });
-    const clearBtn = document.getElementById('adminClearAll');
-    if (clearBtn) clearBtn.addEventListener('click', () => { if (confirm('Удалить ВСЕ данные (рынки + балансы всех)?')) clearAll(); });
-
-    const sn = document.getElementById('storyNext');
-    if (sn) sn.addEventListener('click', () => {
-        if (storyIndex < SLIDES.length - 1) { storyIndex++; renderStory(); }
-        else closeOnboarding();
-    });
-    const sp = document.getElementById('storyPrev');
-    if (sp) sp.addEventListener('click', () => { if (storyIndex > 0) { storyIndex--; renderStory(); } });
-    const sc = document.getElementById('storyClose');
-    if (sc) sc.addEventListener('click', closeOnboarding);
-
-    const br = document.getElementById('betResult');
-    if (br) br.addEventListener('click', hideBetResult);
-}
-
-// BOOT
-try {
-    initUser();
-    attachHandlers();
-
-    if (isAdmin()) {
-        const adminTab = document.getElementById('adminTab');
-        if (adminTab) adminTab.style.display = '';
-    }
-
-    if (USE_FIREBASE && db) initFirebaseMode();
-    else initLocalMode();
-
-    const onboardedLocal = state.onboardingShown || localStorage.getItem('ludka_onboarded') === '1';
-    if (!onboardedLocal) setTimeout(showOnboarding, 800);
-} catch(err) {
-    console.error('BOOT ERROR:', err);
-    hideLoader();
-    try { document.getElementById('onboarding').style.display = 'none'; } catch(e) {}
-}
-
-})();
-</script>
-</body>
-</html>
+                html += '<table class="report-table"><
