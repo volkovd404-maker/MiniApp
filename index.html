@@ -159,6 +159,62 @@ html, body {
 .tab .ico { width: 24px; height: 24px; pointer-events: none; }
 .tab.active { color: var(--accent); }
 
+/* ============ DODEP BUTTON ============ */
+.dodep-float-btn {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 800;
+    border: none;
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+    z-index: 90;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    animation: dodepPulse 2s infinite;
+}
+.dodep-float-btn:active { transform: translateX(-50%) scale(0.95); }
+@keyframes dodepPulse {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* ============ ADMIN REQ CARD ============ */
+.admin-req-card {
+    background: rgba(251,191,36,0.1);
+    border: 1px solid rgba(251,191,36,0.3);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.admin-req-info { flex: 1; }
+.admin-req-name { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+.admin-req-time { font-size: 11px; color: var(--hint); }
+.admin-req-actions { display: flex; gap: 6px; }
+.admin-req-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+}
+.admin-req-btn.approve { background: var(--yes); color: #fff; }
+.admin-req-btn.reject { background: rgba(239,68,68,0.15); color: #f87171; }
+
 .screen { display: none; }
 .screen.active { display: block; }
 .page-title { font-size: 22px; font-weight: 800; margin: 0 0 16px; }
@@ -508,6 +564,13 @@ html, body {
 
     <div class="screen" id="screen-admin">
         <h2 class="page-title">Админ-панель</h2>
+        
+        <!-- ЗАЯВКИ НА ДОДЭП -->
+        <div class="admin-card" id="adminDodepCard" style="display:none;">
+            <div class="admin-title" style="color:var(--gold);">🆘 Заявки на додэп</div>
+            <div id="adminDodepList"></div>
+        </div>
+
         <div class="admin-card">
             <div class="admin-title">Статистика</div>
             <div class="stats-grid" id="adminStats"></div>
@@ -529,6 +592,11 @@ html, body {
         </div>
     </div>
 </div>
+
+<!-- ПЛАВАЮЩАЯ КНОПКА ДОДЭП -->
+<button class="dodep-float-btn" id="dodepBtn">
+    🆘 Додэп
+</button>
 
 <div class="tabbar">
     <div class="tab active" data-screen="markets">
@@ -578,15 +646,14 @@ const firebaseConfig = {
 const USE_FIREBASE = !!(firebaseConfig.databaseURL && firebaseConfig.databaseURL.length > 0);
 const ADMIN_USERNAME = 'daniil_volkov_21';
 const START_BALANCE = 1000;
-const STORAGE_KEY = 'ludka_kn_v10';
+const STORAGE_KEY = 'ludka_kn_v11'; // Обновлена версия
 
 let tg;
 try { tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null; } catch(e) { tg = null; }
 if (!tg) {
     tg = {
         ready(){}, expand(){}, onEvent(){}, close(){}, showPopup(){}, showAlert(){},
-        initDataUnsafe: null,
-        backgroundColor: null, textColor: null, buttonColor: null,
+        initDataUnsafe: null, backgroundColor: null, textColor: null, buttonColor: null,
         buttonTextColor: null, secondaryBackgroundColor: null, hintColor: null,
         MainButton: { setText(){}, show(){}, hide(){}, onClick(){} }
     };
@@ -644,6 +711,7 @@ let state = {
     balance: START_BALANCE,
     markets: {},
     allBalances: {},
+    topupRequests: {}, // Заявки на додэп
     onboardingShown: false,
     ready: false
 };
@@ -658,9 +726,7 @@ function loadLocal() {
 function saveLocal() {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            balance: state.balance,
-            markets: state.markets,
-            onboardingShown: state.onboardingShown
+            balance: state.balance, markets: state.markets, topupRequests: state.topupRequests, onboardingShown: state.onboardingShown
         }));
     } catch(e) {}
 }
@@ -690,6 +756,99 @@ function formatTime(ts) {
         return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + ' ' + hh + ':' + mm;
     } catch(e) { return '—'; }
 }
+
+// ============ ДОДЭП ЛОГИКА ============
+function updateDodepUI() {
+    const btn = document.getElementById('dodepBtn');
+    if (!btn) return;
+    // Кнопка видна, если баланс < 500 и нет активной заявки
+    const hasPending = !!state.topupRequests[getMyId()];
+    if (state.balance < 500 && !hasPending) {
+        btn.style.display = 'flex';
+    } else {
+        btn.style.display = 'none';
+    }
+}
+
+function openDodepModal() {
+    const modal = document.getElementById('modalContent');
+    const hasPending = !!state.topupRequests[getMyId()];
+    
+    if (hasPending) {
+        modal.innerHTML = `
+            <div class="modal-handle"></div>
+            <div class="modal-title">🆘 Заявка уже отправлена</div>
+            <div class="modal-q" style="font-size:16px; color:var(--hint); font-weight:normal; margin-bottom:20px;">
+                Ждём подтверждения от админа. Убедись, что Даня Волков видел, как ты пьёшь МФО.
+            </div>
+            <button class="form-btn" onclick="document.getElementById('modalOverlay').classList.remove('open')">Понятно</button>
+        `;
+    } else {
+        modal.innerHTML = `
+            <div class="modal-handle"></div>
+            <div class="modal-title" style="color:var(--gold);">🆘 Додэп</div>
+            <div class="modal-q" style="font-size:16px; margin-bottom:12px;">Условия для получения 500 монет:</div>
+            <ul style="padding-left:20px; margin-bottom:24px; font-size:15px; line-height:1.6; color:var(--text);">
+                <li>Заказать коктейль <b>МФО</b> 🍹</li>
+                <li>Позвать <b>Даню Волкова</b> для контроля 👀</li>
+            </ul>
+            <button class="form-btn" id="reqDodepBtn">Я выполнил, отправить заявку</button>
+        `;
+        document.getElementById('reqDodepBtn').addEventListener('click', requestDodep);
+    }
+    document.getElementById('modalOverlay').classList.add('open');
+}
+
+async function requestDodep() {
+    const uid = getMyId();
+    const name = getMyName();
+    const reqData = { userId: uid, userName: name, timestamp: Date.now() };
+
+    if (db) {
+        await db.ref('topup_requests/' + uid).set(reqData);
+    } else {
+        state.topupRequests[uid] = reqData;
+        saveLocal();
+    }
+    
+    document.getElementById('modalOverlay').classList.remove('open');
+    toast('Заявка отправлена админу');
+    updateDodepUI();
+    renderAdminRequests();
+}
+
+async function approveRequest(uid) {
+    if (db) {
+        // Начисляем 500
+        await db.ref('balances/' + uid + '/balance').transaction(c => (c || 0) + 500);
+        // Удаляем заявку
+        await db.ref('topup_requests/' + uid).remove();
+    } else {
+        if (state.allBalances[uid]) {
+            state.allBalances[uid].balance = (state.allBalances[uid].balance || 0) + 500;
+            if (uid === getMyId()) {
+                state.balance += 500;
+            }
+        }
+        delete state.topupRequests[uid];
+        saveLocal();
+        updateBalanceUI();
+    }
+    toast('Додэп подтвержден (+500)');
+    renderAdminRequests();
+}
+
+async function rejectRequest(uid) {
+    if (db) {
+        await db.ref('topup_requests/' + uid).remove();
+    } else {
+        delete state.topupRequests[uid];
+        saveLocal();
+    }
+    toast('Заявка отклонена');
+    renderAdminRequests();
+}
+// ====================================
 
 function getMarketParticipants(market) {
     if (!market || !market.bets) return 0;
@@ -855,6 +1014,9 @@ function updateBalanceUI() {
         if (bv) bv.textContent = v;
         const bb = document.getElementById('balanceBig');
         if (bb) bb.textContent = v;
+        
+        // Обновляем кнопку Додэп
+        updateDodepUI();
     } catch(e) {}
 }
 function initUser() {
@@ -871,9 +1033,6 @@ function initUser() {
     } catch(e) {}
 }
 
-// ============================================================
-// МАРКЕТЫ И ЗАВЕРШЕННЫЕ СОБЫТИЯ
-// ============================================================
 let isClosedListOpen = false;
 
 function renderMarkets() {
@@ -883,17 +1042,12 @@ function renderMarkets() {
         const toggleWrap = document.getElementById('closedToggleWrap');
         if (!openList || !closedList || !toggleWrap) return;
 
-        // Получаем все рынки и сортируем
         const allMarkets = getMarketsArray();
-        
-        // Разделяем на активные и завершенные
         const openMarkets = allMarkets.filter(m => m.status === 'open');
         const closedMarkets = allMarkets.filter(m => m.status === 'closed');
         
-        // Сортируем завершенные по времени закрытия (сначала новые)
         closedMarkets.sort((a, b) => (b.closedAt || 0) - (a.closedAt || 0));
 
-        // Рендер активных
         openList.innerHTML = '';
         if (!openMarkets.length) {
             openList.innerHTML = '<div class="empty">Пока нет ни одной активной ставки.<br>Предложите первую на вкладке «Предложить».</div>';
@@ -929,7 +1083,6 @@ function renderMarkets() {
             });
         }
 
-        // Управление списком завершенных
         if (!closedMarkets.length) {
             toggleWrap.style.display = 'none';
         } else {
@@ -947,7 +1100,6 @@ function renderMarkets() {
             }
         }
 
-        // Рендер завершенных
         closedList.innerHTML = '';
         closedMarkets.forEach(m => {
             const isYesWin = m.outcome === 'yes';
@@ -966,7 +1118,6 @@ function renderMarkets() {
     } catch(e) { console.error('renderMarkets:', e); }
 }
 
-// Модалка с победителями
 function showClosedMarketDetails(marketId) {
     const m = state.markets[marketId];
     if (!m || m.status !== 'closed') return;
@@ -981,12 +1132,11 @@ function showClosedMarketDetails(marketId) {
     const totalWin = winners.reduce((s, b) => s + b.amount, 0);
     const totalLose = losers.reduce((s, b) => s + b.amount, 0);
 
-    // Считаем выплаты
     const winnersWithPayout = winners.map(w => {
         const share = totalWin > 0 ? (w.amount / totalWin) * totalLose : 0;
         const payout = Math.round(w.amount + share);
         return { ...w, payout };
-    }).sort((a, b) => b.payout - a.payout); // Сортируем по размеру выигрыша
+    }).sort((a, b) => b.payout - a.payout);
 
     let winnersHtml = '';
     if (!winnersWithPayout.length) {
@@ -1025,7 +1175,6 @@ function showClosedMarketDetails(marketId) {
     
     document.getElementById('modalOverlay').classList.add('open');
 }
-// ============================================================
 
 function renderRating() {
     try {
@@ -1269,8 +1418,60 @@ async function deleteMarket(id) {
     } catch(e) { console.error('deleteMarket:', e); }
 }
 
+// ============ АДМИН И ЗАЯВКИ ============
+function renderAdminRequests() {
+    try {
+        const card = document.getElementById('adminDodepCard');
+        const list = document.getElementById('adminDodepList');
+        if (!card || !list) return;
+
+        const reqs = Object.values(state.topupRequests || {});
+        if (!reqs.length) {
+            card.style.display = 'none';
+            return;
+        }
+        
+        card.style.display = 'block';
+        list.innerHTML = '';
+        
+        // Сортируем по времени (сначала новые)
+        reqs.sort((a, b) => b.timestamp - a.timestamp);
+
+        reqs.forEach(r => {
+            const el = document.createElement('div');
+            el.className = 'admin-req-card';
+            el.innerHTML = `
+                <div class="admin-req-info">
+                    <div class="admin-req-name">${escapeHtml(r.userName)}</div>
+                    <div class="admin-req-time">${formatTime(r.timestamp)}</div>
+                </div>
+                <div class="admin-req-actions">
+                    <button class="admin-req-btn approve" data-act="approve" data-id="${r.userId}">Дать 500</button>
+                    <button class="admin-req-btn reject" data-act="reject" data-id="${r.userId}">Отмена</button>
+                </div>
+            `;
+            list.appendChild(el);
+        });
+
+        list.querySelectorAll('.admin-req-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const uid = btn.dataset.id;
+                const act = btn.dataset.act;
+                if (act === 'approve') { 
+                    if (confirm('Подтвердить выполнение? Начислить 500 монет?')) approveRequest(uid); 
+                }
+                else if (act === 'reject') { 
+                    if (confirm('Отклонить заявку?')) rejectRequest(uid); 
+                }
+            });
+        });
+    } catch(e) { console.error('renderAdminRequests:', e); }
+}
+
 function renderAdmin() {
     try {
+        renderAdminRequests(); // Рендерим заявки на додэп
+
         const statsBox = document.getElementById('adminStats');
         if (statsBox) {
             const markets = getMarketsArray();
@@ -1285,6 +1486,7 @@ function renderAdmin() {
                 '<div class="stat-item"><div class="stat-value">' + totalBets + '</div><div class="stat-label">Ставок</div></div>' +
                 '<div class="stat-item" style="grid-column: span 2;"><div class="stat-value">' + fmt(totalVol) + '</div><div class="stat-label">Общий объём</div></div>';
         }
+        
         const list = document.getElementById('adminMarketsList');
         if (!list) return;
         list.innerHTML = '';
@@ -1324,6 +1526,8 @@ function renderAdmin() {
         });
     } catch(e) { console.error('renderAdmin:', e); }
 }
+
+// ====================================
 
 let reportState = { search: '', filter: 'all' };
 
@@ -1479,6 +1683,7 @@ function switchScreen(name) {
         if (tab) tab.classList.add('active');
         window.scrollTo(0, 0);
         if (name === 'rating') renderRating();
+        if (name === 'admin') renderAdmin(); // Обновляем админку при переходе
     } catch(e) {}
 }
 
@@ -1541,13 +1746,14 @@ async function clearAll() {
     try {
         if (db) {
             await db.ref('markets').remove();
+            await db.ref('topup_requests').remove(); // Чистим заявки
             const snap = await db.ref('balances').once('value');
             const balances = snap.val() || {};
             const updates = {};
             Object.keys(balances).forEach(uid => { updates[uid + '/balance'] = START_BALANCE; });
             if (Object.keys(updates).length) await db.ref('balances').update(updates);
         } else {
-            state.markets = {}; state.balance = START_BALANCE; saveLocal();
+            state.markets = {}; state.balance = START_BALANCE; state.topupRequests = {}; saveLocal();
             updateBalanceUI(); renderMarkets(); renderPortfolio(); renderAdmin();
         }
         toast('Все данные очищены');
@@ -1581,6 +1787,16 @@ function initFirebaseMode() {
         state.allBalances = snap.val() || {};
         if (document.getElementById('screen-rating').classList.contains('active')) renderRating();
     });
+    
+    // Слушаем заявки на додэп
+    db.ref('topup_requests').on('value', snap => {
+        state.topupRequests = snap.val() || {};
+        updateDodepUI();
+        if (document.getElementById('screen-admin').classList.contains('active')) {
+            renderAdminRequests();
+        }
+    });
+
     let firstSnapshot = true;
     db.ref('markets').on('value', snap => {
         state.markets = snap.val() || {};
@@ -1599,6 +1815,7 @@ function initLocalMode() {
     if (saved) {
         state.balance = typeof saved.balance === 'number' ? saved.balance : START_BALANCE;
         state.markets = saved.markets && typeof saved.markets === 'object' ? saved.markets : {};
+        state.topupRequests = saved.topupRequests && typeof saved.topupRequests === 'object' ? saved.topupRequests : {};
         state.onboardingShown = !!saved.onboardingShown;
     }
     state.ready = true;
@@ -1639,6 +1856,12 @@ function attachHandlers() {
             isClosedListOpen = !isClosedListOpen;
             renderMarkets();
         });
+    }
+
+    // Обработчик кнопки "Додэп"
+    const dodepBtn = document.getElementById('dodepBtn');
+    if (dodepBtn) {
+        dodepBtn.addEventListener('click', openDodepModal);
     }
 
     const sn = document.getElementById('storyNext');
