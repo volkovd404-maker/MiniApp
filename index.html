@@ -92,6 +92,33 @@ html, body {
     border: 1px solid rgba(251,191,36,0.3);
 }
 
+/* ============ DODEP BUTTON (ПОЛНАЯ ШИРИНА) ============ */
+.dodep-btn-full {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+    animation: dodepPulse 2s infinite;
+    font-family: inherit;
+}
+.dodep-btn-full:active { transform: scale(0.98); }
+@keyframes dodepPulse {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
 /* ============ MARKET CARDS ============ */
 .market-card {
     background: var(--card); border: 1px solid var(--border);
@@ -158,62 +185,6 @@ html, body {
 }
 .tab .ico { width: 24px; height: 24px; pointer-events: none; }
 .tab.active { color: var(--accent); }
-
-/* ============ DODEP BUTTON ============ */
-.dodep-float-btn {
-    position: fixed;
-    bottom: 90px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: linear-gradient(135deg, #f59e0b, #ef4444);
-    color: #fff;
-    padding: 12px 24px;
-    border-radius: 30px;
-    font-size: 15px;
-    font-weight: 800;
-    border: none;
-    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
-    z-index: 90;
-    cursor: pointer;
-    display: none;
-    align-items: center;
-    gap: 8px;
-    animation: dodepPulse 2s infinite;
-}
-.dodep-float-btn:active { transform: translateX(-50%) scale(0.95); }
-@keyframes dodepPulse {
-    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-    70% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
-}
-
-/* ============ ADMIN REQ CARD ============ */
-.admin-req-card {
-    background: rgba(251,191,36,0.1);
-    border: 1px solid rgba(251,191,36,0.3);
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-}
-.admin-req-info { flex: 1; }
-.admin-req-name { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
-.admin-req-time { font-size: 11px; color: var(--hint); }
-.admin-req-actions { display: flex; gap: 6px; }
-.admin-req-btn {
-    padding: 8px 12px;
-    border-radius: 8px;
-    border: none;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    font-family: inherit;
-}
-.admin-req-btn.approve { background: var(--yes); color: #fff; }
-.admin-req-btn.reject { background: rgba(239,68,68,0.15); color: #f87171; }
 
 .screen { display: none; }
 .screen.active { display: block; }
@@ -293,6 +264,26 @@ html, body {
 .stake-opt { flex: 1; padding: 12px; border-radius: 12px; background: var(--card); border: 2px solid var(--border); text-align: center; font-weight: 700; font-size: 14px; cursor: pointer; }
 .stake-opt.selected { border-color: var(--accent); background: rgba(78,140,245,0.15); color: var(--accent); }
 
+/* CUSTOM KEYPAD */
+.bet-input-wrap { text-align: center; margin: 16px 0 20px; }
+.bet-input-label { font-size: 12px; color: var(--hint); margin-bottom: 4px; }
+.bet-input-display {
+    font-size: 38px; font-weight: 900; color: var(--text);
+    padding: 10px; border-bottom: 2px solid var(--accent); display: inline-block; min-width: 150px;
+}
+.keypad-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 8px; margin-bottom: 20px;
+}
+.keypad-btn {
+    padding: 16px; border-radius: 12px; background: var(--card);
+    border: 1px solid var(--border); color: var(--text);
+    font-size: 22px; font-weight: 700; font-family: inherit; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.1s;
+}
+.keypad-btn:active { background: var(--card-2); transform: scale(0.96); }
+
 /* WINNERS LIST MODAL */
 .winner-item {
     display: flex; align-items: center; justify-content: space-between;
@@ -332,6 +323,15 @@ html, body {
 .admin-mini-btn.yes { background: var(--yes); color: #fff; }
 .admin-mini-btn.no { background: var(--no); color: #fff; }
 .admin-mini-btn.del { background: rgba(239,68,68,0.15); color: #f87171; }
+.admin-req-card { background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.admin-req-info { flex: 1; }
+.admin-req-name { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+.admin-req-time { font-size: 11px; color: var(--hint); }
+.admin-req-actions { display: flex; gap: 6px; }
+.admin-req-btn { padding: 8px 12px; border-radius: 8px; border: none; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; }
+.admin-req-btn.approve { background: var(--yes); color: #fff; }
+.admin-req-btn.reject { background: rgba(239,68,68,0.15); color: #f87171; }
+
 .report-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
 .report-summary-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 4px; text-align: center; }
 .report-summary-value { font-size: 17px; font-weight: 800; color: var(--accent); line-height: 1.1; }
@@ -517,6 +517,11 @@ html, body {
         </div>
     </div>
 
+    <!-- Кнопка Додэп (сразу под шапкой) -->
+    <button class="dodep-btn-full" id="dodepBtn">
+        🆘 Додэп (Баланс менее 500)
+    </button>
+
     <div class="local-banner" id="localBanner" style="display:none;">
         ⚠️ Локальный режим. Данные не синхронизируются между пользователями.
     </div>
@@ -565,7 +570,6 @@ html, body {
     <div class="screen" id="screen-admin">
         <h2 class="page-title">Админ-панель</h2>
         
-        <!-- ЗАЯВКИ НА ДОДЭП -->
         <div class="admin-card" id="adminDodepCard" style="display:none;">
             <div class="admin-title" style="color:var(--gold);">🆘 Заявки на додэп</div>
             <div id="adminDodepList"></div>
@@ -592,11 +596,6 @@ html, body {
         </div>
     </div>
 </div>
-
-<!-- ПЛАВАЮЩАЯ КНОПКА ДОДЭП -->
-<button class="dodep-float-btn" id="dodepBtn">
-    🆘 Додэп
-</button>
 
 <div class="tabbar">
     <div class="tab active" data-screen="markets">
@@ -646,7 +645,7 @@ const firebaseConfig = {
 const USE_FIREBASE = !!(firebaseConfig.databaseURL && firebaseConfig.databaseURL.length > 0);
 const ADMIN_USERNAME = 'daniil_volkov_21';
 const START_BALANCE = 1000;
-const STORAGE_KEY = 'ludka_kn_v11'; // Обновлена версия
+const STORAGE_KEY = 'ludka_kn_v12'; // Обновлена версия
 
 let tg;
 try { tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null; } catch(e) { tg = null; }
@@ -711,7 +710,7 @@ let state = {
     balance: START_BALANCE,
     markets: {},
     allBalances: {},
-    topupRequests: {}, // Заявки на додэп
+    topupRequests: {},
     onboardingShown: false,
     ready: false
 };
@@ -757,13 +756,13 @@ function formatTime(ts) {
     } catch(e) { return '—'; }
 }
 
-// ============ ДОДЭП ЛОГИКА ============
+// ============ ДОДЭП ============
 function updateDodepUI() {
     const btn = document.getElementById('dodepBtn');
     if (!btn) return;
-    // Кнопка видна, если баланс < 500 и нет активной заявки
     const hasPending = !!state.topupRequests[getMyId()];
-    if (state.balance < 500 && !hasPending) {
+    // Показываем если баланс <= 500 и нет активной заявки
+    if (state.balance <= 500 && !hasPending) {
         btn.style.display = 'flex';
     } else {
         btn.style.display = 'none';
@@ -819,9 +818,7 @@ async function requestDodep() {
 
 async function approveRequest(uid) {
     if (db) {
-        // Начисляем 500
         await db.ref('balances/' + uid + '/balance').transaction(c => (c || 0) + 500);
-        // Удаляем заявку
         await db.ref('topup_requests/' + uid).remove();
     } else {
         if (state.allBalances[uid]) {
@@ -1014,8 +1011,6 @@ function updateBalanceUI() {
         if (bv) bv.textContent = v;
         const bb = document.getElementById('balanceBig');
         if (bb) bb.textContent = v;
-        
-        // Обновляем кнопку Додэп
         updateDodepUI();
     } catch(e) {}
 }
@@ -1237,35 +1232,92 @@ function renderRating() {
     } catch(e) { console.error('renderRating:', e); }
 }
 
-let currentModal = { marketId: null, side: 'yes', stake: 50 };
+let currentModal = { marketId: null, side: 'yes', stake: 50, inputStr: '50' };
+
+function updateBetDisplay() {
+    const val = parseInt(currentModal.inputStr, 10) || 0;
+    let rounded = Math.round(val / 50) * 50;
+    if (rounded < 50) rounded = 50;
+    if (rounded > state.balance) rounded = Math.floor(state.balance / 50) * 50; 
+    if (rounded < 50 && state.balance >= 50) rounded = 50; // fallback
+    if (state.balance < 50) rounded = 0; // not enough to bet
+
+    currentModal.stake = rounded;
+    
+    const display = document.getElementById('betAmountDisplay');
+    const btn = document.getElementById('placeBetBtn');
+    if (display) display.textContent = fmt(rounded);
+    if (btn) {
+        if (rounded === 0) {
+            btn.textContent = 'Недостаточно монет';
+            btn.disabled = true;
+        } else {
+            btn.textContent = 'Поставить ' + fmt(rounded);
+            btn.disabled = false;
+        }
+    }
+}
+
+function handleKeypad(key) {
+    if (key === 'back') {
+        currentModal.inputStr = currentModal.inputStr.slice(0, -1);
+    } else if (key === 'C') {
+        currentModal.inputStr = '0';
+    } else {
+        if (currentModal.inputStr === '0') currentModal.inputStr = '';
+        if (currentModal.inputStr.length < 5) {
+            currentModal.inputStr += key;
+        }
+    }
+    if (!currentModal.inputStr) currentModal.inputStr = '0';
+    updateBetDisplay();
+}
 
 function openMarketModal(marketId, preselectSide) {
     try {
         const m = state.markets[marketId];
         if (!m || m.status === 'closed') return;
-        currentModal = { marketId, side: preselectSide || 'yes', stake: 50 };
+        
+        currentModal = { marketId, side: preselectSide || 'yes', stake: 50, inputStr: '50' };
         const prob = calcProb(m);
         const vol = getVolume(m);
         const modal = document.getElementById('modalContent');
+        
         modal.innerHTML =
             '<div class="modal-handle"></div>' +
             '<div class="modal-q">' + escapeHtml(m.question) + '</div>' +
             '<div class="modal-meta">Автор: ' + escapeHtml(m.author) + ' · Объём: ' + fmt(vol) + ' монет</div>' +
             '<div class="big-prob"><div class="big-prob-num">' + prob + '%</div><div class="big-prob-label">вероятность «Да»</div></div>' +
             '<div class="prob-bar" style="height:10px;margin-bottom:16px;"><div class="prob-yes" style="width:' + prob + '%"></div></div>' +
+            
             '<div class="form-label">Ваш прогноз</div>' +
             '<div class="stake-row" id="sideRow">' +
                 '<div class="stake-opt ' + (currentModal.side === 'yes' ? 'selected' : '') + '" data-side="yes">Да</div>' +
                 '<div class="stake-opt ' + (currentModal.side === 'no' ? 'selected' : '') + '" data-side="no">Нет</div>' +
             '</div>' +
-            '<div class="form-label">Сумма ставки</div>' +
-            '<div class="stake-row" id="stakeRow">' +
-                '<div class="stake-opt" data-stake="10">10</div>' +
-                '<div class="stake-opt selected" data-stake="50">50</div>' +
-                '<div class="stake-opt" data-stake="100">100</div>' +
-                '<div class="stake-opt" data-stake="250">250</div>' +
+            
+            '<div class="bet-input-wrap">' +
+                '<div class="bet-input-label">Сумма ставки (кратно 50)</div>' +
+                '<div class="bet-input-display" id="betAmountDisplay">50</div>' +
             '</div>' +
+            
+            '<div class="keypad-grid">' +
+                '<button class="keypad-btn" data-key="1">1</button>' +
+                '<button class="keypad-btn" data-key="2">2</button>' +
+                '<button class="keypad-btn" data-key="3">3</button>' +
+                '<button class="keypad-btn" data-key="4">4</button>' +
+                '<button class="keypad-btn" data-key="5">5</button>' +
+                '<button class="keypad-btn" data-key="6">6</button>' +
+                '<button class="keypad-btn" data-key="7">7</button>' +
+                '<button class="keypad-btn" data-key="8">8</button>' +
+                '<button class="keypad-btn" data-key="9">9</button>' +
+                '<button class="keypad-btn" data-key="C">C</button>' +
+                '<button class="keypad-btn" data-key="0">0</button>' +
+                '<button class="keypad-btn" data-key="back"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM18 9l-6 6M12 9l6 6"/></svg></button>' +
+            '</div>' +
+            
             '<button class="form-btn" id="placeBetBtn">Поставить 50</button>';
+            
         modal.querySelectorAll('#sideRow .stake-opt').forEach(el => {
             el.addEventListener('click', () => {
                 currentModal.side = el.dataset.side;
@@ -1273,15 +1325,15 @@ function openMarketModal(marketId, preselectSide) {
                 el.classList.add('selected');
             });
         });
-        modal.querySelectorAll('#stakeRow .stake-opt').forEach(el => {
-            el.addEventListener('click', () => {
-                currentModal.stake = parseInt(el.dataset.stake, 10);
-                modal.querySelectorAll('#stakeRow .stake-opt').forEach(o => o.classList.remove('selected'));
-                el.classList.add('selected');
-                document.getElementById('placeBetBtn').textContent = 'Поставить ' + currentModal.stake;
-            });
+        
+        // Обработчики клавиатуры
+        modal.querySelectorAll('.keypad-btn').forEach(btn => {
+            btn.addEventListener('click', () => handleKeypad(btn.dataset.key));
         });
+        
         document.getElementById('placeBetBtn').addEventListener('click', placeBet);
+        updateBetDisplay(); // Инициализация дисплея
+        
         document.getElementById('modalOverlay').classList.add('open');
     } catch(e) { console.error('openModal:', e); }
 }
@@ -1294,7 +1346,9 @@ async function placeBet() {
         const { marketId, side, stake } = currentModal;
         const m = state.markets[marketId];
         if (!m || m.status === 'closed') { toast('Рынок закрыт'); return; }
+        if (stake <= 0) { toast('Сумма должна быть больше 0'); return; }
         if (state.balance < stake) { toast('Недостаточно монет'); return; }
+        
         const betData = {
             userId: getMyId(), userName: getMyName(), side: side,
             amount: stake, timestamp: Date.now()
@@ -1418,7 +1472,6 @@ async function deleteMarket(id) {
     } catch(e) { console.error('deleteMarket:', e); }
 }
 
-// ============ АДМИН И ЗАЯВКИ ============
 function renderAdminRequests() {
     try {
         const card = document.getElementById('adminDodepCard');
@@ -1434,7 +1487,6 @@ function renderAdminRequests() {
         card.style.display = 'block';
         list.innerHTML = '';
         
-        // Сортируем по времени (сначала новые)
         reqs.sort((a, b) => b.timestamp - a.timestamp);
 
         reqs.forEach(r => {
@@ -1470,7 +1522,7 @@ function renderAdminRequests() {
 
 function renderAdmin() {
     try {
-        renderAdminRequests(); // Рендерим заявки на додэп
+        renderAdminRequests();
 
         const statsBox = document.getElementById('adminStats');
         if (statsBox) {
@@ -1526,8 +1578,6 @@ function renderAdmin() {
         });
     } catch(e) { console.error('renderAdmin:', e); }
 }
-
-// ====================================
 
 let reportState = { search: '', filter: 'all' };
 
@@ -1683,7 +1733,7 @@ function switchScreen(name) {
         if (tab) tab.classList.add('active');
         window.scrollTo(0, 0);
         if (name === 'rating') renderRating();
-        if (name === 'admin') renderAdmin(); // Обновляем админку при переходе
+        if (name === 'admin') renderAdmin();
     } catch(e) {}
 }
 
@@ -1746,7 +1796,7 @@ async function clearAll() {
     try {
         if (db) {
             await db.ref('markets').remove();
-            await db.ref('topup_requests').remove(); // Чистим заявки
+            await db.ref('topup_requests').remove();
             const snap = await db.ref('balances').once('value');
             const balances = snap.val() || {};
             const updates = {};
@@ -1788,7 +1838,6 @@ function initFirebaseMode() {
         if (document.getElementById('screen-rating').classList.contains('active')) renderRating();
     });
     
-    // Слушаем заявки на додэп
     db.ref('topup_requests').on('value', snap => {
         state.topupRequests = snap.val() || {};
         updateDodepUI();
@@ -1849,7 +1898,6 @@ function attachHandlers() {
     const clearBtn = document.getElementById('adminClearAll');
     if (clearBtn) clearBtn.addEventListener('click', () => { if (confirm('Удалить ВСЕ данные (рынки + балансы всех)?')) clearAll(); });
     
-    // Обработчик кнопки "Показать завершенные"
     const closedToggleBtn = document.getElementById('closedToggleBtn');
     if (closedToggleBtn) {
         closedToggleBtn.addEventListener('click', () => {
@@ -1858,7 +1906,6 @@ function attachHandlers() {
         });
     }
 
-    // Обработчик кнопки "Додэп"
     const dodepBtn = document.getElementById('dodepBtn');
     if (dodepBtn) {
         dodepBtn.addEventListener('click', openDodepModal);
