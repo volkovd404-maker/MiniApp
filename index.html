@@ -1249,34 +1249,37 @@ function updateBetDisplay() {
         return;
     }
 
-    const val = parseInt(currentModal.inputStr, 10) || 0;
-    let rounded = Math.round(val / 50) * 50;
-    
-    const maxAvailable = Math.floor(state.balance / 50) * 50;
-    if (rounded > maxAvailable) {
-        rounded = maxAvailable;
+    let val = parseInt(currentModal.inputStr, 10) || 0;
+
+    // Если ввели больше баланса, срезаем до баланса
+    if (val > state.balance) {
+        val = state.balance;
+        currentModal.inputStr = String(val); // Обновляем строку ввода
+        display.textContent = val;
     }
 
-    currentModal.stake = rounded;
+    currentModal.stake = val;
 
-    if (hint) {
-        if (rounded <= 0) {
-            hint.textContent = 'Минимальная ставка 50';
-            hint.style.color = 'var(--no)';
-        } else if (rounded < val) {
-            hint.textContent = 'Округлено до: ' + fmt(rounded) + ' монет';
-            hint.style.color = 'var(--hint)';
-        } else {
-            hint.textContent = 'К оплате: ' + fmt(rounded) + ' монет';
-            hint.style.color = 'var(--accent)';
-        }
-    }
+    const isLowBalance = state.balance < 50;
+    const minBet = isLowBalance ? state.balance : 50;
 
-    if (rounded <= 0) {
+    if (val <= 0) {
+        if (hint) hint.textContent = '';
         btn.textContent = 'Введите сумму';
         btn.disabled = true;
+    } else if (val < minBet) {
+        if (hint) {
+            hint.textContent = isLowBalance ? 'У вас меньше 50 монет' : 'Минимальная ставка: 50';
+            hint.style.color = 'var(--no)';
+        }
+        btn.textContent = 'Мин. ставка 50';
+        btn.disabled = true;
     } else {
-        btn.textContent = 'Поставить ' + fmt(rounded);
+        if (hint) {
+            hint.textContent = 'К оплате: ' + fmt(val) + ' монет';
+            hint.style.color = 'var(--accent)';
+        }
+        btn.textContent = 'Поставить ' + fmt(val);
         btn.disabled = false;
     }
 }
@@ -1319,7 +1322,7 @@ function openMarketModal(marketId, preselectSide) {
             '</div>' +
             
             '<div class="bet-input-wrap">' +
-                '<div class="bet-input-label">Сумма ставки (кратно 50)</div>' +
+                '<div class="bet-input-label">Сумма ставки</div>' +
                 '<div class="bet-input-display" id="betAmountDisplay">0</div>' +
                 '<div class="bet-input-hint" id="betAmountHint" style="font-size:13px; color:var(--accent); margin-top:8px; height:18px; font-weight:600;"></div>' +
             '</div>' +
