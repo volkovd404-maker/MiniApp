@@ -92,7 +92,7 @@ html, body {
     border: 1px solid rgba(251,191,36,0.3);
 }
 
-/* ============ DODEP BUTTON (ПОЛНАЯ ШИРИНА) ============ */
+/* ============ DODEP BUTTON ============ */
 .dodep-btn-full {
     width: 100%;
     padding: 14px;
@@ -1234,12 +1234,16 @@ let currentModal = { marketId: null, side: 'yes', stake: 0, inputStr: '' };
 
 function updateBetDisplay() {
     const display = document.getElementById('betAmountDisplay');
+    const hint = document.getElementById('betAmountHint');
     const btn = document.getElementById('placeBetBtn');
     if (!display || !btn) return;
 
+    // Показываем чистый ввод как есть
+    display.textContent = currentModal.inputStr ? currentModal.inputStr : '0';
+
     if (!currentModal.inputStr) {
         currentModal.stake = 0;
-        display.textContent = '0';
+        if (hint) hint.textContent = '';
         btn.textContent = 'Введите сумму';
         btn.disabled = true;
         return;
@@ -1251,12 +1255,23 @@ function updateBetDisplay() {
     const maxAvailable = Math.floor(state.balance / 50) * 50;
     if (rounded > maxAvailable) {
         rounded = maxAvailable;
-        currentModal.inputStr = String(rounded); // Обновляем строку ввода, чтобы отражало максимум
     }
 
     currentModal.stake = rounded;
-    display.textContent = rounded > 0 ? fmt(rounded) : '0';
-    
+
+    if (hint) {
+        if (rounded <= 0) {
+            hint.textContent = 'Минимальная ставка 50';
+            hint.style.color = 'var(--no)';
+        } else if (rounded < val) {
+            hint.textContent = 'Округлено до: ' + fmt(rounded) + ' монет';
+            hint.style.color = 'var(--hint)';
+        } else {
+            hint.textContent = 'К оплате: ' + fmt(rounded) + ' монет';
+            hint.style.color = 'var(--accent)';
+        }
+    }
+
     if (rounded <= 0) {
         btn.textContent = 'Введите сумму';
         btn.disabled = true;
@@ -1306,6 +1321,7 @@ function openMarketModal(marketId, preselectSide) {
             '<div class="bet-input-wrap">' +
                 '<div class="bet-input-label">Сумма ставки (кратно 50)</div>' +
                 '<div class="bet-input-display" id="betAmountDisplay">0</div>' +
+                '<div class="bet-input-hint" id="betAmountHint" style="font-size:13px; color:var(--accent); margin-top:8px; height:18px; font-weight:600;"></div>' +
             '</div>' +
             
             '<div class="keypad-grid">' +
