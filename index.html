@@ -517,9 +517,8 @@ html, body {
         </div>
     </div>
 
-    <!-- Кнопка Додэп (сразу под шапкой) -->
     <button class="dodep-btn-full" id="dodepBtn">
-        🆘 Додэп (Баланс менее 500)
+        МНЕ НУЖЕН ДОДЭП
     </button>
 
     <div class="local-banner" id="localBanner" style="display:none;">
@@ -645,7 +644,7 @@ const firebaseConfig = {
 const USE_FIREBASE = !!(firebaseConfig.databaseURL && firebaseConfig.databaseURL.length > 0);
 const ADMIN_USERNAME = 'daniil_volkov_21';
 const START_BALANCE = 1000;
-const STORAGE_KEY = 'ludka_kn_v12'; // Обновлена версия
+const STORAGE_KEY = 'ludka_kn_v12';
 
 let tg;
 try { tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null; } catch(e) { tg = null; }
@@ -761,7 +760,6 @@ function updateDodepUI() {
     const btn = document.getElementById('dodepBtn');
     if (!btn) return;
     const hasPending = !!state.topupRequests[getMyId()];
-    // Показываем если баланс <= 500 и нет активной заявки
     if (state.balance <= 500 && !hasPending) {
         btn.style.display = 'flex';
     } else {
@@ -1232,29 +1230,39 @@ function renderRating() {
     } catch(e) { console.error('renderRating:', e); }
 }
 
-let currentModal = { marketId: null, side: 'yes', stake: 50, inputStr: '50' };
+let currentModal = { marketId: null, side: 'yes', stake: 0, inputStr: '' };
 
 function updateBetDisplay() {
-    const val = parseInt(currentModal.inputStr, 10) || 0;
-    let rounded = Math.round(val / 50) * 50;
-    if (rounded < 50) rounded = 50;
-    if (rounded > state.balance) rounded = Math.floor(state.balance / 50) * 50; 
-    if (rounded < 50 && state.balance >= 50) rounded = 50; // fallback
-    if (state.balance < 50) rounded = 0; // not enough to bet
-
-    currentModal.stake = rounded;
-    
     const display = document.getElementById('betAmountDisplay');
     const btn = document.getElementById('placeBetBtn');
-    if (display) display.textContent = fmt(rounded);
-    if (btn) {
-        if (rounded === 0) {
-            btn.textContent = 'Недостаточно монет';
-            btn.disabled = true;
-        } else {
-            btn.textContent = 'Поставить ' + fmt(rounded);
-            btn.disabled = false;
-        }
+    if (!display || !btn) return;
+
+    if (!currentModal.inputStr) {
+        currentModal.stake = 0;
+        display.textContent = '0';
+        btn.textContent = 'Введите сумму';
+        btn.disabled = true;
+        return;
+    }
+
+    const val = parseInt(currentModal.inputStr, 10) || 0;
+    let rounded = Math.round(val / 50) * 50;
+    
+    const maxAvailable = Math.floor(state.balance / 50) * 50;
+    if (rounded > maxAvailable) {
+        rounded = maxAvailable;
+        currentModal.inputStr = String(rounded); // Обновляем строку ввода, чтобы отражало максимум
+    }
+
+    currentModal.stake = rounded;
+    display.textContent = rounded > 0 ? fmt(rounded) : '0';
+    
+    if (rounded <= 0) {
+        btn.textContent = 'Введите сумму';
+        btn.disabled = true;
+    } else {
+        btn.textContent = 'Поставить ' + fmt(rounded);
+        btn.disabled = false;
     }
 }
 
@@ -1262,14 +1270,13 @@ function handleKeypad(key) {
     if (key === 'back') {
         currentModal.inputStr = currentModal.inputStr.slice(0, -1);
     } else if (key === 'C') {
-        currentModal.inputStr = '0';
+        currentModal.inputStr = '';
     } else {
         if (currentModal.inputStr === '0') currentModal.inputStr = '';
-        if (currentModal.inputStr.length < 5) {
+        if (currentModal.inputStr.length < 6) {
             currentModal.inputStr += key;
         }
     }
-    if (!currentModal.inputStr) currentModal.inputStr = '0';
     updateBetDisplay();
 }
 
@@ -1278,7 +1285,7 @@ function openMarketModal(marketId, preselectSide) {
         const m = state.markets[marketId];
         if (!m || m.status === 'closed') return;
         
-        currentModal = { marketId, side: preselectSide || 'yes', stake: 50, inputStr: '50' };
+        currentModal = { marketId, side: preselectSide || 'yes', stake: 0, inputStr: '' };
         const prob = calcProb(m);
         const vol = getVolume(m);
         const modal = document.getElementById('modalContent');
@@ -1298,7 +1305,7 @@ function openMarketModal(marketId, preselectSide) {
             
             '<div class="bet-input-wrap">' +
                 '<div class="bet-input-label">Сумма ставки (кратно 50)</div>' +
-                '<div class="bet-input-display" id="betAmountDisplay">50</div>' +
+                '<div class="bet-input-display" id="betAmountDisplay">0</div>' +
             '</div>' +
             
             '<div class="keypad-grid">' +
@@ -1316,7 +1323,7 @@ function openMarketModal(marketId, preselectSide) {
                 '<button class="keypad-btn" data-key="back"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM18 9l-6 6M12 9l6 6"/></svg></button>' +
             '</div>' +
             
-            '<button class="form-btn" id="placeBetBtn">Поставить 50</button>';
+            '<button class="form-btn" id="placeBetBtn">Введите сумму</button>';
             
         modal.querySelectorAll('#sideRow .stake-opt').forEach(el => {
             el.addEventListener('click', () => {
@@ -1326,13 +1333,12 @@ function openMarketModal(marketId, preselectSide) {
             });
         });
         
-        // Обработчики клавиатуры
         modal.querySelectorAll('.keypad-btn').forEach(btn => {
             btn.addEventListener('click', () => handleKeypad(btn.dataset.key));
         });
         
         document.getElementById('placeBetBtn').addEventListener('click', placeBet);
-        updateBetDisplay(); // Инициализация дисплея
+        updateBetDisplay();
         
         document.getElementById('modalOverlay').classList.add('open');
     } catch(e) { console.error('openModal:', e); }
